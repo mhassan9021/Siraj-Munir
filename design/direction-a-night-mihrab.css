@@ -1,0 +1,92 @@
+/* Direction A — ليل ومحراب  (Night and Mihrab)
+   Deep indigo night, a star-tile field, gold hairlines, arched panels. */
+@font-face{font-family:ArefD;src:url('fonts/ArefRuqaa-Bold-subset.woff') format('woff');font-display:swap}
+:root{
+  --a-bg:#050a12; --a-bg2:#0a1524; --a-ink:#eef3fb; --a-mut:#8fa3bd;
+  --a-gold:#e8c072; --a-gold2:#a8823c; --a-line:rgba(232,192,114,.22);
+  --a-card:rgba(14,26,42,.86); --a-card2:rgba(18,33,52,.95);
+}
+html,body{background:var(--a-bg)!important;color:var(--a-ink)!important;font-family:"NotoSansArabic",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, rgba(38,92,128,.55), transparent 70%),
+    radial-gradient(900px 600px at 50% 115%, rgba(120,86,30,.22), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23e8c072' stroke-width='1' opacity='0.10'><path d='M60 6l14 26 28 6-20 21 5 28-27-13-27 13 5-28-20-21 28-6z'/><circle cx='60' cy='60' r='46'/></g></svg>");
+  background-size:auto,auto,120px 120px}
+#app{position:relative;z-index:1}
+header#top{background:linear-gradient(180deg,rgba(6,12,20,.92),rgba(6,12,20,.55))!important;
+  border-bottom:1px solid var(--a-line)!important;padding:14px 44px!important;
+  display:flex!important;align-items:center!important;gap:20px!important;height:88px!important;box-sizing:border-box}
+#who{background:transparent!important;border:0!important;padding:0!important}
+#brand{font-family:ArefD,"NotoSansArabic",serif!important;color:var(--a-gold)!important;
+  font-size:38px!important;letter-spacing:.5px;text-shadow:0 2px 24px rgba(232,192,114,.25)}
+#who{color:var(--a-mut)!important;font-size:19px!important;letter-spacing:.14em}
+main#main{padding:26px 44px 40px!important}
+/* home: three arched panels */
+.qbookwrap{display:grid!important;grid-template-columns:auto 520px;grid-template-rows:auto auto auto;
+  gap:16px 60px!important;align-content:center!important;justify-content:center!important;align-items:center!important;
+  position:absolute;left:0;right:0;top:88px;bottom:0}
+.qbook{grid-column:1;grid-row:1/4;height:min(74vh,700px)!important;position:relative;
+  padding:16px!important;border:1px solid var(--a-line)!important;border-radius:220px 220px 18px 18px!important;
+  background:linear-gradient(180deg,rgba(20,38,58,.85),rgba(8,15,24,.9))!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.65), inset 0 0 60px rgba(232,192,114,.06)!important}
+.qbook .qbk-cover{height:100%!important;border-radius:200px 200px 8px 8px!important}
+.qbook::after{content:"";position:absolute;inset:8px;border:1px solid rgba(232,192,114,.35);
+  border-radius:212px 212px 12px 12px;pointer-events:none}
+.qbk-line{grid-column:2;grid-row:1;color:var(--a-mut)!important;font-size:18px!important;text-align:right!important;width:100%}
+.qbook2{grid-column:2;grid-row:2;width:100%;justify-content:flex-start!important}
+.qbook3{grid-column:2;grid-row:3;width:100%!important;justify-content:flex-start!important}
+.qbook2,.qbook3{min-height:104px!important;border-radius:18px!important;text-align:right!important;
+  padding:22px 26px!important;font-size:30px!important;font-family:ArefD,"NotoSansArabic",serif!important;
+  border:1px solid var(--a-line)!important;color:#fff!important;
+  background:linear-gradient(180deg,rgba(22,40,60,.92),rgba(10,19,30,.92))!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.5)!important;position:relative}
+.qbook2::before,.qbook3::before{content:"";position:absolute;inset:8px;border:1px solid rgba(232,192,114,.25);border-radius:12px}
+.qbook2:focus,.qbook3:focus,.qbook2:hover,.qbook3:hover{border-color:var(--a-gold)!important;
+  box-shadow:0 0 0 2px rgba(232,192,114,.35),0 18px 40px rgba(0,0,0,.5)!important;background:linear-gradient(180deg,rgba(32,56,82,.95),rgba(12,24,38,.95))!important}
+.qeye{color:var(--a-gold)!important;letter-spacing:.36em!important;font-size:15px!important}
+.qtitle{font-family:ArefD,"NotoSansArabic",serif!important;font-size:46px!important;color:#fff!important;margin-top:6px!important}
+.qsub2{color:var(--a-mut)!important;font-size:18px!important}
+.qbook2 .qtitle,.qbook3 .qtitle{font-size:34px!important}
+/* list */
+.qwrap{height:calc(100vh - 190px);display:grid;grid-template-rows:auto 1fr}
+.qhead2{border-bottom:1px solid var(--a-line);padding-bottom:14px}
+.qtitle{font-size:40px!important}
+.qctrls,.qfindbox{background:rgba(255,255,255,.03)!important;border:1px solid var(--a-line)!important;border-radius:14px}
+.qrec.f{background:rgba(255,255,255,.03)!important;border:1px solid var(--a-line)!important;border-radius:14px!important;color:var(--a-ink)!important}
+.qrec.f:focus,.qrec.f:hover{border-color:var(--a-gold)!important;background:rgba(232,192,114,.12)!important;box-shadow:0 0 0 2px rgba(232,192,114,.18)}
+.qgrid2{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px;overflow:auto;padding:6px 2px 20px}
+.qsc.f{display:flex!important;align-items:center;gap:14px;padding:14px 16px!important;
+  background:linear-gradient(180deg,rgba(18,33,52,.9),rgba(11,22,36,.9))!important;
+  border:1px solid rgba(232,192,114,.14)!important;border-radius:16px!important}
+.qsc.f:focus,.qsc.f:hover{border-color:var(--a-gold)!important;transform:translateY(-1px);
+  box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 2px rgba(232,192,114,.2)}
+.qsc .t{font-family:ArefD,"NotoSansArabic",serif!important;font-size:27px!important;color:#fff}
+.num{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--a-gold);color:var(--a-gold)!important;font-size:19px!important;background:rgba(232,192,114,.07)}
+/* reader */
+.mshwrap{height:calc(100vh - 190px)}
+.mshstage{background:radial-gradient(900px 600px at 50% 40%,#0d1c2c,#04070d 75%)!important;border:1px solid var(--a-line);border-radius:18px}
+.mshpage,.mshimgwrap{filter:drop-shadow(0 24px 50px rgba(0,0,0,.7))}
+.mshctop,.mshcbot{background:rgba(8,16,26,.9)!important;border:1px solid var(--a-line)!important;border-radius:14px!important}
+.cb.ic.f{color:var(--a-gold)!important}
+.mshcfill{background:linear-gradient(90deg,var(--a-gold2),var(--a-gold))!important}
+.qplayer{background:rgba(6,12,20,.97)!important;border-top:1px solid var(--a-line)!important}
+.qplayer .qptitle{font-family:ArefD,serif!important;color:var(--a-gold)!important;font-size:24px!important}
+
+/* fixes: the app paints its own dark gradient on #main, and #who is an absolutely positioned pill */
+main#main{background:none!important}
+#who{position:static!important;top:auto!important;left:auto!important;color:var(--a-mut)!important;background:none!important;padding:0!important}
+.qbook:focus{outline-color:var(--a-gold)!important}
+#brand{position:static!important;top:auto!important;left:auto!important;right:auto!important}
+header#top{flex-direction:row!important;justify-content:flex-start!important}
+.qcont{background:linear-gradient(180deg,rgba(28,48,70,.95),rgba(12,24,38,.95))!important;border:1px solid var(--a-line)!important;color:#fff!important;border-radius:16px!important}
+.qcont b,.qcont i{color:var(--a-gold)!important}
+.qsearch{background:rgba(255,255,255,.04)!important;color:#fff!important;border:1px solid var(--a-line)!important;border-radius:12px!important}
+.qsc:focus,.qcont:focus,.qrec:focus,.qbook2:focus,.qbook3:focus{outline-color:var(--a-gold)!important}
+.mshwrap{background:transparent!important}
+.mshstage{box-shadow:inset 0 0 200px rgba(0,0,0,.85)!important}
+/* the reader's own controls fade in the app; they are hidden in these renders so the page and its frame are what you see */
+.mshctop,.mshcbot{display:none!important}
+.mshstage{padding:26px 0!important}
+.mshimgwrap{border:1px solid rgba(232,192,114,.55)!important;box-shadow:0 0 0 10px rgba(232,192,114,.06),0 30px 60px rgba(0,0,0,.7)!important}
