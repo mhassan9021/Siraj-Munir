@@ -1,0 +1,8 @@
+# Shared Quran files: source of truth is the Mimo repository at the commit below.
+# build.sh stops if any listed file's SHA-256 differs from this lock.
+mimo_commit=1b62946f
+js/quran.js 89d02b14ec9c2b13c9a427eba06dbd1d5667797a12fb800ab555c93d5ea57bca
+js/quran-data.js e4290fa33d2a6cb02f1a1f97b04757364fff36239f4b50b2e3dad89115e55562
+js/quran-print.js 73d88a0d289df2986e688d8f07b25ef55536176f3a94bdbc6c47d834fe3d0e9e
+css/app.css 8e3abcd17cb9f1f9d957167f6b831dbdb9dcdc0be4df7d91ef58eb6fa90b4d90
+css/phone.css e6da7dfa71c153d561ab4fe71d6a939f56322ce32ddd8b5ef35b460d59ff3c9c

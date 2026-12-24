@@ -1,1 +1,58 @@
-# Siraj-Munir
+# سراج منير — Siraj Munir
+
+> **Install guide (Arabic + English):** https://mhassan9021.github.io/Siraj-Munir/install.html — the four downloads, and how to install each one.
+
+A Quran app for the TV, the phone and the PC: the full mushaf, the surah list with a reciter for every surah, and radio. It is the Quran part of Mimo, shipped on its own so it can be installed without the IPTV player.
+
+**No account, no playlist, no provider line.** Open it and read.
+
+## See it running
+
+The four screens below are the app itself, running from the LG package payload on a desktop browser engine. They are not mockups.
+
+| Home | Surahs and reciters |
+|---|---|
+| ![Home: the app's opening screen](screenshots/home.jpg) | ![Surah list with the reciter chooser](screenshots/reciters.jpg) |
+| **Surah playing** | **Radio** |
+| ![A surah playing, with the player bar advancing](screenshots/playing.jpg) | ![Quran radio playing a station](screenshots/radio.jpg) |
+
+## Downloads
+
+Each package is the same app, wrapped for one platform. Take the one for the device you have.
+
+| Package | File | For |
+|---|---|---|
+| LG webOS | `sirajmunir_0.1.0_all.ipk` | LG TVs, installed with Developer Mode |
+| Samsung Tizen | `sirajmunir-tizen-0.1.0.wgt` | Samsung TVs, installed with Tizen Studio in Developer Mode |
+| Android | `sirajmunir-android.apk` | Android phones, tablets and Android TV boxes |
+| Windows | `sirajmunir-windows-64bit-folder.zip` | Windows 10/11, 64-bit. Unzip the whole folder and run `SirajMunir.exe` inside it |
+
+Every file is on the [latest release](https://github.com/mhassan9021/Siraj-Munir/releases/latest). The install page above has the step-by-step for each one.
+
+## Install
+
+**LG webOS.** Turn on Developer Mode on the TV (Developer Mode app, free LG account), note the TV's IP and the passphrase, then from a computer with the webOS CLI run `ares-install --device tv sirajmunir_0.1.0_all.ipk`. Developer Mode expires after 1000 hours; re-arm it the same way.
+
+**Samsung Tizen.** Put the TV in Developer Mode (Apps panel, enter 12345, set the host PC's IP, reboot), connect with Tizen Studio's Device Manager, then install `sirajmunir-tizen-0.1.0.wgt`. A `.wgt` cannot be installed from a USB stick.
+
+**Android / Android TV.** Copy the `.apk` to the device and open it, allowing installs from that source when asked. On Android TV, use a file manager such as "Send files to TV" to get the file onto the TV.
+
+**Windows.** Unzip the whole zip, keeping the folder together, and run `SirajMunir.exe`. Windows SmartScreen may warn about an unknown publisher: choose More info, then Run anyway.
+
+## What it does
+- The mushaf, page by page, with the ayah marked under your finger or remote.
+- The surah list, with the reciter chosen per surah and remembered.
+- Quran radio, with the station list.
+- Works on a TV remote: arrow keys and OK, back to leave.
+
+## Where the Quran files live
+
+This repository does not carry the Quran engine. The shared files — `js/quran.js`, `js/quran-data.js`, `js/quran-print.js` and the Quran CSS — live in the Mimo repository, and `scripts/build.sh` copies them from a pinned commit at build time. `shared.lock` records the commit and the SHA-256 of every shared file; the build stops if any of them differs. One source of truth, checked, not two copies that drift.
+
+## Status
+
+Version 0.1.0. The LG, Samsung and Windows packages are built from the same payload; the Windows build was launched and checked on this machine. **The Android package has been verified statically (package name, activity, signed) but has not been launched on an Android device** — no device was available. If you install it and it does not start, that is a known open item, not something you did wrong.
+
+## Licence
+
+The app code in this repository is the owner's. The Quran text, translations and recitations come from their published sources and keep their own terms.
