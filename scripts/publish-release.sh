@@ -50,7 +50,7 @@ curl -sS -X PATCH -H "Authorization: token $GH_TOKEN" -H "Accept: application/vn
 
 # The install page rides on these URLs.
 echo "checking the links people already have:"
-for n in sirajmunir_$V_all.ipk sirajmunir-tizen-$V.wgt sirajmunir-android.apk sirajmunir-windows-64bit-folder.zip; do
+for n in sirajmunir_${V}_all.ipk sirajmunir-tizen-${V}.wgt sirajmunir-android.apk sirajmunir-windows-64bit-folder.zip; do
   code=$(curl -sS -L -o /dev/null -w '%{http_code}' -r 0-0 "https://github.com/$REPO/releases/latest/download/$n")
   echo "  latest/download/$n -> $code"
   [ "$code" = "206" ] || [ "$code" = "200" ] || exit 1

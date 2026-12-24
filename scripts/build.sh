@@ -1,25 +1,95 @@
 #!/bin/bash
-# Build Siraj Munir packages from this repo + the shared Quran files in Mimo at a pinned commit.
+# Builds the Siraj Munir packages from this repo plus the shared Quran files in
+# Mimo at the commit pinned in shared.lock.
+#
+#   scripts/build.sh [out-dir]        ipk + wgt (pure shell, no toolchain needed)
+#
+# The ipk is assembled exactly the way Mimo's scripts/build-ipk.sh assembles
+# Mimo's, including the control.tar.gz member and Mimo's own mkipk.py for the ar
+# header. A hand-rolled `ar rc ... debian-binary data.tar.gz` looks fine and
+# transfers fine, but webOS uploads it and then fails the install with
+# statusValue 268, because the package has no control member. That is what 0.1.0
+# shipped. Do not hand-roll the archive.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 MIMO_REPO="${MIMO_REPO:-https://github.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-.git}"
 WORK="${WORK:-/tmp/siraj-build}"
+OUT="${1:-$HERE/dist}"
+V="$(tr -d '[:space:]' < "$HERE/VERSION")"
+ID=io.byoplayer.sirajmunir
+TITLE="سراج منير"
 PIN="$(grep '^mimo_commit=' "$HERE/shared.lock" | cut -d= -f2)"
 [ -n "$PIN" ] || { echo "shared.lock has no mimo_commit"; exit 1; }
-rm -rf "$WORK/mimo" "$WORK/tree"
+
+# ---- the shared Quran files, at the pinned commit ----
+rm -rf "$WORK/mimo" "$WORK/app"
 git clone --quiet --no-checkout "$MIMO_REPO" "$WORK/mimo"
 git -C "$WORK/mimo" checkout --quiet "$PIN"
 SRC="$WORK/mimo"
-mkdir -p "$WORK/tree"
-cp -r "$SRC/js" "$SRC/css" "$SRC/assets" "$SRC/fonts" "$SRC/quran" "$WORK/tree/"
-cp "$HERE/quran.html" "$WORK/tree/index.html"
-cp "$HERE/js/quran-shell.js" "$WORK/tree/js/quran-shell.js"
-cp "$SRC/manifest.webmanifest" "$WORK/tree/" 2>/dev/null || true
-rm -rf "$WORK/tree/quran/assets/qcf2" "$WORK/tree/quran/assets/print" "$WORK/tree/quran/pages" "$WORK/tree/quran/data"
-# shared files must match the lock
+mkdir -p "$WORK/app"
+cp -r "$SRC/js" "$SRC/css" "$SRC/assets" "$SRC/fonts" "$SRC/quran" "$WORK/app/"
+cp "$HERE/quran.html" "$WORK/app/index.html"
+cp "$HERE/js/quran-shell.js" "$WORK/app/js/quran-shell.js"
+cp "$SRC/manifest.webmanifest" "$WORK/app/" 2>/dev/null || true
+rm -rf "$WORK/app/quran/assets/qcf2" "$WORK/app/quran/assets/print" "$WORK/app/quran/pages" "$WORK/app/quran/data"
+
 while read -r f h; do
   [ -z "$f" ] && continue
-  got="$(sha256sum "$WORK/tree/$f" | cut -d' ' -f1)"
+  got="$(sha256sum "$WORK/app/$f" | cut -d' ' -f1)"
   [ "$got" = "$h" ] || { echo "shared file changed: $f ($got != $h)"; exit 1; }
 done < <(grep -v '^#' "$HERE/shared.lock" | grep -v '^mimo_commit=' | grep -v '^$')
-echo "tree ready at $WORK/tree"
+
+cat > "$WORK/app/appinfo.json" <<JSON
+{
+  "id": "$ID",
+  "version": "$V",
+  "vendor": "Owner",
+  "type": "web",
+  "main": "index.html",
+  "title": "$TITLE",
+  "icon": "assets/icon.png",
+  "largeIcon": "assets/largeIcon.png",
+  "bgColor": "#0b0d12",
+  "resolution": "1920x1080",
+  "requiredACG": [],
+  "disableBackHistoryAPI": true
+}
+JSON
+
+mkdir -p "$OUT"
+
+# ---- LG webOS ipk: the same steps as Mimo's scripts/build-ipk.sh ----
+B="$WORK/ipk"; A="$B/usr/palm/applications/$ID"; P="$B/usr/palm/packages/$ID"
+mkdir -p "$A" "$P"
+cp -R "$WORK/app/." "$A/"
+python3 -c "import json,sys;json.dump({'id':'$ID','version':'$V','app':'$ID'},open('$P/packageinfo.json','w'),indent=2)"
+SZ=$(du -sk "$A" | cut -f1)
+C="$WORK/ctl"; K="$WORK/ar"; rm -rf "$C" "$K"; mkdir -p "$C" "$K"
+printf 'Package: %s\nVersion: %s\nSection: misc\nPriority: optional\nArchitecture: all\nInstalled-Size: %s\nMaintainer: Mohamed Ahmed hassan <m.hassan90n@gmail.com>\nDescription: This is a webOS application.\nwebOS-Package-Format-Version: 2\nwebOS-Packager-Version: x.y.x\n' "$ID" "$V" "$SZ" > "$C/control"
+printf '2.0\n' > "$K/debian-binary"
+(cd "$C" && tar czf "$K/control.tar.gz" --owner=0 --group=0 --numeric-owner control)
+(cd "$B" && tar czf "$K/data.tar.gz" --owner=0 --group=0 --numeric-owner usr)
+(cd "$K" && python3 "$SRC/scripts/mkipk.py" "$OUT/sirajmunir_${V}_all.ipk" debian-binary control.tar.gz data.tar.gz)
+
+# ---- Samsung Tizen wgt: the same shape as Mimo's build-wgt.sh ----
+W="$WORK/wgt"; rm -rf "$W"; mkdir -p "$W"
+cp -R "$WORK/app/." "$W/"
+cat > "$W/config.xml" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://byoplayer.io/sirajmunir" version="$V" viewmodes="maximized">
+    <tizen:application id="SIRAJ01.SirajMunir" package="SIRAJ01" required_version="2.3"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <icon src="icon.png"/>
+    <name>$TITLE</name>
+    <access origin="*" subdomains="true"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:category name="http://tizen.org/category/tv"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" hwkey-event="enable"/>
+</widget>
+XML
+cp "$SRC/tizen/icon.png" "$W/icon.png" 2>/dev/null || true
+(cd "$W" && zip -q -r -X "$OUT/sirajmunir-tizen-${V}.wgt" ./*)
+
+echo "ipk: $OUT/sirajmunir_${V}_all.ipk"
+echo "wgt: $OUT/sirajmunir-tizen-${V}.wgt"
