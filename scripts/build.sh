@@ -30,6 +30,9 @@ mkdir -p "$WORK/app"
 cp -r "$SRC/js" "$SRC/css" "$SRC/assets" "$SRC/fonts" "$SRC/quran" "$WORK/app/"
 cp "$HERE/quran.html" "$WORK/app/index.html"
 cp "$HERE/js/quran-shell.js" "$WORK/app/js/quran-shell.js"
+# the app's own stylesheet: the look is Siraj's, the structure is Mimo's
+mkdir -p "$WORK/app/css"
+cp "$HERE/css/siraj.css" "$WORK/app/css/siraj.css"
 cp "$SRC/manifest.webmanifest" "$WORK/app/" 2>/dev/null || true
 # ---- Siraj's own identity: the icons are ours, not Mimo's ----
 # The tree comes from Mimo, whose assets carry Mimo's icon files. Every icon the

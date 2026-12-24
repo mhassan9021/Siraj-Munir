@@ -1,0 +1,129 @@
+/* سراج منير — مصحف الورق
+ *
+ * The app's own look, laid over Mimo's stylesheet. The structure and the DOM are
+ * Mimo's; only surfaces, type and colour change, so a fix to the Quran screens
+ * still lands here unchanged.
+ *
+ * The shapes are marks, not ornament, and there are four of them:
+ *   the arch     frames the mushaf cover, and appears faintly behind the reader
+ *   the star     marks a number that is already meaningful (a surah's place)
+ *   the crescent sits beside the app name, where a logo would go
+ *   the rule     replaces a plain divider with a geometric one
+ * Nothing else is drawn.
+ */
+@font-face{font-family:ArefD;src:url('../fonts/ArefRuqaa-Bold-subset.woff') format('woff');font-display:swap}
+:root{
+  --s-paper:#f2e8d2; --s-paper2:#fbf5e6; --s-ink:#16352a; --s-ink2:#4a5f52;
+  --s-gold:#a8813a; --s-gold-soft:rgba(168,129,58,.45); --s-rule:#c9ab6d; --s-green:#123a2e;
+  --s-star:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g fill='none' stroke='%23a8813a' stroke-width='1.6'><rect x='9' y='9' width='16' height='16'/><rect x='9' y='9' width='16' height='16' transform='rotate(45 17 17)'/></g></svg>");
+  --s-ruleimg:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'><g stroke='%23c9ab6d' stroke-width='1' fill='none'><path d='M0 7h24M48 7h24'/><g transform='translate(36 7)'><rect x='-5' y='-5' width='10' height='10'/><rect x='-5' y='-5' width='10' height='10' transform='rotate(45)'/></g></g></svg>");
+  --s-arch:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='620' viewBox='0 0 400 620'><path d='M40 620V210C40 120 111 48 200 48s160 72 160 162v410' fill='none' stroke='%23a8813a' stroke-width='2' opacity='0.30'/></svg>");
+}
+html,body{background:var(--s-paper)!important;color:var(--s-ink)!important;font-family:"NotoSansArabic",serif}
+html{background:radial-gradient(1200px 700px at 50% 0%,#fbf5e6,#efe4cc 70%)!important}
+main#main{background:none!important}
+#app{background:none!important}
+
+/* header: green band, geometric rule instead of a plain border */
+header#top{background:var(--s-green)!important;border-bottom:0!important;height:88px!important;
+  display:flex!important;align-items:center!important;gap:18px!important;padding:0 44px!important;
+  box-sizing:border-box;position:relative}
+header#top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'><g stroke='%23c9ab6d' stroke-width='1' fill='none'><path d='M0 7h24M48 7h24'/><g transform='translate(36 7)'><rect x='-5' y='-5' width='10' height='10'/><rect x='-5' y='-5' width='10' height='10' transform='rotate(45)'/></g></g></svg>") repeat-x center;
+  background-color:#f2e8d2}
+#brand{position:static!important;font-family:"Mimo Arabic",ArefD,serif!important;color:#f3e6c6!important;font-size:30px!important;line-height:1.9}
+#brand::before{content:"";display:inline-block;width:22px;height:22px;margin-left:12px;vertical-align:-2px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M14.6 2.2a9 9 0 1 0 0 17.6 10.6 10.6 0 1 1 0-17.6z' fill='%23f3e6c6'/></svg>") no-repeat center/contain}
+#who{position:static!important;top:auto!important;left:auto!important;background:none!important;
+  border:0!important;padding:0!important;color:#cfe0d2!important;font-size:17px!important;letter-spacing:.22em}
+
+/* home: the cover on a printed plate, an arch mark behind it, printed doors */
+main#main{padding:26px 56px 34px!important}
+.qbookwrap{position:absolute;left:0;right:0;top:88px;bottom:0;display:grid!important;
+  grid-template-columns:auto 500px;grid-template-rows:auto auto auto;gap:14px 64px!important;
+  align-content:center!important;justify-content:center!important;align-items:center!important;
+  padding:22px 56px 30px;box-sizing:border-box}
+.qbook{grid-column:1;grid-row:1/4;height:min(70vh,660px)!important;position:relative;padding:14px!important;
+  background:var(--s-paper2)!important;border:1px solid var(--s-rule)!important;border-radius:3px!important;
+  box-shadow:0 2px 0 #dcc99f,0 16px 30px rgba(80,60,20,.14)!important}
+.qbook::before{content:"";position:absolute;inset:-26px -30px;background:var(--s-arch) center/100% 100% no-repeat;pointer-events:none;z-index:-1}
+.qbook::after{content:"";position:absolute;inset:9px;border:1px solid var(--s-gold-soft);pointer-events:none}
+.qbook .qbk-cover{height:100%!important}
+.qbook:focus{outline:3px solid var(--s-gold)!important;outline-offset:8px}
+.qbk-line{grid-column:2;grid-row:1;width:100%;text-align:right!important;color:var(--s-ink2)!important;font-size:18px!important}
+.qbook2,.qbook3{width:100%!important;min-height:104px!important;justify-content:flex-start!important;
+  text-align:right!important;padding:20px 24px!important;border-radius:3px!important;
+  font-family:"Mimo Arabic",ArefD,serif!important;font-size:30px!important;color:var(--s-green)!important;
+  background:linear-gradient(180deg,#fbf5e6,#f0e4c9)!important;border:1px solid var(--s-rule)!important;
+  box-shadow:0 2px 0 #dcc99f!important;position:relative}
+.qbook2{grid-column:2;grid-row:2}
+.qbook3{grid-column:2;grid-row:3}
+.qbook2::after,.qbook3::after{content:"";position:absolute;inset:7px;border:1px solid rgba(168,129,58,.35);pointer-events:none}
+.qbook2:focus,.qbook3:focus,.qbook2:hover,.qbook3:hover{background:#fffdf4!important;
+  box-shadow:0 0 0 2px rgba(168,129,58,.4)!important}
+
+/* surah list: a printed index, hairlines, numbers marked by a star */
+.qhead2{border-bottom:0!important;position:relative;padding-bottom:16px!important}
+.qhead2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--s-ruleimg) repeat-x center}
+.qtitle{font-family:"Mimo Calli","Mimo Arabic",serif!important;color:var(--s-green)!important;font-size:44px!important}
+.qeye{color:var(--s-gold)!important;letter-spacing:.4em!important}
+.qsub2{color:var(--s-ink2)!important}
+.qctrls,.qfindbox{background:var(--s-paper2)!important;border:1px solid var(--s-rule)!important;border-radius:3px!important}
+.qsearch{background:#fffdf6!important;color:var(--s-ink)!important;border:1px solid var(--s-rule)!important;border-radius:3px!important}
+.qrec.f{background:transparent!important;border:1px solid var(--s-gold-soft)!important;border-radius:3px!important;color:var(--s-green)!important}
+.qrec.f:focus{background:var(--s-paper2)!important;border-color:var(--s-gold)!important;box-shadow:0 0 0 2px rgba(168,129,58,.25)!important}
+.qcont{background:#f8f1de!important;border:1px solid var(--s-rule)!important;border-radius:3px!important;color:var(--s-green)!important}
+.qcont b,.qcont i{color:var(--s-gold)!important}
+.qgrid2{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0 36px!important}
+.qsc.f{display:flex!important;align-items:center;gap:12px;height:auto!important;padding:13px 6px!important;
+  background:transparent!important;border:0!important;border-bottom:1px solid rgba(168,129,58,.32)!important;
+  border-radius:0!important;color:var(--s-ink)!important}
+.qsc.f:focus,.qsc.f:hover{background:var(--s-paper2)!important;box-shadow:inset 3px 0 0 var(--s-gold)!important;outline:none!important}
+.qsc .t b{color:var(--s-green)!important;font-size:26px!important} /* the surah name keeps the app's own Quran font; the Aref subset has no diacritics */
+.qsc .t i{color:#7d8a7f!important}
+.qsc .num{flex:0 0 auto;width:34px;height:34px;display:grid!important;place-items:center;position:relative;
+  color:var(--s-gold)!important;font-size:15px!important;font-weight:700;background:transparent!important}
+.qsc .num::before{content:"";position:absolute;inset:0;background:var(--s-star) center/contain no-repeat;opacity:.85}
+.qsc .num{transform:none}
+
+/* reader: the printed page on a reading mat, arch mark behind, double rule frame
+ *
+ * 0.1.3: the page used to fill the whole screen, so the top of the paper sat
+ * under the header and both edges touched the screen, which reads as a cropped
+ * page. The mat is now inset below the header and away from the edges, and the
+ * app sizes the page to that box in both directions (js/quran.js mshFit), so a
+ * page of any proportion is shown whole. The mat is the box the page is fitted
+ * to: changing its inset changes the fit. */
+/* The page must always be visible whole. The app sizes it to the overlay box,
+ * but that box is measured inside #app, which the app scales with a transform,
+ * so the same box means different things at TV size and in a small window.
+ * These clamps are the backstop: whatever the app computes, the page can never
+ * be taller than the screen minus the header and a margin, nor wider than the
+ * screen minus a margin. 100vh here is the real viewport, so it holds at any
+ * window size, and it holds for a page of any proportions because both axes are
+ * clamped. At TV size the page ends up about 890 px tall, under the header. */
+.mshwrap{background:transparent!important}
+.mshstage{background:linear-gradient(180deg,#e9dcbe,#ddcda8)!important;box-shadow:inset 0 0 120px rgba(120,95,45,.22)!important}
+
+/* the clamp alone leaves the page at the top of the screen, under the header */
+.mshstage::before{content:"";position:absolute;inset:0;background:var(--s-arch) center/58% 92% no-repeat;opacity:.35;pointer-events:none}
+.mshimgwrap{border:1px solid var(--s-rule)!important;
+  box-shadow:0 0 0 8px #fbf5e6,0 0 0 9px rgba(168,129,58,.5),0 20px 36px rgba(90,70,30,.25)!important}
+.mshctop,.mshcbot{background:#fbf5e6!important;border:1px solid var(--s-rule)!important;border-radius:3px!important}
+.cb.ic.f{color:var(--s-green)!important}
+.mshcfill{background:linear-gradient(90deg,#c9a765,var(--s-gold))!important}
+.qplayer{background:#fbf5e6!important;border-top:0!important;position:relative}
+.qplayer::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--s-ruleimg) repeat-x center}
+.qplayer .qptitle{font-family:"Mimo Arabic",ArefD,serif!important;color:var(--s-green)!important;font-size:24px!important}
+.qplayer .qpsub{color:var(--s-ink2)!important}
+
+/* ---- the reader's fit box, in the app's own canvas coordinates ----
+ * #app is scaled with a transform, so anything positioned in window units inside
+ * it is measured against a scaled box: the mushaf page collapsed to 40x57 px in
+ * a 1280x800 window and 15x22 px on a phone. The overlay is given the canvas
+ * size, and the stage is set to the area the page may use (below the header,
+ * inside a margin) so the app fits the page to that box in both directions. */
+.mshwrap{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+  width:1920px!important;height:1080px!important}
+.mshstage{position:absolute!important;top:88px!important;left:40px!important;right:auto!important;bottom:auto!important;
+  width:1840px!important;height:952px!important}
