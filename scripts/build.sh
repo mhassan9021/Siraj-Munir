@@ -31,6 +31,17 @@ cp -r "$SRC/js" "$SRC/css" "$SRC/assets" "$SRC/fonts" "$SRC/quran" "$WORK/app/"
 cp "$HERE/quran.html" "$WORK/app/index.html"
 cp "$HERE/js/quran-shell.js" "$WORK/app/js/quran-shell.js"
 cp "$SRC/manifest.webmanifest" "$WORK/app/" 2>/dev/null || true
+# ---- Siraj's own identity: the icons are ours, not Mimo's ----
+# The tree comes from Mimo, whose assets carry Mimo's icon files. Every icon the
+# packages show is overwritten here from branding/, so a rename can never ship
+# with the previous app's logo again.
+cp "$HERE/branding/icon-80.png"   "$WORK/app/assets/icon.png"
+cp "$HERE/branding/icon-130.png"  "$WORK/app/assets/largeIcon.png"
+cp "$HERE/branding/icon-512.png"  "$WORK/app/assets/icon512.png"
+cp "$HERE/branding/icon-192.png"  "$WORK/app/assets/icon192.png"
+cp "$HERE/branding/icon-192.png"  "$WORK/app/apple-touch-icon.png"
+cp "$HERE/branding/favicon.ico"   "$WORK/app/assets/favicon.ico"
+cp "$HERE/branding/banner.png"    "$WORK/app/assets/banner.png" 2>/dev/null || true
 rm -rf "$WORK/app/quran/assets/qcf2" "$WORK/app/quran/assets/print" "$WORK/app/quran/pages" "$WORK/app/quran/data"
 
 while read -r f h; do
@@ -88,7 +99,7 @@ cat > "$W/config.xml" <<XML
     <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" hwkey-event="enable"/>
 </widget>
 XML
-cp "$SRC/tizen/icon.png" "$W/icon.png" 2>/dev/null || true
+cp "$HERE/branding/icon-512.png" "$W/icon.png"
 (cd "$W" && zip -q -r -X "$OUT/sirajmunir-tizen-${V}.wgt" ./*)
 
 echo "ipk: $OUT/sirajmunir_${V}_all.ipk"

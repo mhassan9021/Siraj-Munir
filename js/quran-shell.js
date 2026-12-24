@@ -7,6 +7,15 @@
  * to the Quran lands in both apps at once.
  */
 (function(){
+/* quran.js asks Nav.KEY for every key it understands, including Back (461).
+ * In Mimo, js/nav.js provides it. This app does not load nav.js, so Nav was
+ * undefined and the first thing isBackKey() touched threw a ReferenceError:
+ * the back handler died before it could close anything, which is why Back did
+ * nothing on the TV, Esc nothing on Windows and the Android back gesture just
+ * left the app. Only the key table is needed here, so only the key table is
+ * provided. Mimo keeps its own nav.js untouched. */
+window.Nav=window.Nav||{KEY:{LEFT:37,UP:38,RIGHT:39,DOWN:40,ENTER:13,BACK:461,ESC:27,BKSP:8,
+  YELLOW:405,RED:403,PLAY:415,PAUSE:19,STOP:413,FF:417,RW:412,INFO:457}};
 var st={tab:"quran",view:"rows",noFocus:false};
 var audio=null,items=[],idx=0,bar=null,title=null,pbtn=null,label=null;
 
@@ -82,7 +91,13 @@ function render(){
 }
 document.addEventListener("keydown",function(e){
   var k=e.keyCode||0;
-  if(k===27||k===461||k===8){if(items.length){e.preventDefault();stop();}}
+  /* 0.1.2: Back first closes the player, and only the player. Once nothing is
+   * playing it falls through to quran.js, which closes the reciter sheet, then
+   * the mushaf, then the open surah, then the sub-view. */
+  if(k===27||k===461||k===8||k===166||k===10009){
+    if(items.length){e.preventDefault();e.stopPropagation();stop();}
+    return;
+  }
   else if(k===32){if(items.length){e.preventDefault();toggle();}}
   else if(k===39){if(items.length){e.preventDefault();step(1);}}
   else if(k===37){if(items.length){e.preventDefault();step(-1);}}
