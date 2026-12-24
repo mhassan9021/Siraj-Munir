@@ -127,3 +127,11 @@ main#main{padding:26px 56px 34px!important}
   width:1920px!important;height:1080px!important}
 .mshstage{position:absolute!important;top:88px!important;left:40px!important;right:auto!important;bottom:auto!important;
   width:1840px!important;height:952px!important}
+
+/* the mat is the whole overlay, not a panel with hard edges: the page pair sits
+ * on parchment that continues to the edges, so nothing reads as an empty slot */
+.mshwrap{background:radial-gradient(1400px 900px at 50% 40%,#efe4cc,#e6d9ba 75%)!important}
+.mshstage{background:transparent!important;box-shadow:none!important}
+
+/* a mushaf opens right to left: the earlier page belongs on the right */
+.mshwrap.sp .mshstage{direction:rtl!important}

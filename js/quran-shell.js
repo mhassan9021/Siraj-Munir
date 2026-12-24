@@ -115,24 +115,45 @@ document.addEventListener("keydown",function(e){
  */
 var CANVAS_W=1920,CANVAS_H=1080,HEADER=88,SIDE=40,BOTTOM=40; /* kept for fitPage() as a backstop */
 function fitPage(){
-  var iw=document.querySelector(".mshimgwrap");
-  if(!iw)return;
-  var im=iw.querySelector(".mshim");
-  if(!im)return;
-  var nw=+(im.getAttribute("data-w")||0),nh=+(im.getAttribute("data-h")||0);
-  if(!nw||!nh)return;
+  var wraps=document.querySelectorAll(".mshimgwrap");
+  if(!wraps.length)return;
+  var spread=document.querySelector(".mshwrap")&&document.querySelector(".mshwrap").classList.contains("sp");
   var bw=CANVAS_W-SIDE*2,bh=CANVAS_H-HEADER-BOTTOM;
-  var ar=nw/nh,w=Math.min(bw,bh*ar),h=w/ar;
-  im.style.maxWidth="none";im.style.maxHeight="none";
-  iw.style.maxWidth="none";iw.style.maxHeight="none";
-  im.style.width=w+"px";im.style.height=h+"px";
-  iw.style.width=w+"px";iw.style.height=h+"px";
-  var pg=iw.firstElementChild;
-  if(pg&&pg.style&&pg.getAttribute("data-page")){
-    pg.style.transform="scale("+(w/nw)+")";pg.style.transformOrigin="0 0";
+  if(spread)bw=Math.floor((bw-24)/2);
+  for(var i=0;i<wraps.length;i++){
+    var iw=wraps[i],im=iw.querySelector(".mshim");
+    if(!im)continue;
+    var nw=+(im.getAttribute("data-w")||0),nh=+(im.getAttribute("data-h")||0);
+    if(!nw||!nh)continue;
+    var ar=nw/nh,w=Math.min(bw,bh*ar),h=w/ar;
+    im.style.maxWidth="none";im.style.maxHeight="none";
+    iw.style.maxWidth="none";iw.style.maxHeight="none";
+    im.style.width=w+"px";im.style.height=h+"px";
+    iw.style.width=w+"px";iw.style.height=h+"px";
+    var pg=iw.firstElementChild;
+    if(pg&&pg.style&&pg.getAttribute("data-page")){
+      pg.style.transform="scale("+(w/nw)+")";pg.style.transformOrigin="0 0";
+    }
   }
 }
+/* 0.1.3: a television is 16:9, and one mushaf page fitted by height fills only a
+ * third of that width, which reads as an empty screen with a page in it. On a
+ * wide screen the app shows the pair, as a real mushaf is opened; on a phone it
+ * stays a single page. */
+function wantSpread(){
+  var w=window.innerWidth||CANVAS_W,h=window.innerHeight||CANVAS_H;
+  return (w/h)>=1.2;
+}
+function applySpread(){
+  try{
+    if(!window.Quran||!Quran.setSpread||!Quran.state)return;
+    var st=Quran.state();
+    if(!st||!st.open)return;
+    if(!!st.spread!==wantSpread())Quran.setSpread(wantSpread());
+  }catch(e){}
+}
 function fitSoon(){
+  applySpread();
   /* the app fits the page again on every image load and on resize, and its box
    * is the wrong one in a scaled window, so ours has to be the last word: it
    * runs for a few seconds after every render and on every image load. */
