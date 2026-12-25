@@ -171,6 +171,13 @@ function render(){
   if(bar)bar.style.width=(st.page/TOTAL*100).toFixed(2)+"%";
   try{localStorage.setItem("siraj_text_page",String(st.page));}catch(e){}
 }
+/* the switch button lives outside this overlay, so the palette is announced on
+ * the body as well */
+function applyDay(){
+  if(!st.el)return;
+  st.el.classList.toggle("night",!st.day);
+  try{document.body.classList.toggle("night-reader",!st.day);}catch(e){}
+}
 function build(){
   if(st.el)return st.el;
   var w=el("div","stwrap");
@@ -179,13 +186,13 @@ function build(){
   var title=el("div","sttitle","");
   var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn","ليلي"), close=el("button","stbtn","رجوع");
   /* the same 604 pages, the other rendering: the printed page of this page */
-  var page=el("button","stbtn","الصفحة الممسوحة");
+  var page=el("button","stbtn","الصفحة");
   page.onclick=function(){
     var p=st.page;hide();
     setTimeout(function(){try{if(window.Quran&&Quran.openMushaf)Quran.openMushaf(p);}catch(e){}},60);
   };
   prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
-  day.onclick=function(){st.day=st.day?0:1;w.classList.toggle("night",!st.day);day.textContent=st.day?"ليلي":"نهاري"};
+  day.onclick=function(){st.day=st.day?0:1;applyDay();day.textContent=st.day?"ليلي":"نهاري"};
   close.onclick=function(){hide()};
   top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(day);top.appendChild(close);
   var bar=el("div","stbar");bar.appendChild(el("i"));
@@ -204,18 +211,37 @@ function goPage(p){
   p=Math.min(TOTAL,Math.max(1,p|0));
   st.page=p;render();
 }
+/* the overlay covers the canvas, not the app's inset box: the app insets its
+ * stage by 56 px on one side, which is what pushed the page off centre and ran
+ * the header's surah name off the right edge of the glass */
+function place(){
+  if(!st.el)return;
+  var app=document.getElementById("app");
+  if(!app)return;
+  var r=app.getBoundingClientRect();
+  var k=r.width/1920||1;
+  var op=st.el.offsetParent;
+  var pr=op?op.getBoundingClientRect():{left:0,top:0};
+  st.el.style.left=Math.round((r.left-pr.left)/k)+"px";
+  st.el.style.top=Math.round((r.top-pr.top)/k)+"px";
+  st.el.style.width="1920px";
+  st.el.style.height="1080px";
+}
+window.addEventListener("resize",function(){if(st.open)place();});
 function show(p){
   build();
   st.open=1;
   if(p)st.page=Math.min(TOTAL,Math.max(1,p|0));
   else{try{var v=parseInt(localStorage.getItem("siraj_text_page")||"1",10);if(v>=1&&v<=TOTAL)st.page=v;}catch(e){}}
   st.el.classList.add("on");
+  applyDay();
+  place();
   render();
   /* the first layout can happen before Amiri Quran is ready, and then the real
    * font is wider than the fallback: measure again once it is loaded */
   try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(st.open)render();});}catch(e){}
 }
-function hide(){if(st.el)st.el.classList.remove("on");st.open=0;}
+function hide(){if(st.el)st.el.classList.remove("on");try{document.body.classList.remove("night-reader");}catch(e){}st.open=0;}
 document.addEventListener("keydown",function(e){
   if(!st.open)return;
   var k=e.keyCode||0;

@@ -150,9 +150,12 @@ main#main{padding:26px 56px 34px!important}
 .sttop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'><g stroke='%23c9ab6d' stroke-width='1' fill='none'><path d='M0 6h26M46 6h26'/><g transform='translate(36 6)'><rect x='-4' y='-4' width='8' height='8'/><rect x='-4' y='-4' width='8' height='8' transform='rotate(45)'/></g></g></svg>") repeat-x center}
 .sttitle{font-family:"Mimo Arabic",serif;font-size:30px;color:#f3e6c6;flex:1}
-.stbtn{background:rgba(243,230,198,.10);color:#f3e6c6;border:1px solid rgba(243,230,198,.35);
-  border-radius:4px;padding:10px 20px;font-family:"NotoSansArabic",sans-serif;font-size:19px;cursor:pointer}
-.stbtn:focus,.stbtn:hover{background:#f3e6c6;color:var(--s-green)}
+.stbtn{background:rgba(243,230,198,.10)!important;color:#f3e6c6!important;border:1px solid rgba(243,230,198,.35)!important;
+  border-radius:4px;padding:10px 20px;font-family:"NotoSansArabic",sans-serif;font-size:19px;cursor:pointer;
+  flex:0 0 auto;white-space:nowrap}
+.stbtn:focus,.stbtn:hover{background:#f3e6c6!important;color:#0d2b21!important}
+.stwrap.night .stbtn{color:#f3e6c6!important}
+.stwrap.night .stbtn:focus,.stwrap.night .stbtn:hover{background:#f3e6c6!important;color:#0b1712!important}
 .stbar{position:absolute;top:86px;left:0;right:0;height:6px;background:rgba(168,129,58,.18);z-index:61}
 .stbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a765,var(--s-gold))}
 .stbody{position:absolute;top:92px;bottom:0;left:0;right:0;overflow:hidden;padding:0}
@@ -211,6 +214,12 @@ main#main{padding:26px 56px 34px!important}
 body.msh-on #top{display:none!important}
 body.msh-on .mshstage{top:0!important;height:1080px!important;left:0!important;width:1920px!important}
 body.msh-on .mshwrap{background:#e6d9ba!important}
+/* no native scrollbars anywhere: in a right-to-left page the bar draws down the
+ * left edge and reads as a strip of light beside the page */
+html,body,#app,#main,#content,.stbody,.stflow,.stpage{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar,#main::-webkit-scrollbar,
+#content::-webkit-scrollbar,.stbody::-webkit-scrollbar,.stflow::-webkit-scrollbar,.stpage::-webkit-scrollbar{
+  width:0!important;height:0!important;display:none!important}
 /* prayer times: the same parchment as the reader, six tiles, the next one marked */
 .sptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin:34px 0 10px}
 .sptile{background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;padding:22px 18px;text-align:center;
@@ -222,8 +231,9 @@ body.msh-on .mshwrap{background:#e6d9ba!important}
 .spnote{font-size:20px;color:var(--s-ink2);margin-top:16px;text-align:center}
 /* the switch between the two renderings of the same 604 pages */
 .stswap{position:absolute;z-index:80;top:6px;left:24px;display:none;line-height:1.1;
-  background:rgba(251,245,230,.95);color:var(--s-green);border:1px solid var(--s-rule);
+  background:#f7efdc!important;color:#123a2e!important;border:1px solid rgba(168,129,58,.6)!important;
   border-radius:4px;padding:5px 16px;font-family:"NotoSansArabic",sans-serif;font-size:20px;cursor:pointer}
+body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;border-color:rgba(232,192,114,.45)!important}
 .stswap.on{display:block}
 .stswap:focus,.stswap:hover{background:#fffdf4;box-shadow:0 0 0 2px rgba(168,129,58,.4)}
 /* night */
@@ -233,6 +243,11 @@ body.msh-on .mshwrap{background:#e6d9ba!important}
 .stwrap.night .stband-name{color:#f3e6c6}
 .stwrap.night .stband-meta{color:#a9b8ab}
 .stwrap.night .stflow{color:#efe9d6}
+/* on the night page an outline ring is invisible at sofa distance: the stop is a
+ * solid disc with the number cut out of it in the page's own dark, the way the
+ * day one reads on cream */
+.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><circle cx='26' cy='26' r='23' fill='%23d3b273'/><circle cx='26' cy='26' r='23' fill='none' stroke='%23f0d79a' stroke-width='2'/></svg>") center/contain no-repeat}
+.stwrap.night .stmark-n{color:#0b1712;font-weight:700}
 .stwrap.night .stbasmala{color:#d8c48d}
 .stwrap.night .stbar{background:rgba(232,192,114,.14)}
 .stwrap.night .stpage{background:linear-gradient(180deg,#12251d,#0e1c16 70%,#0b1712);
