@@ -62,11 +62,20 @@ function band(surah,small){
 function ayahSpan(s,a,text){
   var sp=el("span","stayah");
   sp.setAttribute("data-ayah",s+":"+a);
-  sp.appendChild(document.createTextNode(text+" "));
+  /* the marker belongs to the last word of its ayah: they are wrapped in one
+   * unbreakable unit, so a full line moves the last word down with the marker
+   * instead of leaving the rosette alone on the next line */
+  var cut=text.lastIndexOf(" ");
+  var head=cut>0?text.slice(0,cut+1):"";
+  var tail=cut>0?text.slice(cut+1):text;
   var m=el("span","stmark");
   m.setAttribute("aria-label","آية "+a);
   m.appendChild(el("i","stmark-n",ar(a)));
-  sp.appendChild(m);
+  var glue=el("span","stglue");
+  glue.appendChild(document.createTextNode(tail));
+  glue.appendChild(m);
+  if(head)sp.appendChild(document.createTextNode(head));
+  sp.appendChild(glue);
   return sp;
 }
 /* how far the text sticks out of the frame, in pixels, measured from the last

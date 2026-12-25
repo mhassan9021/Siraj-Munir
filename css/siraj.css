@@ -188,6 +188,8 @@ main#main{padding:26px 56px 34px!important}
 /* the verse-end rosette: our own, an eight-point star with the number inside.
  * Sized in em so it grows with the text: at 70px an ayah line gets a 63px
  * rosette with a 28px number, which reads from across a room. */
+/* the last word of an ayah and its marker never part company */
+.stglue{white-space:nowrap}
 .stmark{display:inline-block;width:1.16em;height:1.16em;vertical-align:-.22em;margin:0 .34em;position:relative}
 .stmark::before{content:"";position:absolute;inset:0;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='2.6'><rect x='11' y='11' width='30' height='30'/><rect x='11' y='11' width='30' height='30' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='20'/></g></svg>") center/contain no-repeat}
