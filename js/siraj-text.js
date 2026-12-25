@@ -55,7 +55,8 @@ function band(surah,small){
   top.appendChild(el("span","stband-orn right"));
   b.appendChild(top);
   var m=META[surah-1]||[];
-  b.appendChild(el("div","stband-meta",(m[1]==="M"?"مكية":"مدنية")+" · "+ar(m[0]||0)+" آية"));
+  var cnt=(window.SirajAr&&SirajAr.ayahCount)?SirajAr.ayahCount(m[0]||0):(ar(m[0]||0)+" آية");
+  b.appendChild(el("div","stband-meta",(m[1]==="M"?"مكية":"مدنية")+" · "+cnt));
   return b;
 }
 function ayahSpan(s,a,text){
@@ -67,6 +68,17 @@ function ayahSpan(s,a,text){
   m.appendChild(el("i","stmark-n",ar(a)));
   sp.appendChild(m);
   return sp;
+}
+/* how far the text sticks out of the frame, in pixels, measured from the last
+ * line itself: the verse rosette sits low, and the block's own height does not
+ * count what a low inline box adds, so a whole line could be clipped */
+function overflowPx(flow,inner){
+  var fr=flow.getBoundingClientRect();
+  var last=inner.lastElementChild;
+  var br=last?last.getBoundingClientRect().bottom:inner.getBoundingClientRect().bottom;
+  var over=br-(fr.bottom-6);
+  var hOver=inner.getBoundingClientRect().height-(flow.clientHeight-6);
+  return Math.max(over,hOver);
 }
 function render(){
   if(!st.el)return;
@@ -95,7 +107,11 @@ function render(){
       inner.appendChild(band(s,true));
       if(s!==1&&s!==9)inner.appendChild(el("div","stbasmala",BASMALA));
     }
-    inner.appendChild(ayahSpan(s,a,verses[i][2]));
+    var vtext=verses[i][2];
+    /* the basmala is carried at the head of ayah 1 in the text itself; the page
+     * sets it on its own line above, so take it out of the ayah or it shows twice */
+    if(a===1&&s!==1&&s!==9&&vtext.indexOf(BASMALA)===0)vtext=vtext.slice(BASMALA.length).replace(/^\s+/,"");
+    inner.appendChild(ayahSpan(s,a,vtext));
   }
   body.appendChild(page);
   /* the page fills the frame: the largest type this page's text fits in.
@@ -119,8 +135,12 @@ function render(){
   /* the search stops at the last size that fits, but a rounded size can still
    * leave a line hanging over the edge: walk it down until nothing is clipped */
   var guard=0;
-  while(guard++<8 && inner.getBoundingClientRect().height>flow.clientHeight+0.5 && fs>16){
-    fs=Math.max(16,Math.floor(fs*0.97*10)/10);
+  while(guard++<12 && overflowPx(flow,inner)>0 && fs>16){
+    var over=overflowPx(flow,inner), avail=Math.max(40,flow.clientHeight-6);
+    var kk=(avail-over)/avail;
+    var nf=Math.floor(fs*Math.min(0.985,Math.max(0.85,kk))*10)/10;
+    if(nf>=fs-0.2)nf=Math.floor(fs*0.96*10)/10;
+    fs=Math.max(16,nf);
     flow.style.fontSize=fs+"px";
   }
   st.fs=Math.round(fs*10)/10;

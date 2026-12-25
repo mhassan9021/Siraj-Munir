@@ -182,7 +182,7 @@ main#main{padding:26px 56px 34px!important}
 /* the ayah text: the app sets the size, this is only the shape */
 .stinner{display:block;width:100%}
 .stflow{font-family:"Siraj Quran",serif;font-size:70px;line-height:1.9;text-align:justify;direction:rtl;
-  flex:1 1 auto;min-height:0;overflow:hidden;color:var(--s-ink);padding:6px 2px 0;
+  flex:1 1 auto;min-height:0;overflow:hidden;color:var(--s-ink);padding:6px 2px 8px;
   display:flex;flex-direction:column;justify-content:center}
 .stayah{}
 /* the verse-end rosette: our own, an eight-point star with the number inside.

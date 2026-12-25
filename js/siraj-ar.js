@@ -16,6 +16,15 @@ var D={
   "Reciters":"القرّاء","Quran radio":"إذاعة القرآن","Search":"بحث",
   "the last page":"الصفحة الأخيرة"
 };
+/* Arabic counts its nouns: one آية, two آيتان, three to ten آيات, and from
+ * eleven up the singular again (٢٨٦ آية, not ٢٨٦ آيات) */
+function ayahCount(n){
+  var v=parseInt(n,10)||0,a=arNum(v);
+  if(v===1)return "آية واحدة";
+  if(v===2)return "آيتان";
+  if(v>=3&&v<=10)return a+" آيات";
+  return a+" آية";
+}
 function arNum(n){
   var d="٠١٢٣٤٥٦٧٨٩";
   return String(n).replace(/[0-9]/g,function(c){return d[+c]});
@@ -26,7 +35,7 @@ function t(s){
   var k=String(s);
   if(D[k]!=null)return D[k];
   var m=/^(.+?) \u00b7 (\d+) verses \u00b7 (Makki|Madani)$/.exec(k);
-  if(m)return arNum(m[2])+" آيات · "+(m[3]==="Makki"?"مكية":"مدنية");
+  if(m)return ayahCount(m[2])+" · "+(m[3]==="Makki"?"مكية":"مدنية");
   m=/^Continue \u00b7 (.+) \u00b7 verse (\d+)$/.exec(k);
   if(m)return "متابعة · "+m[1]+" · الآية "+arNum(m[2]);
   return orig(s);
@@ -47,5 +56,5 @@ function sweep(root){
   }
   return n2;
 }
-window.SirajAr={t:t,arNum:arNum,sweep:sweep};
+window.SirajAr={t:t,arNum:arNum,ayahCount:ayahCount,sweep:sweep};
 })();
