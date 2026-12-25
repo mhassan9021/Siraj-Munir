@@ -30,7 +30,7 @@ UP=https://uploads.github.com/repos/$REPO
 
 body=$(jq -Rs . < "$N")
 id=$(curl -sS -X POST -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-  -d "{\"tag_name\":\"$TAG\",\"name\":\"Mimo IPTV $V\",\"body\":$body,\"draft\":true,\"prerelease\":false}" \
+  -d "{\"tag_name\":\"$TAG\",\"name\":\"سراج منير $V\",\"body\":$body,\"draft\":true,\"prerelease\":false}" \
   "$API/releases" | jq -r .id)
 [ "$id" != "null" ] || { echo "could not create the draft release" >&2; exit 1; }
 echo "draft release $id created for $TAG"

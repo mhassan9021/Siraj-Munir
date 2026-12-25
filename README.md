@@ -2,7 +2,7 @@
 
 > **Install guide (Arabic + English):** https://mhassan9021.github.io/Siraj-Munir/install.html — the four downloads, and how to install each one.
 
-A Quran app for the TV, the phone and the PC: the full mushaf, the surah list with a reciter for every surah, and radio. It is the Quran part of Mimo, shipped on its own so it can be installed without the IPTV player.
+A Quran app for the TV, the phone and the PC: the full mushaf, the surah list with a reciter for every surah, and radio. It is the Quran part of the owner's IPTV app, shipped on its own so it can be installed without the player.
 
 **No account, no playlist, no provider line.** Open it and read.
 
@@ -47,7 +47,7 @@ Every file is on the [latest release](https://github.com/mhassan9021/Siraj-Munir
 
 ## Where the Quran files live
 
-This repository does not carry the Quran engine. The shared files — `js/quran.js`, `js/quran-data.js`, `js/quran-print.js` and the Quran CSS — live in the Mimo repository, and `scripts/build.sh` copies them from a pinned commit at build time. `shared.lock` records the commit and the SHA-256 of every shared file; the build stops if any of them differs. One source of truth, checked, not two copies that drift.
+This repository does not carry the Quran engine. The shared files — `js/quran.js`, `js/quran-data.js`, `js/quran-print.js` and the Quran CSS — live in that app's repository, and `scripts/build.sh` copies them from a pinned commit at build time. `shared.lock` records the commit and the SHA-256 of every shared file; the build stops if any of them differs. One source of truth, checked, not two copies that drift.
 
 ## Status
 
