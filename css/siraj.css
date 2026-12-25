@@ -110,7 +110,11 @@ main#main{padding:26px 56px 34px!important}
 .mshstage::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--s-arch) center/58% 92% no-repeat;opacity:.35;pointer-events:none}
 .mshimgwrap{border:1px solid var(--s-rule)!important;
   box-shadow:0 0 0 8px #fbf5e6,0 0 0 9px rgba(168,129,58,.5),0 20px 36px rgba(90,70,30,.25)!important}
-.mshctop,.mshcbot{background:#fbf5e6!important;border:1px solid var(--s-rule)!important;border-radius:3px!important}
+.mshctop,.mshcbot{background:#0d1a15!important;border:1px solid rgba(232,192,114,.38)!important;border-radius:3px!important;
+  color:#f3e6c6!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+.mshctop .cb,.mshcbot .cb,.mshctop button,.mshcbot button{color:#f3e6c6!important}
+.mshctop .cb.ic.f,.mshcbot .cb.ic.f{color:#f3e6c6!important}
+.mshctop .lbl,.mshcbot .lbl,.mshctop .qpsub,.mshcbot .qpsub{color:#cfe0d4!important}
 .cb.ic.f{color:var(--s-green)!important}
 .mshcfill{background:linear-gradient(90deg,#c9a765,var(--s-gold))!important}
 .qplayer{background:#fbf5e6!important;border-top:0!important;position:relative}
@@ -201,6 +205,7 @@ main#main{padding:26px 56px 34px!important}
   margin-top:10px;padding-top:8px;border-top:1px solid rgba(168,129,58,.35);
   font-size:20px;color:var(--s-ink2);letter-spacing:.04em}
 .stfoot-c{color:var(--s-gold);font-weight:700}
+.mshcol,.mshpage{position:static!important}
 /* the printed page gets the whole canvas: the app's header steps aside while the
  * mushaf is open, so the pair is as large as a 16:9 screen allows */
 body.msh-on #top{display:none!important}
@@ -216,9 +221,9 @@ body.msh-on .mshwrap{background:#e6d9ba!important}
 .sptile.on .sptime{color:#8a6a28}
 .spnote{font-size:20px;color:var(--s-ink2);margin-top:16px;text-align:center}
 /* the switch between the two renderings of the same 604 pages */
-.stswap{position:absolute;z-index:80;top:104px;left:44px;display:none;
+.stswap{position:absolute;z-index:80;top:6px;left:24px;display:none;line-height:1.1;
   background:rgba(251,245,230,.95);color:var(--s-green);border:1px solid var(--s-rule);
-  border-radius:4px;padding:9px 22px;font-family:"NotoSansArabic",sans-serif;font-size:22px;cursor:pointer}
+  border-radius:4px;padding:5px 16px;font-family:"NotoSansArabic",sans-serif;font-size:20px;cursor:pointer}
 .stswap.on{display:block}
 .stswap:focus,.stswap:hover{background:#fffdf4;box-shadow:0 0 0 2px rgba(168,129,58,.4)}
 /* night */

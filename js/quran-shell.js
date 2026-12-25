@@ -183,38 +183,27 @@ document.addEventListener("keydown",function(e){
 var CANVAS_W=1920,CANVAS_H=1080,HEADER=88,SIDE=40,BOTTOM=40,PLAYER_H=64; /* kept for fitPage() as a backstop */
 function fitPage(){
   var wraps=document.querySelectorAll(".mshimgwrap");
-  var full=document.body.classList.contains("msh-on");
   var stage=document.querySelector(".mshstage");
-  /* the box the pages may use: between the mushaf's own top bar and the player
-   * bar at the bottom, with a margin. Anything outside it is cropped, which is
-   * exactly what happened: the stage ran from under the header to under the bar. */
-  var k=1,app=document.getElementById("app");
-  if(app){var ar2=app.getBoundingClientRect();if(ar2.width)k=ar2.width/CANVAS_W||1;}
-  /* the two bars are fixed furniture of the mushaf view: the chips bar sits at
-   * the top of the canvas, the player at the bottom. Measuring them per frame
-   * gave a moving box (they fade and slide), so the box is these constants:
-   * 140 px down to 992 px, the whole page pair inside it, nothing cut. */
-  var topPx=140,botPx=CANVAS_H-88;
-  if(full&&stage){
-    stage.style.setProperty("top",topPx+"px","important");
-    stage.style.setProperty("height",Math.max(200,botPx-topPx)+"px","important");
+  /* the box the pair may use: between the mushaf's own top bar and the player,
+   * in canvas pixels. The app measures its own box inside a scaled canvas and
+   * moves it, so we pin it here and let the app centre the pages inside it. */
+  var TOP=140, BOT=CANVAS_H-88;
+  if(stage){
+    stage.style.setProperty("top",TOP+"px","important");
+    stage.style.setProperty("height",(BOT-TOP)+"px","important");
+    stage.style.setProperty("left","0","important");
+    stage.style.setProperty("width",CANVAS_W+"px","important");
+    stage.style.setProperty("overflow","visible","important");
   }
-  var bw=full?CANVAS_W-24:CANVAS_W-SIDE*2,bh=full?Math.max(200,botPx-topPx):CANVAS_H-HEADER-BOTTOM;
+  var bw=CANVAS_W-24, bh=BOT-TOP;
+  var placed=[];
   var spread=document.querySelector(".mshwrap")&&document.querySelector(".mshwrap").classList.contains("sp");
   if(spread)bw=Math.floor((bw-24)/2);
-  /* the pages are placed by us, in canvas pixels, inside the box between the two
-   * bars: the app's stage is measured inside a scaled canvas and moves under us,
-   * which is how the pair ended up cropped at both ends */
-  var n=wraps.length, box=document.querySelector(".mshstage");
-  if(box){box.style.setProperty("overflow","visible","important");
-    box.style.setProperty("top","0","important");box.style.setProperty("height",CANVAS_H+"px","important");
-    box.style.setProperty("left","0","important");box.style.setProperty("width",CANVAS_W+"px","important");}
-  var placed=[];
-  for(var i=0;i<n;i++){
+  for(var i=0;i<wraps.length;i++){
     var iw=wraps[i],im=iw.querySelector(".mshim");
     if(!im)continue;
     var nw=+(im.getAttribute("data-w")||0),nh=+(im.getAttribute("data-h")||0);
-    if(!nw||!nh){placed.push(null);continue;}
+    if(!nw||!nh)continue;
     var ar=nw/nh,w=Math.min(bw,bh*ar),h=w/ar;
     im.style.maxWidth="none";im.style.maxHeight="none";
     iw.style.maxWidth="none";iw.style.maxHeight="none";
@@ -226,23 +215,27 @@ function fitPage(){
     }
     placed.push({el:iw,w:w,h:h});
   }
+  /* centre the pair ourselves, in canvas pixels, measured against whatever box
+   * the element is actually positioned in: the app's stage moves and is inset,
+   * and that inset is what pushed the page off centre on one side */
   var real=placed.filter(Boolean);
   if(real.length){
+    var k=1,app=document.getElementById("app");
+    if(app){var ar0=app.getBoundingClientRect();if(ar0.width)k=ar0.width/CANVAS_W||1;}
     var total=0,j;
     for(j=0;j<real.length;j++)total+=real[j].w;
     total+=24*(real.length-1);
-    var start=Math.round((CANVAS_W-total)/2),top=Math.round(topPx+Math.max(0,(bh-real[0].h)/2));
+    var start=Math.round((CANVAS_W-total)/2);
+    var top=TOP+Math.round(Math.max(0,(bh-real[0].h)/2));
     for(j=0;j<real.length;j++){
       var x=start;
       for(var q=0;q<j;q++)x+=real[q].w+24;
-      /* an Arabic book opens with the earlier page on the right */
-      if(real.length>1)x=start+(total-real[j].w)-(x-start);
-      /* our top is in canvas pixels, the element's box starts lower than the
-       * canvas top, so take that offset out or the page hangs into the bar */
-      var parTop=real[j].el.parentElement?real[j].el.parentElement.getBoundingClientRect().top/k:0;
+      if(real.length>1)x=start+(total-real[j].w)-(x-start); /* the earlier page on the right */
+      var op=real[j].el.offsetParent;
+      var pr=op?op.getBoundingClientRect():{left:0,top:0};
       real[j].el.style.position="absolute";
-      real[j].el.style.setProperty("top",Math.round(top-parTop)+"px","important");
-      real[j].el.style.setProperty("left",x+"px","important");
+      real[j].el.style.setProperty("left",Math.round(x-pr.left/k)+"px","important");
+      real[j].el.style.setProperty("top",Math.round(top-pr.top/k)+"px","important");
       real[j].el.style.setProperty("margin","0","important");
     }
   }
