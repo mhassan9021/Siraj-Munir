@@ -87,7 +87,15 @@ function render(){
   c.textContent="";
   try{if(window.I18N&&I18N.apply)I18N.apply();}catch(e){}
   if(window.Quran&&window.Quran.page)window.Quran.page(c);
-  else setTimeout(render,80);
+  else {setTimeout(render,80);return;}
+  /* the text mushaf is ours, so it gets its own door on the home screen rather
+   * than hiding behind the scanned page view */
+  var wrap=c.querySelector(".qbookwrap");
+  if(wrap&&window.SirajText&&!wrap.querySelector(".st-open")){
+    var b=el("button","qbook3 st-open","المصحف · نص");
+    b.onclick=function(){SirajText.show(1);};
+    wrap.appendChild(b);
+  }
 }
 document.addEventListener("keydown",function(e){
   var k=e.keyCode||0;

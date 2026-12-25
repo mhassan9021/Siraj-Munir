@@ -33,6 +33,11 @@ cp "$HERE/js/quran-shell.js" "$WORK/app/js/quran-shell.js"
 # the app's own stylesheet: the look is Siraj's, the structure is Mimo's
 mkdir -p "$WORK/app/css"
 cp "$HERE/css/siraj.css" "$WORK/app/css/siraj.css"
+# the text mushaf: our own reader, its Tanzil text and the OFL font it is set in
+cp "$HERE/js/siraj-text.js" "$WORK/app/js/siraj-text.js"
+cp "$HERE/js/siraj-text-data.js" "$WORK/app/js/siraj-text-data.js"
+cp "$HERE/fonts/AmiriQuran-Regular.ttf" "$WORK/app/fonts/AmiriQuran-Regular.ttf"
+cp "$HERE/fonts/AmiriQuran-OFL.txt" "$WORK/app/fonts/AmiriQuran-OFL.txt"
 cp "$SRC/manifest.webmanifest" "$WORK/app/" 2>/dev/null || true
 # ---- Siraj's own identity: the icons are ours, not Mimo's ----
 # The tree comes from Mimo, whose assets carry Mimo's icon files. Every icon the

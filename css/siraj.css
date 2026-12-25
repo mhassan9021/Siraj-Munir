@@ -135,3 +135,46 @@ main#main{padding:26px 56px 34px!important}
 
 /* a mushaf opens right to left: the earlier page belongs on the right */
 .mshwrap.sp .mshstage{direction:rtl!important}
+
+/* ---------- the text mushaf ---------- */
+@font-face{font-family:"Siraj Quran";src:url("../fonts/AmiriQuran-Regular.ttf") format("truetype");font-display:swap}
+.stwrap{position:absolute;top:0;left:0;width:1920px;height:1080px;z-index:60;display:none;
+  background:radial-gradient(1400px 900px at 50% 30%,#fbf5e6,#eee2c8 78%);color:var(--s-ink)}
+.stwrap.on{display:block}
+.sttop{display:flex;align-items:center;gap:14px;padding:14px 44px;background:var(--s-green);position:relative}
+.sttop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'><g stroke='%23c9ab6d' stroke-width='1' fill='none'><path d='M0 6h26M46 6h26'/><g transform='translate(36 6)'><rect x='-4' y='-4' width='8' height='8'/><rect x='-4' y='-4' width='8' height='8' transform='rotate(45)'/></g></g></svg>") repeat-x center}
+.sttitle{font-family:"Mimo Arabic",serif;font-size:30px;color:#f3e6c6;flex:1}
+.stbtn{background:rgba(243,230,198,.10);color:#f3e6c6;border:1px solid rgba(243,230,198,.35);
+  border-radius:4px;padding:10px 20px;font-family:"NotoSansArabic",sans-serif;font-size:19px;cursor:pointer}
+.stbtn:focus,.stbtn:hover{background:#f3e6c6;color:var(--s-green)}
+.stbody{position:absolute;top:86px;bottom:0;left:0;right:0;overflow-y:auto;padding:26px 120px 60px;box-sizing:border-box}
+.stbody::-webkit-scrollbar{width:10px}
+.stbody::-webkit-scrollbar-thumb{background:#c9ab6d;border-radius:6px}
+/* the surah band: ours, drawn with two rules and a small star between them */
+.stband{margin:0 auto 22px;max-width:1500px;text-align:center}
+.stband-in{display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid var(--s-rule);
+  border-radius:3px;padding:12px 26px;background:linear-gradient(180deg,#fbf5e6,#f2e8d2);position:relative}
+.stband-in::before,.stband-in::after{content:"";position:absolute;left:8px;right:8px;height:1px;background:rgba(168,129,58,.45)}
+.stband-in::before{top:6px}.stband-in::after{bottom:6px}
+.stband-name{font-family:"Mimo Calli","Mimo Arabic",serif;font-size:44px;color:var(--s-green)}
+.stband-orn{width:26px;height:26px;flex:0 0 auto;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><g fill='none' stroke='%23a8813a' stroke-width='1.4'><rect x='6' y='6' width='14' height='14'/><rect x='6' y='6' width='14' height='14' transform='rotate(45 13 13)'/></g></svg>") center/contain no-repeat}
+.stband-meta{font-size:17px;color:var(--s-ink2);margin-top:8px;letter-spacing:.06em}
+.stflow{font-family:"Siraj Quran",serif;font-size:46px;line-height:2.05;text-align:justify;direction:rtl;
+  max-width:1500px;margin:0 auto;color:var(--s-ink)}
+.stayah{}
+/* the verse-end rosette: our own, an eight-point star with the number inside */
+.stmark{display:inline-block;width:52px;height:52px;vertical-align:-8px;margin:0 6px;position:relative}
+.stmark::before{content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='1.6'><rect x='12' y='12' width='28' height='28'/><rect x='12' y='12' width='28' height='28' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='19'/></g></svg>") center/contain no-repeat}
+.stmark-n{position:absolute;inset:0;display:grid;place-items:center;font-family:"NotoSansArabic",sans-serif;
+  font-size:17px;color:var(--s-gold);font-style:normal}
+/* night */
+.stwrap.night{background:radial-gradient(1400px 900px at 50% 30%,#12241d,#0a1512 78%);color:#e8e2d0}
+.stwrap.night .sttop{background:#08120f}
+.stwrap.night .stband-in{background:linear-gradient(180deg,#12251d,#0d1a15);border-color:rgba(232,192,114,.45)}
+.stwrap.night .stband-name{color:#f3e6c6}
+.stwrap.night .stband-meta{color:#a9b8ab}
+.stwrap.night .stflow{color:#efe9d6}
+.stwrap.night .stbtn{color:#f3e6c6}
