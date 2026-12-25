@@ -50,7 +50,7 @@ function playerBar(){
 }
 function showBar(on){
   playerBar();
-  bar.classList.toggle("hidden",!on);
+  bar.classList.toggle("hidden",!on||!(audio&&!audio.paused&&audio.src));
 }
 function setNow(){
   var it=items[idx]||{};
@@ -88,14 +88,68 @@ function render(){
   try{if(window.I18N&&I18N.apply)I18N.apply();}catch(e){}
   if(window.Quran&&window.Quran.page)window.Quran.page(c);
   else {setTimeout(render,80);return;}
-  /* the text mushaf is ours, so it gets its own door on the home screen rather
-   * than hiding behind the scanned page view */
-  var wrap=c.querySelector(".qbookwrap");
-  if(wrap&&window.SirajText&&!wrap.querySelector(".st-open")){
-    var b=el("button","qbook3 st-open","المصحف · نص");
-    b.onclick=function(){SirajText.show(1);};
-    wrap.appendChild(b);
+  /* 0.1.6: one door. The mushaf opens as the printed page, and the switch
+   * between the text and the page lives inside the reader, because it is one
+   * book seen two ways, not two features. The extra home-screen door is gone. */
+  if(window.SirajAr&&SirajAr.sweep)SirajAr.sweep(c);
+  continueBar(c);
+  watchSwitch();
+}
+/* the bar that carries him back to where he stopped: a page number now, because
+ * the reader is 604 pages and "the last page" was never a value */
+function continueBar(c){
+  if(!c||!window.SirajText)return;
+  var p=1;
+  try{p=parseInt(localStorage.getItem("siraj_text_page")||"1",10)||1;}catch(e){}
+  if(p<1||p>604)p=1;
+  var cont=c.querySelector(".qcont");
+  /* quran.js only draws its bar once a page has been opened; ours is the page
+   * number itself, so it is always there */
+  if(!cont){
+    var head=c.querySelector(".qhead2"), grid=c.querySelector(".qgrid2");
+    if(!head||!grid)return;
+    cont=el("button","qcont qgo2 f","");
+    head.parentNode.insertBefore(cont,grid);
   }
+  cont.textContent="";
+  cont.appendChild(el("div","","\u25B6"));
+  var box=el("div","");
+  box.appendChild(el("b","","متابعة القراءة"));
+  box.appendChild(el("small","","صفحة "+(window.SirajAr?SirajAr.arNum(p):p)+" من ٦٠٤"));
+  cont.appendChild(box);
+  cont.onclick=function(){SirajText.show(p);};
+}
+/* the switch inside the reader: the printed page and the text are the same 604
+ * pages, so the number carries across without a lookup */
+var switchT=0;
+function watchSwitch(){
+  if(switchT)return;
+  switchT=setInterval(function(){
+    var b=document.getElementById("st-to-text");
+    var open=!!(window.Quran&&Quran.mshafOpen&&Quran.mshafOpen());
+    var textOpen=!!(window.SirajText&&SirajText.state().open);
+    if(open&&!b&&document.getElementById("app")){
+      b=el("button","stswap","نص");
+      b.id="st-to-text";
+      b.onclick=function(){
+        var p=1;
+        try{p=(Quran.state().page|0)||1;}catch(e){}
+        try{Quran.mshafExit();}catch(e){}
+        setTimeout(function(){SirajText.show(p);},60);
+      };
+      document.getElementById("app").appendChild(b);
+    }
+    if(b)b.classList.toggle("on",open&&!textOpen);
+    document.body.classList.toggle("msh-on",!!open);
+    /* the bar is his: it is where the reciter and the playback options live, so
+     * it stays on a mushaf page. Only the text view, which has no player, hides it. */
+    if(bar&&textOpen)bar.classList.add("hidden");
+    if(bar&&open&&!textOpen&&items.length)bar.classList.remove("hidden");
+    /* the app refits the page on every image load with a box measured in the
+     * scaled canvas; ours has to be the last word, so keep it running while the
+     * mushaf is open */
+    if(open)fitPage();
+  },400);
 }
 document.addEventListener("keydown",function(e){
   var k=e.keyCode||0;
@@ -121,18 +175,41 @@ document.addEventListener("keydown",function(e){
  * page keeps the same proportion of the screen at every window size and a page
  * of any proportions is shown whole.
  */
-var CANVAS_W=1920,CANVAS_H=1080,HEADER=88,SIDE=40,BOTTOM=40; /* kept for fitPage() as a backstop */
+var CANVAS_W=1920,CANVAS_H=1080,HEADER=88,SIDE=40,BOTTOM=40,PLAYER_H=64; /* kept for fitPage() as a backstop */
 function fitPage(){
   var wraps=document.querySelectorAll(".mshimgwrap");
-  if(!wraps.length)return;
+  var full=document.body.classList.contains("msh-on");
+  var stage=document.querySelector(".mshstage");
+  /* the box the pages may use: between the mushaf's own top bar and the player
+   * bar at the bottom, with a margin. Anything outside it is cropped, which is
+   * exactly what happened: the stage ran from under the header to under the bar. */
+  var k=1,app=document.getElementById("app");
+  if(app){var ar2=app.getBoundingClientRect();if(ar2.width)k=ar2.width/CANVAS_W||1;}
+  /* the two bars are fixed furniture of the mushaf view: the chips bar sits at
+   * the top of the canvas, the player at the bottom. Measuring them per frame
+   * gave a moving box (they fade and slide), so the box is these constants:
+   * 140 px down to 992 px, the whole page pair inside it, nothing cut. */
+  var topPx=140,botPx=CANVAS_H-88;
+  if(full&&stage){
+    stage.style.setProperty("top",topPx+"px","important");
+    stage.style.setProperty("height",Math.max(200,botPx-topPx)+"px","important");
+  }
+  var bw=full?CANVAS_W-24:CANVAS_W-SIDE*2,bh=full?Math.max(200,botPx-topPx):CANVAS_H-HEADER-BOTTOM;
   var spread=document.querySelector(".mshwrap")&&document.querySelector(".mshwrap").classList.contains("sp");
-  var bw=CANVAS_W-SIDE*2,bh=CANVAS_H-HEADER-BOTTOM;
   if(spread)bw=Math.floor((bw-24)/2);
-  for(var i=0;i<wraps.length;i++){
+  /* the pages are placed by us, in canvas pixels, inside the box between the two
+   * bars: the app's stage is measured inside a scaled canvas and moves under us,
+   * which is how the pair ended up cropped at both ends */
+  var n=wraps.length, box=document.querySelector(".mshstage");
+  if(box){box.style.setProperty("overflow","visible","important");
+    box.style.setProperty("top","0","important");box.style.setProperty("height",CANVAS_H+"px","important");
+    box.style.setProperty("left","0","important");box.style.setProperty("width",CANVAS_W+"px","important");}
+  var placed=[];
+  for(var i=0;i<n;i++){
     var iw=wraps[i],im=iw.querySelector(".mshim");
     if(!im)continue;
     var nw=+(im.getAttribute("data-w")||0),nh=+(im.getAttribute("data-h")||0);
-    if(!nw||!nh)continue;
+    if(!nw||!nh){placed.push(null);continue;}
     var ar=nw/nh,w=Math.min(bw,bh*ar),h=w/ar;
     im.style.maxWidth="none";im.style.maxHeight="none";
     iw.style.maxWidth="none";iw.style.maxHeight="none";
@@ -142,12 +219,29 @@ function fitPage(){
     if(pg&&pg.style&&pg.getAttribute("data-page")){
       pg.style.transform="scale("+(w/nw)+")";pg.style.transformOrigin="0 0";
     }
+    placed.push({el:iw,w:w,h:h});
+  }
+  var real=placed.filter(Boolean);
+  if(real.length){
+    var total=0,j;
+    for(j=0;j<real.length;j++)total+=real[j].w;
+    total+=24*(real.length-1);
+    var start=Math.round((CANVAS_W-total)/2),top=Math.round(topPx+Math.max(0,(bh-real[0].h)/2));
+    for(j=0;j<real.length;j++){
+      var x=start;
+      for(var q=0;q<j;q++)x+=real[q].w+24;
+      /* an Arabic book opens with the earlier page on the right */
+      if(real.length>1)x=start+(total-real[j].w)-(x-start);
+      /* our top is in canvas pixels, the element's box starts lower than the
+       * canvas top, so take that offset out or the page hangs into the bar */
+      var parTop=real[j].el.parentElement?real[j].el.parentElement.getBoundingClientRect().top/k:0;
+      real[j].el.style.position="absolute";
+      real[j].el.style.setProperty("top",Math.round(top-parTop)+"px","important");
+      real[j].el.style.setProperty("left",x+"px","important");
+      real[j].el.style.setProperty("margin","0","important");
+    }
   }
 }
-/* 0.1.3: a television is 16:9, and one mushaf page fitted by height fills only a
- * third of that width, which reads as an empty screen with a page in it. On a
- * wide screen the app shows the pair, as a real mushaf is opened; on a phone it
- * stays a single page. */
 function wantSpread(){
   var w=window.innerWidth||CANVAS_W,h=window.innerHeight||CANVAS_H;
   return (w/h)>=1.2;

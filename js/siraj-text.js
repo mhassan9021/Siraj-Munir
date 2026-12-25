@@ -1,61 +1,146 @@
-/* سراج منير — the text mushaf.
+/* سراج منير — the text mushaf, as 604 pages.
  *
- * The scanned page view is the app's original reader; this is the one that can
- * be highlighted, searched, translated and read at any size. The text is
- * Tanzil's Uthmani text, unmodified, credited in About/Sources.
+ * The scanned page view is the app's original reader. This is the text one: the
+ * Uthmani text of Tanzil, unmodified, credited in SOURCES.md and in About.
  *
- * The ornament is ours: the surah band, the verse-end rosette and the rule are
- * drawn here in CSS and SVG, not taken from anywhere.
+ * 0.1.6: a mushaf of 604 pages, not a surah scroll. On the TV the scroll model
+ * left al-Fatiha as three small lines on an empty sheet and ran al-Ma'idah off
+ * the bottom edge mid-line. Now the page breaks come from the printed Madani
+ * mushaf (a page index of the 604 pages), the text of one page is set to fill
+ * the frame, and reading is page turns. That also makes "where I stopped" a
+ * page number, 1 to 604.
+ *
+ * The ornament is ours: the surah band, the verse rosette, the page frame and
+ * the rules are drawn here in CSS and SVG, not taken from anywhere.
  */
 (function(){
 var T=window.SIRAJ_TEXT||{};
-var st={open:0,surah:1,day:1,el:null};
+var PG=window.SIRAJ_PAGES||[];
 var NAMES=(window.SURAHS||[]).map(function(x){return x[1]});
 var META=(window.SURAH_META||[]);
-var JUZ=(window.QURAN_MAP||{});
+var BASMALA=(T["1"]||[])[0]||"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+var TOTAL=PG.length||604;
+
+var st={open:0,page:1,day:1,el:null,fs:0,lines:0};
+var BASE_FS=58, MAX_UP=1.55, MIN_FS=26;
+
 function ar(n){var d="٠١٢٣٤٥٦٧٨٩";return String(n).replace(/[0-9]/g,function(c){return d[+c]});}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-function juzOf(surah){
-  /* the juz a surah starts in, from the page map the app already carries */
-  var p=(JUZ[String(surah)]||[1])[0]||1;
+function juzOf(surah,ayah){
   var J=[[1,1],[2,22],[2,42],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
   var j=1;
-  for(var i=0;i<J.length;i++){var s=J[i][0],a=J[i][1];if(surah>s||(surah===s))j=i+1;}
+  for(var i=0;i<J.length;i++){
+    if(surah>J[i][0]||(surah===J[i][0]&&ayah>=J[i][1]))j=i+1;
+  }
   return j;
 }
-function band(surah){
-  var b=el("div","stband");
+/* the ayahs on one printed page: from this page's start to the next page's */
+function pageVerses(p){
+  var s0=PG[p-1], s1=PG[p]||[115,1];
+  var out=[], s=s0[0], a=s0[1];
+  while(s<s1[0]||(s===s1[0]&&a<s1[1])){
+    var list=T[String(s)];
+    if(!list||!list[a-1])break;
+    out.push([s,a,list[a-1]]);
+    a++;
+    if(list&&a>list.length){s++;a=1;}
+  }
+  return out;
+}
+function band(surah,small){
+  var b=el("div","stband"+(small?" small":""));
   var top=el("div","stband-in");
   top.appendChild(el("span","stband-orn left"));
   top.appendChild(el("span","stband-name",NAMES[surah-1]||("سورة "+surah)));
   top.appendChild(el("span","stband-orn right"));
   b.appendChild(top);
   var m=META[surah-1]||[];
-  b.appendChild(el("div","stband-meta",(m[1]==="M"?"مكية":"مدنية")+" · "+ar(m[0]||0)+" آية · الجزء "+ar(juzOf(surah))));
+  b.appendChild(el("div","stband-meta",(m[1]==="M"?"مكية":"مدنية")+" · "+ar(m[0]||0)+" آية"));
   return b;
 }
-function ayahSpan(n,text){
-  var s=el("span","stayah");
-  s.setAttribute("data-ayah",n);
-  s.appendChild(document.createTextNode(text+" "));
+function ayahSpan(s,a,text){
+  var sp=el("span","stayah");
+  sp.setAttribute("data-ayah",s+":"+a);
+  sp.appendChild(document.createTextNode(text+" "));
   var m=el("span","stmark");
-  m.setAttribute("aria-label","آية "+n);
-  m.appendChild(el("i","stmark-n",ar(n)));
-  s.appendChild(m);
-  return s;
+  m.setAttribute("aria-label","آية "+a);
+  m.appendChild(el("i","stmark-n",ar(a)));
+  sp.appendChild(m);
+  return sp;
 }
 function render(){
   if(!st.el)return;
   var body=st.el.querySelector(".stbody");
   body.textContent="";
-  var surah=st.surah, list=T[String(surah)]||[];
-  body.appendChild(band(surah));
+  var page=el("div","stpage cur");
   var flow=el("div","stflow");
-  for(var i=0;i<list.length;i++)flow.appendChild(ayahSpan(i+1,list[i]));
-  body.appendChild(flow);
-  st.el.querySelector(".sttitle").textContent=NAMES[surah-1]||("سورة "+surah);
-  body.scrollTop=0;
-  try{localStorage.setItem("siraj_text_pos",JSON.stringify({s:surah}));}catch(e){}
+  var inner=el("div","stinner");
+  flow.appendChild(inner);
+  var verses=pageVerses(st.page);
+  var first=verses[0]||[1,1];
+  var foot=el("div","stfoot");
+  var head=null;
+  /* the band belongs at the top of the page when a surah begins here */
+  if(verses.length&&first[1]===1){
+    head=band(first[0],false);
+    page.appendChild(head);
+    if(first[0]!==1&&first[0]!==9)inner.appendChild(el("div","stbasmala",BASMALA));
+  }
+  page.appendChild(flow);
+  page.appendChild(foot);
+  for(var i=0;i<verses.length;i++){
+    var s=verses[i][0], a=verses[i][1];
+    /* a surah that starts part-way down the page: a small band, then the basmala */
+    if(a===1&&i>0){
+      inner.appendChild(band(s,true));
+      if(s!==1&&s!==9)inner.appendChild(el("div","stbasmala",BASMALA));
+    }
+    inner.appendChild(ayahSpan(s,a,verses[i][2]));
+  }
+  body.appendChild(page);
+  /* the page fills the frame: the largest type this page's text fits in.
+   * Growing proportionally oscillates (one more word wraps to a new line, the
+   * type shrinks, the line goes away, it grows again), so search for the size
+   * instead of chasing it. */
+  var lo=16, hi=BASE_FS*MAX_UP, best=16;
+  flow.style.fontSize=hi+"px";
+  if(inner.getBoundingClientRect().height<=flow.clientHeight){
+    best=hi;
+  }else{
+    for(var g=0;g<8;g++){
+      var mid=(lo+hi)/2;
+      flow.style.fontSize=mid+"px";
+      if(inner.getBoundingClientRect().height<=flow.clientHeight){best=mid;lo=mid;}
+      else{hi=mid;}
+    }
+  }
+  var fs=Math.floor(best*10)/10;
+  flow.style.fontSize=fs+"px";
+  /* the search stops at the last size that fits, but a rounded size can still
+   * leave a line hanging over the edge: walk it down until nothing is clipped */
+  var guard=0;
+  while(guard++<8 && inner.getBoundingClientRect().height>flow.clientHeight+0.5 && fs>16){
+    fs=Math.max(16,Math.floor(fs*0.97*10)/10);
+    flow.style.fontSize=fs+"px";
+  }
+  st.fs=Math.round(fs*10)/10;
+  var lh=parseFloat(getComputedStyle(flow).lineHeight)||0;
+  st.lines=Math.round(flow.clientHeight/lh*10)/10;
+  st.contentH=Math.round(inner.getBoundingClientRect().height);
+  /* the foot of the page: surah, juz, page */
+  var last=verses[verses.length-1]||first;
+  var nm=NAMES[last[0]-1]||("سورة "+last[0]);
+  foot.appendChild(el("span","stfoot-l","الجزء "+ar(juzOf(last[0],last[1]))));
+  foot.appendChild(el("span","stfoot-c",nm));
+  foot.appendChild(el("span","stfoot-r","صفحة "+ar(st.page)+" من "+ar(TOTAL)));
+  /* header line and the khatma bar */
+  var title=st.el.querySelector(".sttitle");
+  var names={};
+  verses.forEach(function(v){names[NAMES[v[0]-1]||v[0]]=1;});
+  title.textContent=(head?NAMES[first[0]-1]:nm)+(verses.length?"  ·  "+ar(st.page)+" / "+ar(TOTAL):"");
+  var bar=st.el.querySelector(".stbar i");
+  if(bar)bar.style.width=(st.page/TOTAL*100).toFixed(2)+"%";
+  try{localStorage.setItem("siraj_text_page",String(st.page));}catch(e){}
 }
 function build(){
   if(st.el)return st.el;
@@ -64,36 +149,51 @@ function build(){
   var top=el("div","sttop");
   var title=el("div","sttitle","");
   var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn","ليلي"), close=el("button","stbtn","رجوع");
-  prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+  /* the same 604 pages, the other rendering: the printed page of this page */
+  var page=el("button","stbtn","الصفحة الممسوحة");
+  page.onclick=function(){
+    var p=st.page;hide();
+    setTimeout(function(){try{if(window.Quran&&Quran.openMushaf)Quran.openMushaf(p);}catch(e){}},60);
+  };
+  prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
   day.onclick=function(){st.day=st.day?0:1;w.classList.toggle("night",!st.day);day.textContent=st.day?"ليلي":"نهاري"};
   close.onclick=function(){hide()};
-  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(day);top.appendChild(close);
+  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(day);top.appendChild(close);
+  var bar=el("div","stbar");bar.appendChild(el("i"));
   var body=el("div","stbody");
-  w.appendChild(top);w.appendChild(body);
+  w.appendChild(top);w.appendChild(bar);w.appendChild(body);
   document.body.appendChild(w);
   st.el=w;
   return w;
 }
-function go(d){
-  var s=Math.min(114,Math.max(1,st.surah+d));
-  if(s!==st.surah){st.surah=s;render();}
+function turn(d){
+  if(!st.open)return;
+  var p=Math.min(TOTAL,Math.max(1,st.page+d));
+  if(p!==st.page){st.page=p;render();}
 }
-function show(surah){
+function goPage(p){
+  p=Math.min(TOTAL,Math.max(1,p|0));
+  st.page=p;render();
+}
+function show(p){
   build();
-  st.open=1;st.surah=surah||st.surah||1;
+  st.open=1;
+  if(p)st.page=Math.min(TOTAL,Math.max(1,p|0));
+  else{try{var v=parseInt(localStorage.getItem("siraj_text_page")||"1",10);if(v>=1&&v<=TOTAL)st.page=v;}catch(e){}}
   st.el.classList.add("on");
   render();
+  /* the first layout can happen before Amiri Quran is ready, and then the real
+   * font is wider than the fallback: measure again once it is loaded */
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(st.open)render();});}catch(e){}
 }
-function hide(){if(st.el){st.el.classList.remove("on");}st.open=0;}
+function hide(){if(st.el)st.el.classList.remove("on");st.open=0;}
 document.addEventListener("keydown",function(e){
   if(!st.open)return;
   var k=e.keyCode||0;
   if(k===27||k===461||k===8){e.preventDefault();e.stopPropagation();hide();return;}
-  if(k===37){e.preventDefault();go(-1);return;}
-  if(k===39){e.preventDefault();go(1);return;}
-  var b=st.el.querySelector(".stbody");
-  if(k===38){e.preventDefault();b.scrollTop-=240;return;}
-  if(k===40){e.preventDefault();b.scrollTop+=240;return;}
+  if(k===37||k===40||k===34){e.preventDefault();turn(1);return;}   /* left / down / page down */
+  if(k===39||k===38||k===33){e.preventDefault();turn(-1);return;}  /* right / up / page up */
 },true);
-window.SirajText={show:show,hide:hide,state:function(){return {open:st.open,surah:st.surah,day:st.day}},go:go};
+window.SirajText={show:show,hide:hide,turn:turn,go:turn,goPage:goPage,
+  state:function(){return {open:st.open,page:st.page,total:TOTAL,day:st.day,fs:st.fs,lines:st.lines};}};
 })();

@@ -148,28 +148,67 @@ main#main{padding:26px 56px 34px!important}
 .stbtn{background:rgba(243,230,198,.10);color:#f3e6c6;border:1px solid rgba(243,230,198,.35);
   border-radius:4px;padding:10px 20px;font-family:"NotoSansArabic",sans-serif;font-size:19px;cursor:pointer}
 .stbtn:focus,.stbtn:hover{background:#f3e6c6;color:var(--s-green)}
-.stbody{position:absolute;top:86px;bottom:0;left:0;right:0;overflow-y:auto;padding:26px 120px 60px;box-sizing:border-box}
-.stbody::-webkit-scrollbar{width:10px}
-.stbody::-webkit-scrollbar-thumb{background:#c9ab6d;border-radius:6px}
+.stbar{position:absolute;top:86px;left:0;right:0;height:6px;background:rgba(168,129,58,.18);z-index:61}
+.stbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a765,var(--s-gold))}
+.stbody{position:absolute;top:92px;bottom:0;left:0;right:0;overflow:hidden;padding:0}
+/* the basmala opens a surah on its own line, the way the book sets it */
+.stbasmala{text-align:center;font-family:"Siraj Quran",serif;font-size:.9em;line-height:1.7;color:#3f6b52;margin:.1em 0 0}
+.stband.small{margin:14px auto 6px}
+.stband.small .stband-name{font-size:30px}
+.stband.small .stband-in{padding:4px 18px}
+.stband.small .stband-orn{width:18px;height:18px}
+.stband.small .stband-meta{font-size:15px;margin-top:4px}
+/* the page: a fixed leaf, 1600x900 canvas px, so a short surah fills the frame
+ * instead of sitting at the top of an empty sheet. Pages are stacked on top of
+ * each other and only the current one is shown; the app pours the ayahs in. */
+.stpage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:1600px;height:900px;box-sizing:border-box;padding:30px 92px 18px;
+  display:flex;flex-direction:column;visibility:hidden;
+  background:linear-gradient(180deg,#fdf8ec,#f6eeda 70%,#f2e8d2);
+  border:1px solid var(--s-rule);
+  box-shadow:0 0 0 8px #fbf5e6,0 0 0 9px rgba(168,129,58,.5),0 20px 36px rgba(90,70,30,.25)}
+.stpage.cur{visibility:visible}
+.stpage::after{content:"";position:absolute;inset:14px;border:1px solid rgba(168,129,58,.28);pointer-events:none}
 /* the surah band: ours, drawn with two rules and a small star between them */
-.stband{margin:0 auto 22px;max-width:1500px;text-align:center}
-.stband-in{display:flex;align-items:center;justify-content:center;gap:18px;border:1px solid var(--s-rule);
-  border-radius:3px;padding:12px 26px;background:linear-gradient(180deg,#fbf5e6,#f2e8d2);position:relative}
+.stband{margin:0 auto 18px;width:100%;text-align:center;flex:0 0 auto}
+.stband-in{display:flex;align-items:center;justify-content:center;gap:20px;border:1px solid var(--s-rule);
+  border-radius:3px;padding:10px 26px;background:linear-gradient(180deg,#fbf5e6,#f2e8d2);position:relative}
 .stband-in::before,.stband-in::after{content:"";position:absolute;left:8px;right:8px;height:1px;background:rgba(168,129,58,.45)}
 .stband-in::before{top:6px}.stband-in::after{bottom:6px}
-.stband-name{font-family:"Mimo Calli","Mimo Arabic",serif;font-size:44px;color:var(--s-green)}
-.stband-orn{width:26px;height:26px;flex:0 0 auto;
+.stband-name{font-family:"NotoSansArabic","Mimo Arabic",sans-serif;font-weight:700;font-size:44px;color:var(--s-green);line-height:1.3;letter-spacing:0}
+.stband-orn{width:28px;height:28px;flex:0 0 auto;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><g fill='none' stroke='%23a8813a' stroke-width='1.4'><rect x='6' y='6' width='14' height='14'/><rect x='6' y='6' width='14' height='14' transform='rotate(45 13 13)'/></g></svg>") center/contain no-repeat}
-.stband-meta{font-size:17px;color:var(--s-ink2);margin-top:8px;letter-spacing:.06em}
-.stflow{font-family:"Siraj Quran",serif;font-size:46px;line-height:2.05;text-align:justify;direction:rtl;
-  max-width:1500px;margin:0 auto;color:var(--s-ink)}
+.stband-meta{font-size:20px;color:var(--s-ink2);margin-top:7px;letter-spacing:.06em}
+/* the ayah text: the app sets the size, this is only the shape */
+.stinner{display:block;width:100%}
+.stflow{font-family:"Siraj Quran",serif;font-size:70px;line-height:1.9;text-align:justify;direction:rtl;
+  flex:1 1 auto;min-height:0;overflow:hidden;color:var(--s-ink);padding:6px 2px 0;
+  display:flex;flex-direction:column;justify-content:center}
 .stayah{}
-/* the verse-end rosette: our own, an eight-point star with the number inside */
-.stmark{display:inline-block;width:52px;height:52px;vertical-align:-8px;margin:0 6px;position:relative}
+/* the verse-end rosette: our own, an eight-point star with the number inside.
+ * Sized in em so it grows with the text: at 70px an ayah line gets a 63px
+ * rosette with a 28px number, which reads from across a room. */
+.stmark{display:inline-block;width:1.16em;height:1.16em;vertical-align:-.22em;margin:0 .34em;position:relative}
 .stmark::before{content:"";position:absolute;inset:0;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='1.6'><rect x='12' y='12' width='28' height='28'/><rect x='12' y='12' width='28' height='28' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='19'/></g></svg>") center/contain no-repeat}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='2.6'><rect x='11' y='11' width='30' height='30'/><rect x='11' y='11' width='30' height='30' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='20'/></g></svg>") center/contain no-repeat}
 .stmark-n{position:absolute;inset:0;display:grid;place-items:center;font-family:"NotoSansArabic",sans-serif;
-  font-size:17px;color:var(--s-gold);font-style:normal}
+  font-size:.62em;color:#6d5219;font-style:normal;font-weight:700}
+/* the foot of the page: surah name, page, juz — the printed mushaf's habit */
+.stfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  margin-top:10px;padding-top:8px;border-top:1px solid rgba(168,129,58,.35);
+  font-size:20px;color:var(--s-ink2);letter-spacing:.04em}
+.stfoot-c{color:var(--s-gold);font-weight:700}
+/* the printed page gets the whole canvas: the app's header steps aside while the
+ * mushaf is open, so the pair is as large as a 16:9 screen allows */
+body.msh-on #top{display:none!important}
+body.msh-on .mshstage{top:0!important;height:1080px!important;left:0!important;width:1920px!important}
+body.msh-on .mshwrap{background:#e6d9ba!important}
+/* the switch between the two renderings of the same 604 pages */
+.stswap{position:absolute;z-index:80;top:104px;left:44px;display:none;
+  background:rgba(251,245,230,.95);color:var(--s-green);border:1px solid var(--s-rule);
+  border-radius:4px;padding:9px 22px;font-family:"NotoSansArabic",sans-serif;font-size:22px;cursor:pointer}
+.stswap.on{display:block}
+.stswap:focus,.stswap:hover{background:#fffdf4;box-shadow:0 0 0 2px rgba(168,129,58,.4)}
 /* night */
 .stwrap.night{background:radial-gradient(1400px 900px at 50% 30%,#12241d,#0a1512 78%);color:#e8e2d0}
 .stwrap.night .sttop{background:#08120f}
@@ -177,4 +216,14 @@ main#main{padding:26px 56px 34px!important}
 .stwrap.night .stband-name{color:#f3e6c6}
 .stwrap.night .stband-meta{color:#a9b8ab}
 .stwrap.night .stflow{color:#efe9d6}
+.stwrap.night .stbasmala{color:#d8c48d}
+.stwrap.night .stbar{background:rgba(232,192,114,.14)}
+.stwrap.night .stpage{background:linear-gradient(180deg,#12251d,#0e1c16 70%,#0b1712);
+  border-color:rgba(232,192,114,.35);box-shadow:0 0 0 8px #0d1a15,0 0 0 9px rgba(232,192,114,.35),0 20px 36px rgba(0,0,0,.5)}
+.stwrap.night .stpage::after{border-color:rgba(232,192,114,.22)}
+.stwrap.night .stband-in{background:linear-gradient(180deg,#12251d,#0d1a15);border-color:rgba(232,192,114,.45)}
+.stwrap.night .stband-name{color:#f3e6c6}
+.stwrap.night .stband-meta{color:#a9b8ab}
+.stwrap.night .stfoot{color:#a9b8ab;border-top-color:rgba(232,192,114,.3)}
+.stwrap.night .stfoot-c{color:#e8c072}
 .stwrap.night .stbtn{color:#f3e6c6}
