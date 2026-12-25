@@ -22,8 +22,8 @@ Each package is the same app, wrapped for one platform. Take the one for the dev
 
 | Package | File | For |
 |---|---|---|
-| LG webOS | `sirajmunir_0.1.4_all.ipk` | LG TVs, installed with Developer Mode |
-| Samsung Tizen | `sirajmunir-tizen-0.1.4.wgt` | Samsung TVs, installed with Tizen Studio in Developer Mode |
+| LG webOS | `sirajmunir_0.1.5_all.ipk` | LG TVs, installed with Developer Mode |
+| Samsung Tizen | `sirajmunir-tizen-0.1.5.wgt` | Samsung TVs, installed with Tizen Studio in Developer Mode |
 | Android | `sirajmunir-android.apk` | Android phones, tablets and Android TV boxes |
 | Windows | `sirajmunir-windows-64bit-folder.zip` | Windows 10/11, 64-bit. Unzip the whole folder and run `SirajMunir.exe` inside it |
 
@@ -31,9 +31,9 @@ Every file is on the [latest release](https://github.com/mhassan9021/Siraj-Munir
 
 ## Install
 
-**LG webOS.** Turn on Developer Mode on the TV (Developer Mode app, free LG account), note the TV's IP and the passphrase, then from a computer with the webOS CLI run `ares-install --device tv sirajmunir_0.1.4_all.ipk`. Developer Mode expires after 1000 hours; re-arm it the same way.
+**LG webOS.** Turn on Developer Mode on the TV (Developer Mode app, free LG account), note the TV's IP and the passphrase, then from a computer with the webOS CLI run `ares-install --device tv sirajmunir_0.1.5_all.ipk`. Developer Mode expires after 1000 hours; re-arm it the same way.
 
-**Samsung Tizen.** Put the TV in Developer Mode (Apps panel, enter 12345, set the host PC's IP, reboot), connect with Tizen Studio's Device Manager, then install `sirajmunir-tizen-0.1.4.wgt`. A `.wgt` cannot be installed from a USB stick.
+**Samsung Tizen.** Put the TV in Developer Mode (Apps panel, enter 12345, set the host PC's IP, reboot), connect with Tizen Studio's Device Manager, then install `sirajmunir-tizen-0.1.5.wgt`. A `.wgt` cannot be installed from a USB stick.
 
 **Android / Android TV.** Copy the `.apk` to the device and open it, allowing installs from that source when asked. On Android TV, use a file manager such as "Send files to TV" to get the file onto the TV.
 
@@ -41,6 +41,7 @@ Every file is on the [latest release](https://github.com/mhassan9021/Siraj-Munir
 
 ## What it does
 - The mushaf, page by page, with the ayah marked under your finger or remote.
+- A text mushaf as well as the scanned page: the Uthmani text in the Amiri Quran typeface, day and night, surah by surah, with the ayah number in the verse marker. Added in 0.1.5 and still a preview: it has no settings panels yet.
 - The surah list, with the reciter chosen per surah and remembered.
 - Quran radio, with the station list.
 - Works on a TV remote: arrow keys and OK, back to leave.
@@ -51,7 +52,7 @@ This repository does not carry the Quran engine. The shared files — `js/quran.
 
 ## Status
 
-Version 0.1.4. The LG, Samsung and Windows packages are built from the same payload; the Windows build was launched and checked on this machine. **The Android package has been verified statically (package name, activity, signed) but has not been launched on an Android device** — no device was available. If you install it and it does not start, that is a known open item, not something you did wrong.
+Version 0.1.5, a preview of the text mushaf: it reads the Uthmani text in Amiri Quran, day and night, surah by surah, and nothing else yet (no settings panels, no word tap, no tafsir, no audio in the text view). The Quran text is Tanzil's, unmodified; the typeface is Amiri Quran under the SIL Open Font License. Both credits are in `SOURCES.md`, which the About screen renders. The LG, Samsung and Windows packages are built from the same payload; the Windows build was launched and checked on this machine. **The Android package has been verified statically (package name, activity, signed) but has not been launched on an Android device** — no device was available. If you install it and it does not start, that is a known open item, not something you did wrong.
 
 ## Licence
 
