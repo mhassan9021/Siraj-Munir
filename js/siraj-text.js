@@ -85,8 +85,8 @@ function overflowPx(flow,inner){
   var fr=flow.getBoundingClientRect();
   var last=inner.lastElementChild;
   var br=last?last.getBoundingClientRect().bottom:inner.getBoundingClientRect().bottom;
-  var over=br-(fr.bottom-6);
-  var hOver=inner.getBoundingClientRect().height-(flow.clientHeight-6);
+  var over=br-(fr.bottom-18);
+  var hOver=inner.getBoundingClientRect().height-(flow.clientHeight-18);
   return Math.max(over,hOver);
 }
 function render(){

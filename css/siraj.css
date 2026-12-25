@@ -198,11 +198,11 @@ main#main{padding:26px 56px 34px!important}
  * rosette with a 28px number, which reads from across a room. */
 /* the last word of an ayah and its marker never part company */
 .stglue{white-space:nowrap}
-.stmark{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.34em;margin:0 .5em;position:relative}
+.stmark{display:inline-block;width:1.15em;height:1.45em;vertical-align:-.34em;margin:0 .22em;position:relative}
 .stmark::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='3'><rect x='11' y='11' width='30' height='30'/><rect x='11' y='11' width='30' height='30' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='20'/></g></svg>") center/contain no-repeat}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%2316352a' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%2316352a'><circle cx='49' cy='38' r='0.85'/><circle cx='48.35' cy='32.65' r='0.85'/><circle cx='46.46' cy='27.62' r='0.85'/><circle cx='43.46' cy='23.13' r='0.85'/><circle cx='39.54' cy='19.44' r='0.85'/><circle cx='34.94' cy='16.73' r='0.85'/><circle cx='30' cy='15.17' r='0.85'/><circle cx='25.06' cy='16.73' r='0.85'/><circle cx='20.46' cy='19.44' r='0.85'/><circle cx='16.54' cy='23.13' r='0.85'/><circle cx='13.54' cy='27.62' r='0.85'/><circle cx='11.65' cy='32.65' r='0.85'/><circle cx='11' cy='38' r='0.85'/><circle cx='11.65' cy='43.35' r='0.85'/><circle cx='13.54' cy='48.38' r='0.85'/><circle cx='16.54' cy='52.87' r='0.85'/><circle cx='20.46' cy='56.56' r='0.85'/><circle cx='25.06' cy='59.27' r='0.85'/><circle cx='30' cy='60.83' r='0.85'/><circle cx='34.94' cy='59.27' r='0.85'/><circle cx='39.54' cy='56.56' r='0.85'/><circle cx='43.46' cy='52.87' r='0.85'/><circle cx='46.46' cy='48.38' r='0.85'/><circle cx='48.35' cy='43.35' r='0.85'/></g><g fill='none' stroke='%2316352a' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
 .stmark-n{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-family:"NotoSansArabic",sans-serif;
-  font-size:.66em;color:#6d5219;font-style:normal;font-weight:700}
+  font-size:.62em;color:#16352a;font-style:normal;font-weight:700;padding-bottom:.06em}
 /* the foot of the page: surah name, page, juz — the printed mushaf's habit */
 .stfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
   margin-top:10px;padding-top:8px;border-top:1px solid rgba(168,129,58,.35);
@@ -236,6 +236,40 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar,#main::-
 body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;border-color:rgba(232,192,114,.45)!important}
 .stswap.on{display:block}
 .stswap:focus,.stswap:hover{background:#fffdf4;box-shadow:0 0 0 2px rgba(168,129,58,.4)}
+/* night. The colours are variables on the night container, so a second dark
+ * palette (navy, slate) can be added by setting these six values and the page,
+ * the stops and the buttons all follow. The stop is a solid disc with the number
+ * cut out of it in the page's own dark, because an outline ring is invisible at
+ * sofa distance on a dark page. */
+.stwrap.night{
+  --n-bg1:#12241d; --n-bg2:#0a1512;
+  --n-page1:#12251d; --n-page2:#0e1c16; --n-page3:#0b1712;
+  --n-ink:#efe9d6; --n-dim:#a9b8ab;
+  --n-gold:#d3b273; --n-gold-lite:#f0d79a; --n-gold-soft:rgba(232,192,114,.4);
+  background:radial-gradient(1400px 900px at 50% 30%,var(--n-bg1),var(--n-bg2) 78%);color:var(--n-ink)}
+.stwrap.night .sttop{background:var(--n-page3)}
+.stwrap.night .stband-in{background:linear-gradient(180deg,var(--n-page1),var(--n-page2));border-color:var(--n-gold-soft)}
+.stwrap.night .stband-name{color:#f3e6c6}
+.stwrap.night .stband-meta{color:var(--n-dim)}
+.stwrap.night .stflow{color:var(--n-ink)}
+.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%23efe9d6' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%23efe9d6'><circle cx='49' cy='38' r='0.85'/><circle cx='48.35' cy='32.65' r='0.85'/><circle cx='46.46' cy='27.62' r='0.85'/><circle cx='43.46' cy='23.13' r='0.85'/><circle cx='39.54' cy='19.44' r='0.85'/><circle cx='34.94' cy='16.73' r='0.85'/><circle cx='30' cy='15.17' r='0.85'/><circle cx='25.06' cy='16.73' r='0.85'/><circle cx='20.46' cy='19.44' r='0.85'/><circle cx='16.54' cy='23.13' r='0.85'/><circle cx='13.54' cy='27.62' r='0.85'/><circle cx='11.65' cy='32.65' r='0.85'/><circle cx='11' cy='38' r='0.85'/><circle cx='11.65' cy='43.35' r='0.85'/><circle cx='13.54' cy='48.38' r='0.85'/><circle cx='16.54' cy='52.87' r='0.85'/><circle cx='20.46' cy='56.56' r='0.85'/><circle cx='25.06' cy='59.27' r='0.85'/><circle cx='30' cy='60.83' r='0.85'/><circle cx='34.94' cy='59.27' r='0.85'/><circle cx='39.54' cy='56.56' r='0.85'/><circle cx='43.46' cy='52.87' r='0.85'/><circle cx='46.46' cy='48.38' r='0.85'/><circle cx='48.35' cy='43.35' r='0.85'/></g><g fill='none' stroke='%23efe9d6' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
+.stwrap.night .stmark-n{color:#efe9d6;font-weight:700}
+.stwrap.night .stbasmala{color:var(--n-gold)}
+.stwrap.night .stbar{background:rgba(232,192,114,.14)}
+.stwrap.night .stbar i{background:linear-gradient(90deg,var(--n-gold),var(--n-gold-lite))}
+.stwrap.night .stpage{background:linear-gradient(180deg,var(--n-page1),var(--n-page2) 70%,var(--n-page3));
+  border-color:var(--n-gold-soft);box-shadow:0 0 0 8px var(--n-page3),0 0 0 9px rgba(232,192,114,.35),0 20px 36px rgba(0,0,0,.5)}
+.stwrap.night .stpage::after{border-color:rgba(232,192,114,.22)}
+.stwrap.night .stfoot{color:var(--n-dim);border-top-color:rgba(232,192,114,.3)}
+.stwrap.night .stfoot-c{color:var(--n-gold)}
+.stwrap.night .stbtn{color:#f3e6c6!important}
+.stwrap.night .stbtn:focus,.stwrap.night .stbtn:hover{background:#f3e6c6!important;color:var(--n-page3)!important}
+.stswap{position:absolute;z-index:80;top:6px;left:24px;display:none;line-height:1.1;
+  background:#f7efdc!important;color:#123a2e!important;border:1px solid rgba(168,129,58,.6)!important;
+  border-radius:4px;padding:5px 16px;font-family:"NotoSansArabic",sans-serif;font-size:20px;cursor:pointer}
+body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;border-color:rgba(232,192,114,.45)!important}
+.stswap.on{display:block}
+.stswap:focus,.stswap:hover{background:#fffdf4;box-shadow:0 0 0 2px rgba(168,129,58,.4)}
 /* night */
 .stwrap.night{background:radial-gradient(1400px 900px at 50% 30%,#12241d,#0a1512 78%);color:#e8e2d0}
 .stwrap.night .sttop{background:#08120f}
@@ -246,7 +280,7 @@ body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;b
 /* on the night page an outline ring is invisible at sofa distance: the stop is a
  * solid disc with the number cut out of it in the page's own dark, the way the
  * day one reads on cream */
-.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><circle cx='26' cy='26' r='23' fill='%23d3b273'/><circle cx='26' cy='26' r='23' fill='none' stroke='%23f0d79a' stroke-width='2'/></svg>") center/contain no-repeat}
+.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%23efe9d6' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%23efe9d6'><circle cx='49' cy='38' r='0.85'/><circle cx='48.35' cy='32.65' r='0.85'/><circle cx='46.46' cy='27.62' r='0.85'/><circle cx='43.46' cy='23.13' r='0.85'/><circle cx='39.54' cy='19.44' r='0.85'/><circle cx='34.94' cy='16.73' r='0.85'/><circle cx='30' cy='15.17' r='0.85'/><circle cx='25.06' cy='16.73' r='0.85'/><circle cx='20.46' cy='19.44' r='0.85'/><circle cx='16.54' cy='23.13' r='0.85'/><circle cx='13.54' cy='27.62' r='0.85'/><circle cx='11.65' cy='32.65' r='0.85'/><circle cx='11' cy='38' r='0.85'/><circle cx='11.65' cy='43.35' r='0.85'/><circle cx='13.54' cy='48.38' r='0.85'/><circle cx='16.54' cy='52.87' r='0.85'/><circle cx='20.46' cy='56.56' r='0.85'/><circle cx='25.06' cy='59.27' r='0.85'/><circle cx='30' cy='60.83' r='0.85'/><circle cx='34.94' cy='59.27' r='0.85'/><circle cx='39.54' cy='56.56' r='0.85'/><circle cx='43.46' cy='52.87' r='0.85'/><circle cx='46.46' cy='48.38' r='0.85'/><circle cx='48.35' cy='43.35' r='0.85'/></g><g fill='none' stroke='%23efe9d6' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
 .stwrap.night .stmark-n{color:#0b1712;font-weight:700}
 .stwrap.night .stbasmala{color:#d8c48d}
 .stwrap.night .stbar{background:rgba(232,192,114,.14)}
