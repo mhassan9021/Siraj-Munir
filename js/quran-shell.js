@@ -86,6 +86,7 @@ function render(){
   if(!c)return;
   c.textContent="";
   try{if(window.I18N&&I18N.apply)I18N.apply();}catch(e){}
+  if(st.tab==="prayer"&&window.SirajPrayer){window.SirajPrayer.render(c);return;}
   if(window.Quran&&window.Quran.page)window.Quran.page(c);
   else {setTimeout(render,80);return;}
   /* 0.1.6: one door. The mushaf opens as the printed page, and the switch
@@ -157,7 +158,11 @@ document.addEventListener("keydown",function(e){
    * playing it falls through to quran.js, which closes the reciter sheet, then
    * the mushaf, then the open surah, then the sub-view. */
   if(k===27||k===461||k===8||k===166||k===10009){
-    if(items.length){e.preventDefault();e.stopPropagation();stop();}
+    /* 0.1.9: Back used to stop the audio and swallow the key, so on the radio
+     * screen the first press only silenced the station and never left. It now
+     * stops the audio and lets the key through, so one press does both. */
+    if(items.length)stop();
+    if(st.tab==="prayer"){e.preventDefault();e.stopPropagation();st.tab="quran";st.view="rows";render();return;}
     return;
   }
   else if(k===32){if(items.length){e.preventDefault();toggle();}}

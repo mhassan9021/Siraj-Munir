@@ -39,6 +39,7 @@ cp "$HERE/js/siraj-text-data.js" "$WORK/app/js/siraj-text-data.js"
 cp "$HERE/js/siraj-pages.js" "$WORK/app/js/siraj-pages.js"
 cp "$HERE/js/siraj-lang.js" "$WORK/app/js/siraj-lang.js"
 cp "$HERE/js/siraj-ar.js" "$WORK/app/js/siraj-ar.js"
+cp "$HERE/js/siraj-prayer.js" "$WORK/app/js/siraj-prayer.js"
 cp "$HERE/fonts/AmiriQuran-Regular.ttf" "$WORK/app/fonts/AmiriQuran-Regular.ttf"
 cp "$HERE/fonts/AmiriQuran-OFL.txt" "$WORK/app/fonts/AmiriQuran-OFL.txt"
 cp "$SRC/manifest.webmanifest" "$WORK/app/" 2>/dev/null || true

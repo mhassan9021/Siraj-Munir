@@ -11,6 +11,7 @@
  *   the rule     replaces a plain divider with a geometric one
  * Nothing else is drawn.
  */
+@font-face{font-family:"NotoSansArabic";src:url("../fonts/NotoSansArabic.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:ArefD;src:url('../fonts/ArefRuqaa-Bold-subset.woff') format('woff');font-display:swap}
 :root{
   --s-paper:#f2e8d2; --s-paper2:#fbf5e6; --s-ink:#16352a; --s-ink2:#4a5f52;
@@ -46,8 +47,8 @@ main#main{padding:26px 56px 34px!important}
 .qbook{grid-column:1;grid-row:1/4;height:min(70vh,660px)!important;position:relative;padding:14px!important;
   background:var(--s-paper2)!important;border:1px solid var(--s-rule)!important;border-radius:3px!important;
   box-shadow:0 2px 0 #dcc99f,0 16px 30px rgba(80,60,20,.14)!important}
-.qbook::before{content:"";position:absolute;inset:-26px -30px;background:var(--s-arch) center/100% 100% no-repeat;pointer-events:none;z-index:-1}
-.qbook::after{content:"";position:absolute;inset:9px;border:1px solid var(--s-gold-soft);pointer-events:none}
+.qbook::before{content:"";position:absolute;top:-26px;right:-30px;bottom:-26px;left:-30px;background:var(--s-arch) center/100% 100% no-repeat;pointer-events:none;z-index:-1}
+.qbook::after{content:"";position:absolute;top:9px;right:9px;bottom:9px;left:9px;border:1px solid var(--s-gold-soft);pointer-events:none}
 .qbook .qbk-cover{height:100%!important}
 .qbook:focus{outline:3px solid var(--s-gold)!important;outline-offset:8px}
 .qbk-line{grid-column:2;grid-row:1;width:100%;text-align:right!important;color:var(--s-ink2)!important;font-size:18px!important}
@@ -58,7 +59,7 @@ main#main{padding:26px 56px 34px!important}
   box-shadow:0 2px 0 #dcc99f!important;position:relative}
 .qbook2{grid-column:2;grid-row:2}
 .qbook3{grid-column:2;grid-row:3}
-.qbook2::after,.qbook3::after{content:"";position:absolute;inset:7px;border:1px solid rgba(168,129,58,.35);pointer-events:none}
+.qbook2::after,.qbook3::after{content:"";position:absolute;top:7px;right:7px;bottom:7px;left:7px;border:1px solid rgba(168,129,58,.35);pointer-events:none}
 .qbook2:focus,.qbook3:focus,.qbook2:hover,.qbook3:hover{background:#fffdf4!important;
   box-shadow:0 0 0 2px rgba(168,129,58,.4)!important}
 
@@ -83,7 +84,7 @@ main#main{padding:26px 56px 34px!important}
 .qsc .t i{color:#7d8a7f!important}
 .qsc .num{flex:0 0 auto;width:34px;height:34px;display:grid!important;place-items:center;position:relative;
   color:var(--s-gold)!important;font-size:15px!important;font-weight:700;background:transparent!important}
-.qsc .num::before{content:"";position:absolute;inset:0;background:var(--s-star) center/contain no-repeat;opacity:.85}
+.qsc .num::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--s-star) center/contain no-repeat;opacity:.85}
 .qsc .num{transform:none}
 
 /* reader: the printed page on a reading mat, arch mark behind, double rule frame
@@ -106,7 +107,7 @@ main#main{padding:26px 56px 34px!important}
 .mshstage{background:linear-gradient(180deg,#e9dcbe,#ddcda8)!important;box-shadow:inset 0 0 120px rgba(120,95,45,.22)!important}
 
 /* the clamp alone leaves the page at the top of the screen, under the header */
-.mshstage::before{content:"";position:absolute;inset:0;background:var(--s-arch) center/58% 92% no-repeat;opacity:.35;pointer-events:none}
+.mshstage::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--s-arch) center/58% 92% no-repeat;opacity:.35;pointer-events:none}
 .mshimgwrap{border:1px solid var(--s-rule)!important;
   box-shadow:0 0 0 8px #fbf5e6,0 0 0 9px rgba(168,129,58,.5),0 20px 36px rgba(90,70,30,.25)!important}
 .mshctop,.mshcbot{background:#fbf5e6!important;border:1px solid var(--s-rule)!important;border-radius:3px!important}
@@ -168,15 +169,15 @@ main#main{padding:26px 56px 34px!important}
   border:1px solid var(--s-rule);
   box-shadow:0 0 0 8px #fbf5e6,0 0 0 9px rgba(168,129,58,.5),0 20px 36px rgba(90,70,30,.25)}
 .stpage.cur{visibility:visible}
-.stpage::after{content:"";position:absolute;inset:14px;border:1px solid rgba(168,129,58,.28);pointer-events:none}
+.stpage::after{content:"";position:absolute;top:14px;right:14px;bottom:14px;left:14px;border:1px solid rgba(168,129,58,.28);pointer-events:none}
 /* the surah band: ours, drawn with two rules and a small star between them */
 .stband{margin:0 auto 18px;width:100%;text-align:center;flex:0 0 auto}
-.stband-in{display:flex;align-items:center;justify-content:center;gap:20px;border:1px solid var(--s-rule);
+.stband-in{display:flex;align-items:center;justify-content:center;border:1px solid var(--s-rule);
   border-radius:3px;padding:10px 26px;background:linear-gradient(180deg,#fbf5e6,#f2e8d2);position:relative}
 .stband-in::before,.stband-in::after{content:"";position:absolute;left:8px;right:8px;height:1px;background:rgba(168,129,58,.45)}
 .stband-in::before{top:6px}.stband-in::after{bottom:6px}
 .stband-name{font-family:"NotoSansArabic","Mimo Arabic",sans-serif;font-weight:700;font-size:44px;color:var(--s-green);line-height:1.3;letter-spacing:0}
-.stband-orn{width:28px;height:28px;flex:0 0 auto;
+.stband-orn{width:28px;height:28px;flex:0 0 auto;margin:0 18px;
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><g fill='none' stroke='%23a8813a' stroke-width='1.4'><rect x='6' y='6' width='14' height='14'/><rect x='6' y='6' width='14' height='14' transform='rotate(45 13 13)'/></g></svg>") center/contain no-repeat}
 .stband-meta{font-size:20px;color:var(--s-ink2);margin-top:7px;letter-spacing:.06em}
 /* the ayah text: the app sets the size, this is only the shape */
@@ -190,11 +191,11 @@ main#main{padding:26px 56px 34px!important}
  * rosette with a 28px number, which reads from across a room. */
 /* the last word of an ayah and its marker never part company */
 .stglue{white-space:nowrap}
-.stmark{display:inline-block;width:1.16em;height:1.16em;vertical-align:-.22em;margin:0 .34em;position:relative}
-.stmark::before{content:"";position:absolute;inset:0;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='2.6'><rect x='11' y='11' width='30' height='30'/><rect x='11' y='11' width='30' height='30' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='20'/></g></svg>") center/contain no-repeat}
-.stmark-n{position:absolute;inset:0;display:grid;place-items:center;font-family:"NotoSansArabic",sans-serif;
-  font-size:.62em;color:#6d5219;font-style:normal;font-weight:700}
+.stmark{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.34em;margin:0 .5em;position:relative}
+.stmark::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'><g fill='none' stroke='%23a8813a' stroke-width='3'><rect x='11' y='11' width='30' height='30'/><rect x='11' y='11' width='30' height='30' transform='rotate(45 26 26)'/><circle cx='26' cy='26' r='20'/></g></svg>") center/contain no-repeat}
+.stmark-n{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-family:"NotoSansArabic",sans-serif;
+  font-size:.66em;color:#6d5219;font-style:normal;font-weight:700}
 /* the foot of the page: surah name, page, juz — the printed mushaf's habit */
 .stfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
   margin-top:10px;padding-top:8px;border-top:1px solid rgba(168,129,58,.35);
@@ -205,6 +206,15 @@ main#main{padding:26px 56px 34px!important}
 body.msh-on #top{display:none!important}
 body.msh-on .mshstage{top:0!important;height:1080px!important;left:0!important;width:1920px!important}
 body.msh-on .mshwrap{background:#e6d9ba!important}
+/* prayer times: the same parchment as the reader, six tiles, the next one marked */
+.sptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin:34px 0 10px}
+.sptile{background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;padding:22px 18px;text-align:center;
+  box-shadow:0 0 0 6px #f8f1de inset}
+.sptile.on{background:#fffdf4;box-shadow:0 0 0 2px var(--s-gold) inset,0 6px 18px rgba(90,70,30,.12)}
+.spname{font-family:"NotoSansArabic",sans-serif;font-size:26px;color:var(--s-green);font-weight:700}
+.sptime{font-family:"NotoSansArabic",sans-serif;font-size:40px;color:var(--s-ink);margin-top:8px;direction:rtl}
+.sptile.on .sptime{color:#8a6a28}
+.spnote{font-size:20px;color:var(--s-ink2);margin-top:16px;text-align:center}
 /* the switch between the two renderings of the same 604 pages */
 .stswap{position:absolute;z-index:80;top:104px;left:44px;display:none;
   background:rgba(251,245,230,.95);color:var(--s-green);border:1px solid var(--s-rule);
