@@ -800,3 +800,24 @@ body.dsurface{background:#f6eeda!important}
   font-family:"NotoSansArabic",sans-serif;cursor:pointer}
 .spf-b.on{background:#0d3a2e;border-color:#0d3a2e;color:#f3e6c6}
 .spf-b:focus,.spf-b:hover{outline:none;box-shadow:0 0 0 2px var(--s-gold)}
+
+/* ================= 0.1.23: four doors on the cover =================
+ * One row for a remote. The two shared buttons stay in the page (hidden) and
+ * this row presses them, so nothing in the shared cover file is edited. The
+ * tiles are paper panels with a gold icon, the same language as the buttons
+ * they replace, and a 3px gold ring is the focus mark at sofa distance.
+ */
+/* the two shared buttons keep their space, so the plate stays exactly where it
+   was on the cover he approved; they are drawn out and taken off the D-pad */
+.qnav-on .qbook2{opacity:0!important;pointer-events:none!important}
+.qnav{position:absolute;left:50%;transform:translateX(-50%);bottom:38px;
+  display:flex;gap:18px;width:1696px;max-width:92%;margin:0}
+.qnav-t{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:24px 18px;border-radius:4px;background:linear-gradient(180deg,#fbf5e6,#efe3c8);
+  border:1px solid #c9ab6d;box-shadow:0 0 0 1px rgba(168,129,58,.45) inset,0 8px 20px rgba(90,70,30,.18);
+  color:#0d3a2e;font-family:"NotoSansArabic",sans-serif;font-size:31px;font-weight:700;cursor:pointer}
+.qnav-t:focus,.qnav-t:hover{outline:none;background:#fffdf4;
+  box-shadow:0 0 0 3px var(--s-gold) inset,0 10px 24px rgba(90,70,30,.26)}
+.qnav-i{width:52px;height:52px;flex:0 0 auto;color:#a8813a;display:block}
+.qnav-i svg{width:52px;height:52px;display:block}
+.qnav-n{line-height:1.2}

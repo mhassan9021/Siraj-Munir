@@ -102,7 +102,61 @@ function render(){
   /* 0.1.15: the next prayer with its countdown sits on the cover as well as on
      the prayer screen. It is a card, not a badge: pressing it opens the screen */
   if(window.SirajPrayer&&SirajPrayer.homeCard)SirajPrayer.homeCard(c);
+  coverNav(c);
   watchSwitch();
+}
+
+/* ---- the four doors on the cover ----
+ * One row, for a remote: the prayer times, the surah list, the tafsir and the
+ * radio. The two shared buttons stay in the page but out of sight, and this row
+ * presses them, so the surah list and the radio open exactly as they always did
+ * and no shared file is edited. A phone keeps its own cover: no row there.
+ */
+var NAV_ICONS={
+  prayer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M5.5 20.5v-7a6.5 6.5 0 0 1 13 0v7"/><path d="M12 6.2V3.6"/><path d="M9.8 20.5v-2.6a2.2 2.2 0 0 1 4.4 0v2.6"/></svg>',
+  surahs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5.2 8.5 4.5 6 4.5v13.2c2.5 0 4.4.7 6 2.1 1.6-1.4 3.5-2.1 6-2.1V4.5c-2.5 0-4.4.7-6 2.1z"/><path d="M12 6.6v13.2"/></svg>',
+  tafsir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5h10.5a2.5 2.5 0 0 1 2.5 2.5v13H8a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.8 8.6h6.4M8.8 12h6.4M8.8 15.4h4"/></svg>',
+  radio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.3"/><path d="M8.3 15.7a5.3 5.3 0 0 1 0-7.4M15.7 8.3a5.3 5.3 0 0 1 0 7.4M5.5 18.5a9.3 9.3 0 0 1 0-13M18.5 5.5a9.3 9.3 0 0 1 0 13"/></svg>'
+};
+function coverNav(c){
+  if(!c)return;
+  var wrap=c.querySelector(".qbookwrap");
+  if(!wrap||wrap.querySelector(".qnav"))return;
+  if(document.documentElement.classList.contains("phone"))return;
+  var surahs=null,radio=null,bs=c.querySelectorAll(".qbook2"),i;
+  for(i=0;i<bs.length;i++){
+    if(bs[i].classList.contains("qbook3"))radio=bs[i];else surahs=bs[i];
+  }
+  /* out of sight is not enough: a hidden box still measures, so the D-pad would
+     land on it. They leave the focus list here and stay pressable by the tiles. */
+  if(surahs)surahs.classList.remove("f");
+  if(radio)radio.classList.remove("f");
+  var row=el("div","qnav");
+  function tile(id,label,icon,fn){
+    var b=el("button","qnav-t f","");
+    b.type="button";b.id=id;
+    var sp=el("span","qnav-i","");
+    sp.innerHTML=NAV_ICONS[icon]||"";
+    b.appendChild(sp);
+    b.appendChild(el("span","qnav-n",label));
+    b.onclick=fn;
+    row.appendChild(b);
+    return b;
+  }
+  tile("siraj-nav-prayer","مواقيت الصلاة","prayer",function(){
+    try{st.tab="prayer";st.view="rows";render();}catch(e){}
+  });
+  tile("siraj-nav-surahs","سور القرآن","surahs",function(){if(surahs)surahs.click();});
+  tile("siraj-nav-tafsir","التفسير","tafsir",function(){
+    var p=1;
+    try{p=parseInt(localStorage.getItem("siraj_text_page")||"1",10)||1;}catch(e){}
+    if(!(p>=1&&p<=604))p=1;
+    try{if(window.SirajText)SirajText.show(p);}catch(e){return;}
+    setTimeout(function(){try{if(window.SirajTafsir)SirajTafsir.openAt(p);}catch(e){}},700);
+  });
+  tile("siraj-nav-radio","إذاعة القرآن","radio",function(){if(radio)radio.click();});
+  wrap.appendChild(row);
+  wrap.classList.add("qnav-on");
 }
 /* the bar that carries him back to where he stopped: a page number now, because
  * the reader is 604 pages and "the last page" was never a value */
@@ -213,7 +267,7 @@ function back(){
     // saved open flag. Finish leaving radio on the same press, not the next.
     var moved=Quran.back();
     if(moved&&radioOpen())Quran.back();
-    if(!radioOpen())focusControl(document.querySelector("#content .qbook3"));
+    if(!radioOpen())focusControl(document.getElementById("siraj-nav-radio")||document.querySelector("#content .qbook3"));
     return moved;
   }
   if(items.length)stop();
@@ -407,6 +461,59 @@ document.addEventListener("keydown",function(e){
 },true);
 window.addEventListener("resize",fitSoon);
 document.addEventListener("click",function(){setTimeout(fitSoon,60);},true);
+/* ---- arrows on the cover and the surah grid ----
+ * This app ships without Mimo's nav.js: the key table was provided here but not
+ * the movement, so on a TV a remote could focus the cover's one button and
+ * nothing else. With four doors on the cover that is a hole, not a nuisance.
+ * This is the same geometric move the other app uses, kept small and scoped: it
+ * acts only on the Quran rows (the cover and the surah grid), never in the
+ * reader, where quran.js already owns the arrows.
+ */
+(function(){
+  function visible(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0;}
+  function focusables(){
+    var root=document.getElementById("content")||document;
+    return Array.prototype.slice.call(root.querySelectorAll(".f")).filter(visible);
+  }
+  function move(dir){
+    var cur=document.activeElement,list=focusables();
+    if(!cur||!cur.classList||!cur.classList.contains("f")||list.indexOf(cur)<0){if(list[0])list[0].focus({preventScroll:true});return;}
+    var a=cur.getBoundingClientRect(),best=null,bs=1e9;
+    var ax=a.left+a.width/2,ay=a.top+a.height/2;
+    list.forEach(function(el){
+      if(el===cur)return;
+      var b=el.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2,dx=bx-ax,dy=by-ay,prim,sec;
+      if(dir==="left"){if(dx>=-2)return;prim=-dx;sec=Math.abs(dy);}
+      else if(dir==="right"){if(dx<=2)return;prim=dx;sec=Math.abs(dy);}
+      else{
+        if(dir==="up"?dy>=-2:dy<=2)return;
+        prim=Math.abs(dy);
+        var ov=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+        if(ov<=0)return;
+        sec=Math.abs(a.left-b.left)*0.3;
+      }
+      var sc=prim+sec*3;
+      if(sc<bs){bs=sc;best=el;}
+    });
+    if(best){try{best.focus({preventScroll:true});}catch(e){best.focus();}}
+  }
+  window.Nav=window.Nav||{KEY:{}};
+  if(!window.Nav.move){window.Nav.move=move;window.Nav.focusables=focusables;}
+  document.addEventListener("keydown",function(e){
+    var k=e.keyCode||0;
+    if(k<37||k>40)return;
+    if(st.tab!=="quran")return;
+    if(document.querySelector(".tftop"))return;
+    if(window.SirajText&&SirajText.state().open)return;
+    if(window.Quran&&Quran.mshafOpen&&Quran.mshafOpen())return;
+    if(radioOpen())return;
+    var tg=e.target&&e.target.tagName;
+    if(tg==="INPUT"||tg==="TEXTAREA")return;
+    if(!document.querySelector("#content .f"))return;
+    e.preventDefault();
+    move(k===37?"left":k===39?"right":k===38?"up":"down");
+  });
+})();
 window.__app={el:el,play:play,render:render,st:st,byName:byName};
 window.Rattel={play:play,stop:stop,render:render,fit:fitPage,state:function(){return {items:items.length,idx:idx,playing:!!(audio&&!audio.paused)};}};
 if(document.readyState!=="loading")render();else document.addEventListener("DOMContentLoaded",render);
