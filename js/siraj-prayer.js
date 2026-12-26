@@ -134,17 +134,26 @@ function word(n,one,two,few,many){
 }
 /* Arabic counts its nouns, and one and two carry no numeral of their own:
    ساعة واحدة، ساعتان، ٣ ساعات، ١١ ساعة */
-function unit(n,one,two,few,many){
+function unit(n,one,two,few,many,lat){
   if(n===1)return one;
   if(n===2)return two;
-  return ar(n)+" "+((n>=3&&n<=10)?few:many);
+  return (lat?String(n):ar(n))+" "+((n>=3&&n<=10)?few:many);
 }
-function remaining(ms){
+/* the hero prints its time in Latin digits: at 110px the Arabic-Indic five is a
+ * small circle and reads as a zero. Every other screen keeps the app's own
+ * numerals, which is the convention everywhere else. */
+function latin(hhmm){
+  var m=/^(\d{1,2}):(\d{2})$/.exec(String(hhmm||""));
+  if(!m)return "";
+  var h=+m[1],mi=m[2],ap=h>=12?"\u0645":"\u0635",h12=h%12;if(h12===0)h12=12;
+  return h12+":"+mi+" "+ap;
+}
+function remaining(ms,lat){
   var s=Math.max(0,Math.round(ms/1000));
   var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
-  var hours=unit(h,"ساعة واحدة","ساعتان","ساعات","ساعة");
-  var mins=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة");
-  var secs=unit(x,"ثانية","ثانيتان","ثوان","ثانية");
+  var hours=unit(h,"ساعة واحدة","ساعتان","ساعات","ساعة",lat);
+  var mins=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة",lat);
+  var secs=unit(x,"ثانية","ثانيتان","ثوان","ثانية",lat);
   if(h>0)return "متبقي "+hours+" و"+mins;
   if(m>0)return "متبقي "+mins+" و"+secs;
   return "متبقي "+secs;
@@ -174,8 +183,8 @@ function paint(){
     if(!nx){if(w.c)w.c.textContent="";continue;}
     if(w.n)w.n.textContent=(w.plain?"":"الصلاة القادمة · ")+nx.name;
     if(w.hero){var st=skyState(now);if(w.ph!==st.p){w.ph=st.p;w.skyEl.innerHTML=skySvg(now);w.inEl.style.color=PHASES[st.p].ink;}}
-    if(w.t)w.t.textContent=clock(timeOf(nx));
-    if(w.c)w.c.textContent=remaining(nx.at-now);
+    if(w.t)w.t.textContent=w.lat?latin(timeOf(nx)):clock(timeOf(nx));
+    if(w.c)w.c.textContent=remaining(nx.at-now,w.lat);
     if(w.w)w.w.textContent="هذا الأسبوع: "+ar(weekCount())+" من "+ar(35);
   }
 }
@@ -447,8 +456,8 @@ function render(host,onBack){
     var nx=next(Date.now());
     if(!nx){hn.textContent="";ht.textContent="";hc.textContent="";return;}
     hn.textContent=nx.name;
-    ht.textContent=clock(timeOf(nx));
-    hc.textContent=remaining(nx.at-Date.now());
+    ht.textContent=latin(timeOf(nx));
+    hc.textContent=remaining(nx.at-Date.now(),1);
   }
   /* the night is Maghrib to the next Fajr, and the thirds are counted on that
      night. The API's own midnight runs sunset to sunrise, which is a different
@@ -512,7 +521,7 @@ function render(host,onBack){
     note.textContent="بتوقيت "+CITY.ar+" · الطريقة المصرية"+(data.hijri?" · "+ar(data.hijri):"");
     paintCard();
   }
-  watchers.push({el:hero,n:hn,t:ht,c:hc,plain:1,hero:1,skyEl:skyEl,inEl:hi,ph:st0.p});
+  watchers.push({el:hero,n:hn,t:ht,c:hc,plain:1,lat:1,hero:1,skyEl:skyEl,inEl:hi,ph:st0.p});
   var d0=new Date(),cached=cachedMonth(monthKey(d0.getFullYear(),d0.getMonth()+1));
   if(cached&&cached.days){
     var tdy=todayStr(),hit=null;
