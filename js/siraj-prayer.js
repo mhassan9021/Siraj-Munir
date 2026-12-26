@@ -109,13 +109,22 @@ function word(n,one,two,few,many){
   if(n>=3&&n<=10)return few;
   return many;
 }
+/* Arabic counts its nouns, and one and two carry no numeral of their own:
+   ساعة واحدة، ساعتان، ٣ ساعات، ١١ ساعة */
+function unit(n,one,two,few,many){
+  if(n===1)return one;
+  if(n===2)return two;
+  return ar(n)+" "+((n>=3&&n<=10)?few:many);
+}
 function remaining(ms){
   var s=Math.max(0,Math.round(ms/1000));
   var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
-  var mw=word(m,"دقيقة","دقيقتان","دقائق","دقيقة");
-  if(h>0)return "متبقي "+ar(h)+" "+word(h,"ساعة","ساعتان","ساعات","ساعة")+" و"+ar(m)+" "+mw;
-  if(m>0)return "متبقي "+ar(m)+" "+mw+" و"+ar(x)+" "+word(x,"ثانية","ثانيتان","ثوان","ثانية");
-  return "متبقي "+ar(x)+" "+word(x,"ثانية","ثانيتان","ثوان","ثانية");
+  var hours=unit(h,"ساعة واحدة","ساعتان","ساعات","ساعة");
+  var mins=unit(m,"دقيقة","دقيقتان","دقائق","دقيقة");
+  var secs=unit(x,"ثانية","ثانيتان","ثوان","ثانية");
+  if(h>0)return "متبقي "+hours+" و"+mins;
+  if(m>0)return "متبقي "+mins+" و"+secs;
+  return "متبقي "+secs;
 }
 function clock(hhmm){
   var m=/^(\d{1,2}):(\d{2})$/.exec(String(hhmm||""));
@@ -145,12 +154,11 @@ document.addEventListener("keydown",function(){setTimeout(paint,60);},true);
 function render(host,onBack){
   host.textContent="";
   var w=el("div","qwrap");
-  var head=el("div","qhead2");
-  var mid=el("div","qh-t");
-  mid.appendChild(el("div","qeye","مواقيت الصلاة"));
-  mid.appendChild(el("div","qtitle","مواقيت الصلاة"));
-  mid.appendChild(el("div","qsub2",CITY.ar+" · اليوم"));
-  head.appendChild(mid);
+  /* its own header line: the shared three-line header is taller than the strip
+     it sits in, and the title ran into the rule under it */
+  var head=el("div","sphead");
+  head.appendChild(el("div","sphead-t","مواقيت الصلاة"));
+  head.appendChild(el("div","sphead-s",CITY.ar+" · اليوم"));
   var back=el("button","qrec f spback","رجوع");
   back.type="button";back.onclick=onBack;head.appendChild(back);
   w.appendChild(head);
@@ -225,7 +233,7 @@ function homeCard(root){
     try{__app.st.tab="prayer";__app.st.view="rows";__app.render();}catch(e){}
   };
   wrap.appendChild(c);
-  watchers.push({el:c,n:n,c:x});
+  watchers.push({el:c,n:n,t:t,c:x});
   var nx=next(Date.now());
   if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=clock(timeOf(nx));x.textContent=remaining(nx.at-Date.now());}
   paint();
