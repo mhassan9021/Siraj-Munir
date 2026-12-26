@@ -185,7 +185,7 @@ function paint(){
     if(w.hero){var st=skyState(now);if(w.ph!==st.p){w.ph=st.p;w.skyEl.innerHTML=skySvg(now);w.inEl.style.color=PHASES[st.p].ink;}}
     if(w.t)w.t.textContent=w.lat?latin(timeOf(nx)):clock(timeOf(nx));
     if(w.c)w.c.textContent=remaining(nx.at-now,w.lat);
-    if(w.w)w.w.textContent="هذا الأسبوع: "+ar(weekCount())+" من "+ar(35);
+    if(w.w)w.w.textContent="هذا الأسبوع: "+(w.lat?weekCount():ar(weekCount()))+" من "+(w.lat?35:ar(35));
   }
 }
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
@@ -759,9 +759,11 @@ function homeCard(root){
   };
   wrap.appendChild(c);
   safeMarginsCard(c,wrap);
-  watchers.push({el:c,n:n,t:t,c:x,w:k});
+  /* the card sits beside the hero on the cover, so it prints the same Latin
+     digits the hero does; a clock time next to the hero must not disagree */
+  watchers.push({el:c,n:n,t:t,c:x,w:k,lat:1});
   var nx=next(Date.now());
-  if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=clock(timeOf(nx));x.textContent=remaining(nx.at-Date.now());}
+  if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=latin(timeOf(nx));x.textContent=remaining(nx.at-Date.now(),1);}
   paint();
 }
 function safeMarginsCard(c,wrap){
