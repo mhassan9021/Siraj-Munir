@@ -99,6 +99,9 @@ function render(){
   if(window.SirajAr&&SirajAr.sweep)SirajAr.sweep(c);
   wireRadio(c);
   continueBar(c);
+  /* 0.1.15: the next prayer with its countdown sits on the cover as well as on
+     the prayer screen. It is a card, not a badge: pressing it opens the screen */
+  if(window.SirajPrayer&&SirajPrayer.homeCard)SirajPrayer.homeCard(c);
   watchSwitch();
 }
 /* the bar that carries him back to where he stopped: a page number now, because

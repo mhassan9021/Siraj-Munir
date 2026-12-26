@@ -252,6 +252,24 @@ body.msh-on .mshcbot{left:96px!important;right:96px!important;bottom:34px!import
    very edge, so the bar keeps a 96 px margin at both ends */
 .sttop{padding:14px 96px!important}
 
+
+/* ---------- 0.1.15: the next prayer and its countdown ----------
+ * One card on the cover and one at the head of the prayer screen, both on the
+ * same parchment as the rest of the app. The countdown is written once a second
+ * from a real instant in Cairo time, not from the TV's own clock. */
+.spnext{background:linear-gradient(180deg,#fbf5e6,#f2e8d2);border:1px solid var(--s-rule);border-radius:4px;
+  box-shadow:0 0 0 6px #f8f1de inset,0 10px 24px rgba(90,70,30,.14);padding:22px 30px;margin:8px auto 4px;max-width:1180px;text-align:center}
+.spnext-n{font-family:"NotoSansArabic",sans-serif;font-size:27px;font-weight:700;color:var(--s-green)}
+.spnext-t{font-family:"NotoSansArabic",sans-serif;font-size:52px;font-weight:700;color:var(--s-ink);margin-top:4px;direction:rtl}
+.spnext-c{font-family:"NotoSansArabic",sans-serif;font-size:26px;color:#8a6a28;margin-top:6px}
+.sphome{position:absolute;left:96px;bottom:56px;z-index:2;display:block;width:430px;padding:16px 22px;text-align:right;
+  background:linear-gradient(180deg,#fbf5e6,#f2e8d2);border:1px solid var(--s-rule);border-radius:4px;
+  box-shadow:0 0 0 6px #f8f1de inset,0 10px 22px rgba(90,70,30,.20);cursor:pointer;font-family:"NotoSansArabic",sans-serif}
+.sphome:focus,.sphome:hover{outline:none;background:#fffdf4;box-shadow:0 0 0 3px var(--s-gold) inset,0 10px 22px rgba(90,70,30,.28)}
+.sphome-n{font-size:22px;font-weight:700;color:var(--s-green)}
+.sphome-t{font-size:34px;font-weight:700;color:var(--s-ink);margin-top:2px}
+.sphome-c{font-size:20px;color:#8a6a28;margin-top:2px}
+
 /* prayer times: the same parchment as the reader, six tiles, the next one marked */
 .sptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin:34px 0 10px}
 .sptile{background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;padding:22px 18px;text-align:center;
