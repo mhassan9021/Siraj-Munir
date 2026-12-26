@@ -869,3 +869,78 @@ body.dsurface #content .sphome.sky.sphome-day .sphome-w{color:#3f5a46!important}
 #content .qnav{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
   grid-column:1/3!important;justify-self:center!important;
   width:1676px!important;max-width:96%!important;margin:6px 0 0!important}
+
+/* ================= 0.1.24: شكل المصحف =================
+ * The reader's own settings: the paper, the surah band, the page's size, the
+ * light and the page itself, in one sheet over the reader with a live sample of
+ * the page in it. The sample is the page as it stands, shrunk: not a drawing of
+ * one, so what the sheet shows is what the mushaf will look like.
+ */
+/* the paper: four whites, each a shade of the app's own cream */
+.stwrap[data-paper="cream"]:not(.night) .stpage{background:linear-gradient(180deg,#fdf8ec,#f6eeda 70%,#f2e8d2)}
+.stwrap[data-paper="white"]:not(.night) .stpage{background:linear-gradient(180deg,#fffefb,#fffdf6 70%,#fbf8ee)}
+.stwrap[data-paper="light"]:not(.night) .stpage{background:linear-gradient(180deg,#fefaf1,#fbf4e4 70%,#f7efdc)}
+.stwrap[data-paper="sand"]:not(.night) .stpage{background:linear-gradient(180deg,#f7ecd6,#efe0c0 70%,#e9d7b2)}
+.stwrap[data-paper="white"]:not(.night){background:radial-gradient(1400px 900px at 50% 30%,#f4efe2,#e6dbc3 78%)}
+.stwrap[data-paper="sand"]:not(.night){background:radial-gradient(1400px 900px at 50% 30%,#efe2c6,#dbc79e 78%)}
+/* the surah band: its rule, its ornaments and the name inside it */
+.stwrap[data-band="navy"]:not(.night) .stband-in{border-color:#2b3a67}
+.stwrap[data-band="navy"]:not(.night) .stband-in::before,.stwrap[data-band="navy"]:not(.night) .stband-in::after{background:rgba(43,58,103,.45)}
+.stwrap[data-band="navy"]:not(.night) .stband-name{color:#2b3a67}
+.stwrap[data-band="char"]:not(.night) .stband-in{border-color:#3b3b3b}
+.stwrap[data-band="char"]:not(.night) .stband-in::before,.stwrap[data-band="char"]:not(.night) .stband-in::after{background:rgba(59,59,59,.42)}
+.stwrap[data-band="char"]:not(.night) .stband-name{color:#3b3b3b}
+.stwrap[data-band="green"]:not(.night) .stband-in{border-color:#1d6b4a}
+.stwrap[data-band="green"]:not(.night) .stband-in::before,.stwrap[data-band="green"]:not(.night) .stband-in::after{background:rgba(29,107,74,.45)}
+.stwrap[data-band="green"]:not(.night) .stband-name{color:#1d6b4a}
+/* the page's size: the text is fitted to whatever box this makes */
+.stwrap[data-size="s"] .stpage{width:1400px;height:788px}
+.stwrap[data-size="l"] .stpage{width:1780px;height:1000px}
+
+/* the sheet */
+.stlook{position:absolute;left:0;top:0;right:0;bottom:0;z-index:80;display:none;
+  background:rgba(8,20,16,.58)}
+.stlook.on{display:block}
+.stlook-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:1400px;height:820px;box-sizing:border-box;padding:26px 34px;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#fbf5e6,#efe3c8);border:1px solid #c9ab6d;border-radius:6px;
+  box-shadow:0 0 0 8px rgba(251,245,230,.5),0 24px 60px rgba(0,0,0,.45)}
+.stlook-top{display:flex;align-items:center;gap:18px;padding-bottom:14px;
+  border-bottom:1px solid rgba(168,129,58,.35)}
+.stlook-title{flex:1 1 auto;font-family:"Mimo Arabic",serif;font-size:36px;color:#0d3a2e}
+.stlook-close{background:#0d3a2e!important;color:#f3e6c6!important;border-color:#0d3a2e!important}
+.stlook-close:focus,.stlook-close:hover{background:#12463a!important;color:#fffdf4!important}
+.stlook-body{flex:1 1 auto;display:flex;gap:34px;padding-top:22px;min-height:0}
+.stlook-side{width:560px;flex:0 0 auto}
+.stlook-prev{position:relative;width:560px;height:315px;overflow:hidden;background:#f6eeda;
+  border:1px solid rgba(168,129,58,.55);
+  box-shadow:0 0 0 6px #fbf5e6,0 0 0 7px rgba(168,129,58,.35),0 12px 24px rgba(90,70,30,.18)}
+.stlook-zoom{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.35);
+  transform-origin:center center}
+.stlook-zoom .stpage{position:relative!important;left:auto!important;top:auto!important;
+  transform:none!important;visibility:visible!important;margin:0!important}
+.stlook-cap{margin-top:18px;font-size:19px;color:#5f7458;line-height:1.55}
+.stlook-col{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.stlook-row{display:flex;align-items:center;gap:18px;padding:12px 0;
+  border-bottom:1px dashed rgba(168,129,58,.3)}
+.stlook-row:last-child{border-bottom:0}
+.stlook-lab{width:170px;flex:0 0 auto;font-size:24px;font-weight:700;color:#0d3a2e}
+.stlook-opts{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 auto;align-items:center}
+.stlook-c{display:flex;align-items:center;gap:10px;background:#fbf5e6;border:1px solid #c9ab6d;
+  border-radius:4px;padding:10px 18px;font-size:22px;color:#0d3a2e;cursor:pointer;
+  font-family:"NotoSansArabic",sans-serif;font-weight:600}
+.stlook-c.on{background:#0d3a2e;color:#f3e6c6;border-color:#0d3a2e}
+.stlook-c:focus,.stlook-c:hover{outline:none;background:#fffdf4;
+  box-shadow:0 0 0 3px rgba(232,192,114,.9) inset}
+.stlook-c.on:focus{background:#0d3a2e;color:#f3e6c6}
+.stlook-dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(13,58,46,.4);flex:0 0 auto}
+.stlook-page{min-width:220px;text-align:center;font-size:24px;font-weight:700;color:#0d3a2e;
+  background:#fffdf4;border:1px solid rgba(168,129,58,.5);border-radius:4px;padding:8px 14px}
+
+/* the reader's bar is paper in both modes. The night rules still dressed the
+ * buttons in the old dark bar's cream, which on paper meant cream on cream:
+ * the bar's own buttons were unreadable exactly where the reader lives */
+.stwrap.night .stbtn{color:#0d3a2e!important;background:linear-gradient(180deg,#fbf5e6,#efe3c8)!important;
+  border:1px solid #c9ab6d!important;box-shadow:0 2px 0 #d9c69a!important}
+.stwrap.night .stbtn:focus,.stwrap.night .stbtn:hover{background:#0d3a2e!important;color:#f3e6c6!important;
+  border-color:#0d3a2e!important;box-shadow:0 0 0 2px rgba(168,129,58,.55)!important}

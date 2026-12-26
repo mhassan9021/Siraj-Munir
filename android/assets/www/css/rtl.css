@@ -1,0 +1,121 @@
+/* Arabic (RTL) overrides. Loaded always; every rule is gated on html[dir="rtl"] or html[lang="ar"]. */
+
+@font-face{font-family:"Mimo Arabic";src:url(../fonts/NotoSansArabic.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+
+html[lang="ar"] body,html[lang="ar"] input,html[lang="ar"] button,html[lang="ar"] .btn,html[lang="ar"] .tab{
+  font-family:"Mimo Arabic",Tahoma,Arial,sans-serif;}
+html[lang="ar"] .hero h1{letter-spacing:0}
+html[lang="ar"] .hero .tag{letter-spacing:1px}
+
+/* top bar */
+html[dir="rtl"] #brand{margin-right:0;margin-left:28px}
+html[dir="rtl"] #clock{right:auto;left:48px;text-align:left}
+html[dir="rtl"] #who{left:auto;right:48px}
+html[dir="rtl"] #blogo{left:auto;right:48px}
+html[dir="rtl"] #brand{left:auto !important;right:100px !important}
+
+/* hero and detail */
+html[dir="rtl"] .hero .shade{background:linear-gradient(270deg,#0c0d12 5%,rgba(12,13,18,0.00) 70%),linear-gradient(0deg,#0c0d12 2%,rgba(12,13,18,0.00) 45%)}
+html[dir="rtl"] .hero .shade{background:linear-gradient(270deg,rgba(12,13,18,0.93) 0%,rgba(12,13,18,0.00) 62%),linear-gradient(0deg,#0c0d12 0%,rgba(12,13,18,0.00) 38%),linear-gradient(180deg,rgba(12,13,18,0.67) 0%,rgba(12,13,18,0.00) 22%)}
+html[dir="rtl"] .hero .art{right:auto;left:140px}
+html[dir="rtl"] .hero .info{left:auto;right:64px}
+html[dir="rtl"] .det .shade{background:linear-gradient(270deg,rgba(12,13,18,0.92) 20%,rgba(12,13,18,0.25) 75%),linear-gradient(0deg,rgba(12,13,18,0.96) 6%,rgba(12,13,18,0.00) 45%)}
+html[dir="rtl"] .det .art{left:auto;right:120px}
+html[dir="rtl"] .det .txt{left:auto;right:90px}
+html[dir="rtl"] .det.nobd .art{left:auto;right:1380px}
+html[dir="rtl"] .more h3{margin:0 90px 10px 0}
+
+/* buttons and rows */
+html[dir="rtl"] .btn{margin-right:0;margin-left:18px}
+html[dir="rtl"] .crow .btn{margin:0 14px!important}
+html[dir="rtl"] .btn.sm{margin:6px 0 6px 12px}
+html[dir="rtl"] .row h2 span{margin-left:0;margin-right:12px}
+html[dir="rtl"] .strip>.card{margin-right:0;margin-left:20px}
+html[dir="rtl"] .strip.ghost>.card{margin-right:0;margin-left:16px}
+html[dir="rtl"] .mstrip .card{margin-right:0;margin-left:18px}
+html[dir="rtl"] .card{text-align:right}
+html[dir="rtl"] .card .heart{right:auto;left:10px}
+html[dir="rtl"] .card .badge{left:auto;right:8px}
+html[dir="rtl"] .card.ltile .heart{right:auto;left:16px}
+
+/* episodes dialog */
+html[dir="rtl"] .ep{text-align:right}
+html[dir="rtl"] .epi{left:auto;right:0}
+html[dir="rtl"] .epth{left:auto;right:70px}
+html[dir="rtl"] .epm{left:auto;right:300px}
+html[dir="rtl"] .epr2{right:auto;left:28px}
+html[dir="rtl"] .epst{margin-right:0;margin-left:28px}
+html[dir="rtl"] .hints{left:auto;right:70px}
+html[dir="rtl"] #dialog.eps .epback{right:auto;left:70px}
+html[dir="rtl"] .stab{margin-right:0;margin-left:12px}
+html[dir="rtl"] #dialog .row2{text-align:right}
+
+/* settings */
+html[dir="rtl"] .srail{margin-right:0;margin-left:36px}
+html[dir="rtl"] .srail h2{padding-left:0;padding-right:8px}
+html[dir="rtl"] .ritem{text-align:right}
+html[dir="rtl"] .sgrid>.scard{margin-right:0;margin-left:22px}
+html[dir="rtl"] .ddo{text-align:right}
+html[dir="rtl"] .accol{margin-right:0;margin-left:30px}
+html[dir="rtl"] .acav{margin-right:0;margin-left:20px}
+html[dir="rtl"] .acpill{margin-right:0;margin-left:22px}
+html[dir="rtl"] .actile{margin-right:0;margin-left:12px}
+html[dir="rtl"] .phonebox .qr{margin-right:0;margin-left:40px}
+html[dir="rtl"] #tracks .opt{text-align:right}
+
+/* player */
+html[dir="rtl"] #tracks{right:auto;left:0}
+html[dir="rtl"] #ccbtn{right:auto;left:56px}
+html[dir="rtl"] .cb{margin-right:0;margin-left:16px}
+html[dir="rtl"] #cdur{right:auto;left:0}
+
+/* live page */
+html[dir="rtl"] .lcshade{left:auto;right:0;background:linear-gradient(270deg,rgba(12,13,18,0.97) 52%,rgba(12,13,18,0.75) 74%,rgba(12,13,18,0.00))}
+html[dir="rtl"] .lcA{left:auto;right:40px}
+html[dir="rtl"] .lcB{left:auto;right:490px}
+html[dir="rtl"] .lcP{right:auto;left:56px}
+html[dir="rtl"] .ltabs{left:auto;right:490px}
+html[dir="rtl"] .livepv{right:auto;left:56px}
+html[dir="rtl"] .lcat,.lcs{text-align:right}
+html[dir="rtl"] .lbtn{margin:0 0 0 18px}
+html[dir="rtl"] .pvtt{margin-left:0;margin-right:16px}
+html[dir="rtl"] .gridwrap h2 span{margin-left:0;margin-right:14px}
+html[dir="rtl"] .catpick .cpbar .btn{margin:0 0 0 14px}
+html[dir="rtl"] .ctile{text-align:right}
+html[dir="rtl"] .ctile .chid{right:auto;left:8px}
+html[dir="rtl"] #who .wn{margin-left:0;margin-right:5px}
+
+.rtl .passwrap .passbtn{margin-left:0;margin-right:10px}
+
+/* ---------- matches, right to left ---------- */
+body.rtl .mtrow .mth{justify-content:flex-start}
+body.rtl .mtacts .btn{margin-left:0;margin-right:12px}
+body.rtl .mtf .btn{margin-right:0;margin-left:12px}
+body.rtl .mtchip{margin-right:0;margin-left:10px}
+body.rtl .mtpager{flex-direction:row-reverse}
+body.rtl .mtcredit{text-align:right}
+
+/* ---------- TMDB key page ---------- */
+body.rtl .tml{margin-right:0;margin-left:40px}
+body.rtl .tmact .btn{margin:0 0 10px 12px}
+
+/* dialogs opened from a right-to-left page */
+body.rtl #dialog .dform{text-align:right}
+body.rtl #dialog h2,body.rtl #dialog p.note{text-align:right}
+
+/* Tonight row */
+html[dir="rtl"] .tnc,body.rtl .tnc{margin-right:0;margin-left:16px;text-align:right}
+html[dir="rtl"] .tnrow h2 span,body.rtl .tnrow h2 span{margin-left:0;margin-right:12px}
+html[dir="rtl"] .tnc .tnv,body.rtl .tnc .tnv{text-align:right}
+
+/* profiles */
+body.rtl .pav{margin-right:0;margin-left:14px}
+body.rtl .pacts .btn{margin-left:0;margin-right:8px}
+body.rtl .pindot{margin-right:0;margin-left:12px}
+body.rtl .prow{flex-direction:row-reverse}
+
+html[dir="rtl"] .ico,body.rtl .ico{margin-right:0;margin-left:12px}
+body.rtl .tab .ico{margin-left:8px}
+body.rtl .spane h2 .ico{margin-left:14px}
+body.rtl .ritem{direction:rtl}
+body.rtl .ritem{text-align:right}

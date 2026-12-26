@@ -185,7 +185,10 @@ function build(){
   w.id="stwrap";
   var top=el("div","sttop");
   var title=el("div","sttitle","");
-  var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn","ليلي"), close=el("button","stbtn","رجوع");
+  var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn stbtn-day","ليلي"), close=el("button","stbtn","رجوع");
+  /* 0.1.24: the reader's own look, in a sheet of its own */
+  var lookBtn=el("button","stbtn stbtn-look","شكل");
+  lookBtn.onclick=function(){openLook();};
   /* the same 604 pages, the other rendering: the printed page of this page */
   var page=el("button","stbtn","الصفحة");
   /* 0.1.21: the tafsir of the ayah on this page, in the panel of its own */
@@ -196,9 +199,9 @@ function build(){
     setTimeout(function(){try{if(window.Quran&&Quran.openMushaf)Quran.openMushaf(p);}catch(e){}},60);
   };
   prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
-  day.onclick=function(){st.day=st.day?0:1;applyDay();day.textContent=st.day?"ليلي":"نهاري"};
+  day.onclick=function(){st.day=st.day?0:1;look.mode=st.day?"light":"night";lookSave();applyDay();day.textContent=st.day?"ليلي":"نهاري";if(lookOpen)syncLook();};
   close.onclick=function(){hide()};
-  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(tafsir);top.appendChild(day);top.appendChild(close);
+  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(tafsir);top.appendChild(day);top.appendChild(lookBtn);top.appendChild(close);
   /* 0.1.22: the app's name is the middle of the bar, with the surah name and the
    * page counter at one end and the controls at the other */
   var brand=el("div","stbrand");
@@ -244,23 +247,253 @@ function show(p){
   if(p)st.page=Math.min(TOTAL,Math.max(1,p|0));
   else{try{var v=parseInt(localStorage.getItem("siraj_text_page")||"1",10);if(v>=1&&v<=TOTAL)st.page=v;}catch(e){}}
   st.el.classList.add("on");
-  applyDay();
+  applyLook();
+  daySync();
   place();
   render();
   /* the first layout can happen before Amiri Quran is ready, and then the real
    * font is wider than the fallback: measure again once it is loaded */
   try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(st.open)render();});}catch(e){}
 }
-function hide(){if(st.el)st.el.classList.remove("on");try{document.body.classList.remove("night-reader");}catch(e){}st.open=0;}
+function hide(){if(lookOpen)closeLook();if(st.el)st.el.classList.remove("on");try{document.body.classList.remove("night-reader");}catch(e){}st.open=0;}
+/* the bar is reachable with the remote: up from the page enters it, the arrows
+ * walk its buttons, down returns to the page. Without this the reader's own
+ * buttons, the settings included, could only be pressed with a mouse. */
+function barButtons(){
+  if(!st.el)return [];
+  return Array.prototype.slice.call(st.el.querySelectorAll(".sttop .stbtn"));
+}
+function inBar(){
+  var a=document.activeElement;
+  return !!(a&&a.classList&&a.classList.contains("stbtn")&&a.closest&&a.closest(".sttop"));
+}
+function barEnter(fromEnd){
+  var bs=barButtons();
+  if(!bs.length)return;
+  var b=fromEnd?bs[bs.length-1]:bs[0];
+  try{b.focus({preventScroll:true});}catch(e){b.focus();}
+}
+function barLeave(){
+  var b=st.el&&st.el.querySelector(".stbody");
+  if(b){b.setAttribute("tabindex","-1");try{b.focus({preventScroll:true});}catch(e){b.focus();}}
+  else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
 document.addEventListener("keydown",function(e){
   if(!st.open)return;
+  if(lookOpen&&lookKey(e))return;
   var k=e.keyCode||0;
   if(k===27||k===461||k===8){e.preventDefault();e.stopPropagation();hide();return;}
+  if(k===38&&!inBar()){e.preventDefault();e.stopPropagation();barEnter(false);return;}
+  if(k===40&&inBar()){e.preventDefault();e.stopPropagation();barLeave();return;}
+  if(inBar()&&(k===37||k===39)){
+    e.preventDefault();e.stopPropagation();
+    var bs=barButtons(),i=bs.indexOf(document.activeElement),n=bs.length;
+    var j=k===37?(i+1)%n:(i-1+n)%n;
+    try{bs[j].focus({preventScroll:true});}catch(err){bs[j].focus();}
+    return;
+  }
   if(k===37||k===40||k===34){e.preventDefault();turn(1);return;}   /* left / down / page down */
   if(k===39||k===38||k===33){e.preventDefault();turn(-1);return;}  /* right / up / page up */
 },true);
+/* ---- شكل المصحف: the reader's own settings ----
+ * Paper, the surah band, the page's size, the light and the page itself, in one
+ * sheet over the reader, with a live sample of the page above them. Everything
+ * is stored on the device; nothing here needs the network.
+ */
+var LOOKKEY="siraj_look_v1";
+var look={paper:"cream",band:"gold",size:"m",mode:"light"};
+try{
+  var rawLook=localStorage.getItem(LOOKKEY);
+  if(rawLook){
+    var oL=JSON.parse(rawLook);
+    ["paper","band","size","mode"].forEach(function(k){if(oL&&oL[k])look[k]=oL[k];});
+  }
+}catch(e){}
+var PAPERS=[["cream","كريمي","#f6eeda"],["white","أبيض","#fffdf8"],["light","فاتح","#fdf8ec"],["sand","رملي","#eee0c2"]];
+var BANDS=[["gold","بني","#a8813a"],["navy","كحلي","#2b3a67"],["char","فحمي","#3b3b3b"],["green","أخضر","#1d6b4a"]];
+var SIZES=[["s","صغير"],["m","متوسط"],["l","كبير"]];
+var MODES=[["light","فاتح"],["night","ليلي"],["auto","تلقائي"]];
+var lookEl=null,lookOpen=0,lookCells=[],lookPage=null,lookPrev=null;
+
+function lookSave(){try{localStorage.setItem(LOOKKEY,JSON.stringify(look));}catch(e){}}
+/* the night is the night the sky already knows: after Maghrib and before Fajr */
+function isNightNow(){
+  try{
+    var nx=window.SirajPrayer&&SirajPrayer.next(Date.now());
+    if(nx&&nx.name)return nx.name.indexOf("الفجر")>=0||nx.name.indexOf("العشاء")>=0;
+  }catch(e){}
+  var h=new Date().getHours();return h>=18||h<6;
+}
+function applyLook(){
+  if(!st.el)return;
+  st.el.setAttribute("data-paper",look.paper);
+  st.el.setAttribute("data-band",look.band);
+  st.el.setAttribute("data-size",look.size);
+  st.day=look.mode==="light"?1:(look.mode==="night"?0:(isNightNow()?0:1));
+  applyDay();
+}
+function lookChip(label,dot,onPick){
+  var b=el("button","stlook-c f","");
+  if(dot){var d=el("span","stlook-dot","");d.style.background=dot;b.appendChild(d);}
+  b.appendChild(el("span","stlook-cn",label));
+  b.onclick=function(){onPick();lookSave();applyLook();afterLook();};
+  return b;
+}
+function lookRow(label,chips){
+  var r=el("div","stlook-row");
+  r.appendChild(el("div","stlook-lab",label));
+  var g=el("div","stlook-opts","");
+  chips.forEach(function(c){g.appendChild(c);});
+  r.appendChild(g);
+  return r;
+}
+function pick(key,val){return function(){look[key]=val;};}
+function syncLook(){
+  if(!lookEl)return;
+  lookCells.forEach(function(c){c.el.classList.toggle("on",look[c.key]===c.val);});
+  if(lookPage)lookPage.textContent="صفحة "+ar(st.page)+" من "+ar(TOTAL);
+}
+/* the sample: the page as it stands, shrunk into the sheet's own frame */
+function lookPreview(){
+  if(!lookEl||!lookPrev)return;
+  lookPrev.textContent="";
+  var page=st.el.querySelector(".stbody .stpage.cur");
+  if(!page)return;
+  var z=el("div","stlook-zoom");
+  var c=page.cloneNode(true);
+  c.classList.remove("cur");
+  z.appendChild(c);
+  lookPrev.appendChild(z);
+}
+function afterLook(){
+  /* the page's size is part of the box the text is fitted to */
+  render();
+  lookPreview();
+  syncLook();
+}
+function buildLook(){
+  if(lookEl)return lookEl;
+  var w=el("div","stlook");
+  w.id="stlook";
+  var card=el("div","stlook-card");
+  var top=el("div","stlook-top");
+  top.appendChild(el("div","stlook-title","شكل المصحف"));
+  var close=el("button","stbtn f stlook-close","رجوع");
+  close.onclick=function(){closeLook();};
+  top.appendChild(close);
+  var body=el("div","stlook-body");
+  var side=el("div","stlook-side");
+  lookPrev=el("div","stlook-prev");
+  side.appendChild(lookPrev);
+  side.appendChild(el("div","stlook-cap","عينة من الصفحة: بعد الإغلاق يظهر المصحف كله بهذا الشكل"));
+  var col=el("div","stlook-col");
+  lookCells=[];
+  function addRow(label,items,key,dot){
+    var chips=items.map(function(it){
+      var b=lookChip(it[1],dot?it[2]:null,pick(key,it[0]));
+      lookCells.push({el:b,key:key,val:it[0]});
+      return b;
+    });
+    col.appendChild(lookRow(label,chips));
+  }
+  addRow("وضع العرض",MODES,"mode",false);
+  addRow("لون الورق",PAPERS,"paper",true);
+  addRow("لون الإطار",BANDS,"band",true);
+  addRow("حجم الصفحة",SIZES,"size",false);
+  /* the page itself: ten back, one back, the page, one on, ten on */
+  var prow=el("div","stlook-row");
+  prow.appendChild(el("div","stlook-lab","رقم الصفحة"));
+  var pg=el("div","stlook-opts stlook-pg","");
+  function step(d){
+    var b=el("button","stlook-c stlook-st f",(d>0?"+":"−")+ar(Math.abs(d)));
+    b.onclick=function(){goPage(st.page+d);lookPreview();syncLook();};
+    return b;
+  }
+  pg.appendChild(step(-10));
+  pg.appendChild(step(-1));
+  lookPage=el("div","stlook-page","");
+  pg.appendChild(lookPage);
+  pg.appendChild(step(1));
+  pg.appendChild(step(10));
+  prow.appendChild(pg);
+  col.appendChild(prow);
+  body.appendChild(side);
+  body.appendChild(col);
+  card.appendChild(top);
+  card.appendChild(body);
+  w.appendChild(card);
+  st.el.appendChild(w);
+  lookEl=w;
+  return w;
+}
+function openLook(){
+  if(!st.el)return;
+  buildLook();
+  lookOpen=1;
+  lookEl.classList.add("on");
+  syncLook();
+  lookPreview();
+  var first=lookEl.querySelector(".stlook-c");
+  if(first){try{first.focus({preventScroll:true});}catch(e){first.focus();}}
+}
+function closeLook(){
+  if(!lookEl)return;
+  lookOpen=0;
+  lookEl.classList.remove("on");
+  var b=st.el.querySelector(".stbtn-look");
+  if(b){try{b.focus({preventScroll:true});}catch(e){b.focus();}}
+}
+/* the sheet owns its keys before anything else sees them: the app's own back
+ * key closes the whole reader, and a press that closes the settings should not
+ * also close the mushaf behind them */
+window.addEventListener("keydown",function(e){
+  if(!st.open||!lookOpen)return;
+  if(lookKey(e))e.stopImmediatePropagation();
+},true);
+/* the same geometric move the cover uses, over this sheet's own cells */
+function lookMove(dir){
+  if(!lookEl)return;
+  var list=Array.prototype.slice.call(lookEl.querySelectorAll(".f")).filter(function(x){
+    var r=x.getBoundingClientRect();return r.width>0&&r.height>0;
+  });
+  var cur=document.activeElement;
+  if(!cur||list.indexOf(cur)<0){if(list[0])list[0].focus({preventScroll:true});return;}
+  var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9;
+  list.forEach(function(x){
+    if(x===cur)return;
+    var b=x.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2,dx=bx-ax,dy=by-ay,prim,sec;
+    if(dir==="left"){if(dx>=-2)return;prim=-dx;sec=Math.abs(dy);}
+    else if(dir==="right"){if(dx<=2)return;prim=dx;sec=Math.abs(dy);}
+    else{
+      if(dir==="up"?dy>=-2:dy<=2)return;
+      prim=Math.abs(dy);
+      var ov=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+      if(ov<=0)return;
+      sec=Math.abs(a.left-b.left)*0.3;
+    }
+    var sc=prim+sec*3;
+    if(sc<bs){bs=sc;best=x;}
+  });
+  if(best){try{best.focus({preventScroll:true});}catch(e){best.focus();}}
+}
+function lookKey(e){
+  var k=e.keyCode||0;
+  if(k===27||k===461||k===8){e.preventDefault();e.stopPropagation();closeLook();return true;}
+  if(k===13||k===23||k===66){
+    var a=document.activeElement;
+    if(a&&a.classList&&a.classList.contains("f")){e.preventDefault();e.stopPropagation();a.click();}
+    return true;
+  }
+  if(k>=37&&k<=40){
+    e.preventDefault();e.stopPropagation();
+    lookMove(k===37?"left":k===39?"right":k===38?"up":"down");
+    return true;
+  }
+  return false;
+}
+function daySync(){var b=st.el&&st.el.querySelector(".stbtn-day");if(b)b.textContent=st.day?"ليلي":"نهاري";}
 window.SirajText={show:show,hide:hide,turn:turn,go:turn,goPage:goPage,
   pageAyahs:function(){return pageVerses(st.page);},
   ayahCount:function(s){var m=META[s-1]||[];return m[0]||0;},
-  state:function(){return {open:st.open,page:st.page,total:TOTAL,day:st.day,fs:st.fs,lines:st.lines};}};
+  state:function(){return {open:st.open,page:st.page,total:TOTAL,day:st.day,fs:st.fs,lines:st.lines,look:look,lookOpen:lookOpen};}};
 })();

@@ -1,0 +1,14 @@
+{
+  "id": "io.byoplayer.sirajmunir",
+  "version": "0.1.23",
+  "vendor": "Owner",
+  "type": "web",
+  "main": "index.html",
+  "title": "سراج منير",
+  "icon": "assets/icon.png",
+  "largeIcon": "assets/largeIcon.png",
+  "bgColor": "#0b0d12",
+  "resolution": "1920x1080",
+  "requiredACG": [],
+  "disableBackHistoryAPI": true
+}
