@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Download links use /releases/latest/download/ because Siraj Munir publishes full releases only; every link is checked after each publish. -->
+<!-- The release script pins all four downloads to the version shown on this page. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -84,7 +84,7 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
 </style>
 <style>
 .dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.dl a{flex:0 0 auto;background:var(--acc2);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:15px}
+.dl a{flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;background:var(--acc2);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:15px}
 .dl a:hover{text-decoration:none;background:var(--acc)}
 .dl a.alt{background:var(--chip);color:var(--tx);border:1px solid var(--line)}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
@@ -103,7 +103,6 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
   <div class="pill">0.1.12 · preview</div>
   <h1>تثبيت سراج منير<br><span style="font-size:.62em;color:var(--tx2)">Install Siraj Munir</span></h1>
   <p class="lead">تطبيق القرآن للمصحف والتلاوة والراديو، على التلفاز والهاتف والحاسوب. اختر الحزمة الخاصة بجهازك.<br>
-  <span style="font-size:.9em;color:var(--tx2)">جديد في 0.1.12: المصحف نصًّا — رسم عثماني بخط أميري قرآن، نهارًا وليلًا، سورةً سورة. نسخة أولية: بلا لوحات إعدادات بعد.<br>New in 0.1.12: the text mushaf — Uthmani text in Amiri Quran, day and night, surah by surah. A preview: no settings panels yet.</span><br>
   The Quran app for the mushaf, recitation and radio, on your TV, phone and PC. Pick the package for your device.</p>
 </div>
 
@@ -111,7 +110,7 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
 <div class="card">
   <h3>LG webOS</h3>
   <p class="sub">لأجهزة تلفاز LG — <span dir="ltr">LG TVs, Developer Mode</span></p>
-  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/latest/download/sirajmunir_0.1.12_all.ipk">sirajmunir_0.1.12_all.ipk</a></div>
+  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/download/v0.1.12/sirajmunir_0.1.12_all.ipk">sirajmunir_0.1.12_all.ipk</a></div>
   <ol class="steps">
     <li>ثبّت تطبيق Developer Mode على التلفاز وسجّل الدخول بحساب LG مجاني، ثم فعّل وضع المطوّر وانسخ عنوان IP وكلمة المرور.</li>
     <li>على الحاسوب ثبّت <span dir="ltr">webOS CLI</span> ثم نفّذ <span dir="ltr"><code>ares-install --device tv sirajmunir_0.1.12_all.ipk</code></span>.</li>
@@ -120,7 +119,7 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
 <div class="card">
   <h3>Samsung Tizen</h3>
   <p class="sub">لأجهزة تلفاز سامسونج — <span dir="ltr">Samsung TVs, Tizen Studio</span></p>
-  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/latest/download/sirajmunir-tizen-0.1.12.wgt">sirajmunir-tizen-0.1.12.wgt</a></div>
+  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/download/v0.1.12/sirajmunir-tizen-0.1.12.wgt">sirajmunir-tizen-0.1.12.wgt</a></div>
   <ol class="steps">
     <li>من لوحة التطبيقات على التلفاز أدخل <span dir="ltr">12345</span>، فعّل وضع المطوّر، وأدخل عنوان IP للحاسوب ثم أعد التشغيل.</li>
     <li>من <span dir="ltr">Tizen Studio → Device Manager</span> اتصل بالتلفاز ثم ثبّت ملف <span dir="ltr">.wgt</span>. لا يمكن التثبيت من فلاشة USB.</li>
@@ -129,7 +128,7 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
 <div class="card">
   <h3>Android · Android TV</h3>
   <p class="sub">للهواتف والأجهزة اللوحية وأجهزة أندرويد TV</p>
-  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/latest/download/sirajmunir-android.apk">sirajmunir-android.apk</a></div>
+  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/download/v0.1.12/sirajmunir-android.apk">sirajmunir-android.apk</a></div>
   <ol class="steps">
     <li>انسخ الملف إلى الجهاز وافتحه، واسمح بالتثبيت من هذا المصدر عند السؤال.</li>
     <li>على أندرويد TV استخدم مدير ملفات مثل <span dir="ltr">Send files to TV</span> لنقل الملف إلى التلفاز.</li>
@@ -138,7 +137,7 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
 <div class="card">
   <h3>Windows 10/11 · 64-bit</h3>
   <p class="sub">حزمة مضغوطة — unzip and run</p>
-  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/latest/download/sirajmunir-windows-64bit-folder.zip">sirajmunir-windows-64bit-folder.zip</a></div>
+  <div class="dl"><a href="https://github.com/mhassan9021/Siraj-Munir/releases/download/v0.1.12/sirajmunir-windows-64bit-folder.zip">sirajmunir-windows-64bit-folder.zip</a></div>
   <ol class="steps">
     <li>فك ضغط الملف كاملًا مع الحفاظ على المجلد، ثم شغّل <span dir="ltr">SirajMunir.exe</span> من داخله.</li>
     <li>قد يعرض <span dir="ltr">SmartScreen</span> تحذيرًا: اختر <span dir="ltr">More info</span> ثم <span dir="ltr">Run anyway</span>.</li>
@@ -159,7 +158,7 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
   <span dir="ltr">The Android package was verified statically (package name, activity, signature) but has not been launched on an Android device.</span></p>
 </div>
 
-<p style="color:var(--tx2);font-size:14px;margin-top:26px">الإصدارات السابقة: <a href="https://github.com/mhassan9021/Siraj-Munir/releases">github.com/mhassan9021/Siraj-Munir/releases</a></p>
+<p style="color:var(--tx2);font-size:14px;margin-top:26px;overflow-wrap:anywhere">ملاحظات الإصدارات والإصدارات السابقة: <a href="https://github.com/mhassan9021/Siraj-Munir/releases">github.com/mhassan9021/Siraj-Munir/releases</a></p>
 </div>
 </body>
 </html>
