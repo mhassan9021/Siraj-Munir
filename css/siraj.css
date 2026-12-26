@@ -824,14 +824,14 @@ body.dsurface{background:#f6eeda!important}
 
 /* ================= 0.1.23: the name's second line, read from the sofa =================
  * القرآن الكريم was set at 23px under a 46px name: a caption, not a subtitle.
- * It is now set at the size of a subtitle, in a weight that holds at three
+ * It is now 40px, in a weight that holds at three
  * metres, and the bar grew to hold it whole, so nothing is cut and the gold
  * rule under the bar keeps its clearance. The name itself is untouched.
  */
-header#top{height:130px!important}
-#content .qbookwrap{top:130px!important}
-#who{font-size:34px!important;line-height:1.24!important;font-weight:600!important;letter-spacing:.02em!important}
-body.dsurface #who{top:70px!important}
+header#top{height:136px!important}
+#content .qbookwrap{top:136px!important}
+#who{font-size:40px!important;line-height:1.24!important;font-weight:600!important;letter-spacing:.02em!important}
+body.dsurface #who{top:68px!important}
 
 /* ================= 0.1.23: the sky over the cover's card =================
  * The cover's card and the prayer screen show the same sky at the same moment:
