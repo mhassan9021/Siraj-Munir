@@ -442,3 +442,205 @@ body.tf-on .stwrap{filter:none}
   background:#f6eeda;border:1px solid var(--s-rule);border-radius:12px;padding:3px 16px;
   box-shadow:0 2px 6px rgba(90,70,30,.18)}
 .tfmore.on{display:block}
+
+/* ================= 0.1.22: the cover, as a mushaf cover =================
+ * The plate is the book; the two ways in sit under it like the entries on a
+ * title page, and the prayer plaque keeps the corner. Everything here is drawn
+ * with rules and our own SVG; the plate itself is the printed title page from
+ * the King Fahd Complex mushaf (see quran/PROVENANCE.md).
+ */
+#content .qbookwrap{
+  display:grid!important;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto auto;
+  align-content:center;
+  justify-items:center;
+  row-gap:18px;
+  padding:56px 0 40px;
+  background:radial-gradient(1200px 760px at 50% 34%,#fdf8ec 0%,#f6eeda 55%,#eee2c8 100%);
+  position:absolute;left:0;right:0;top:88px;bottom:0;
+}
+#content .qbookwrap::before{
+  content:"";position:absolute;top:26px;right:26px;bottom:26px;left:26px;
+  border:2px solid var(--s-rule);border-radius:2px;pointer-events:none;
+  box-shadow:inset 0 0 0 6px #fbf5e6,inset 0 0 0 7px rgba(168,129,58,.45);
+}
+#content .qbookwrap::after{
+  content:"";position:absolute;top:14px;right:14px;bottom:14px;left:14px;pointer-events:none;
+  background:
+    var(--s-corner) right top/64px 64px no-repeat,
+    var(--s-corner) left top/64px 64px no-repeat,
+    var(--s-corner) right bottom/64px 64px no-repeat,
+    var(--s-corner) left bottom/64px 64px no-repeat;
+}
+#content .qbook{
+  grid-column:1/3;grid-row:1;justify-self:center;
+  height:600px!important;padding:16px!important;
+  background:linear-gradient(180deg,#fdf8ec,#f2e8d2)!important;
+  border:1px solid var(--s-rule)!important;border-radius:2px!important;
+  box-shadow:0 0 0 6px #fbf5e6,0 0 0 7px rgba(168,129,58,.55),0 26px 44px rgba(70,52,20,.30)!important;
+}
+#content .qbook::before{display:none}
+#content .qbook::after{top:8px;right:8px;bottom:8px;left:8px;border:1px solid rgba(168,129,58,.35)}
+#content .qbook .qbk-cover{height:100%!important;filter:none}
+#content .qbk-line{
+  grid-column:1/3;grid-row:2;width:auto!important;text-align:center!important;
+  color:#6d5423!important;font-size:19px!important;letter-spacing:.02em;
+}
+#content .qbook2,#content .qbook3{
+  grid-row:3;width:340px!important;min-height:88px!important;
+  justify-content:center!important;text-align:center;font-size:26px!important;
+}
+#content .qbook2{grid-column:1;justify-self:end;margin-inline-end:12px}
+#content .qbook3{grid-column:2;justify-self:start;margin-inline-start:12px}
+#content .sphome{left:96px!important;top:auto!important;bottom:64px!important}
+
+/* ================= 0.1.22: the mushaf view, in the app's own palette =================
+ * The page used to sit on black. Black is not part of this app's palette, and a
+ * white page on black is the one place the design broke.
+ */
+/* the page keeps the app's cream around it; only the strip and its marks take the green */
+.mshstage{background:transparent!important}
+.mshimgwrap{border:1px solid rgba(201,171,109,.55)!important;box-shadow:0 0 0 6px rgba(251,245,230,.10),0 18px 40px rgba(0,0,0,.45)!important}
+body.msh-on .mshcgrad{background:linear-gradient(180deg,rgba(18,58,46,0) 0%,rgba(18,58,46,.80) 45%,rgba(14,47,39,.95) 100%)!important}
+body.msh-on .mshctop{background:transparent!important}
+body.msh-on .mshctl{border-top:1px solid rgba(201,171,109,.35)!important}
+.mshwrap .mshctop,.mshwrap .mshctl{color:#f3e6c6!important}
+.mshwrap .cb.ic.f{color:#f3e6c6!important}
+.mshwrap .mshcfill{background:linear-gradient(90deg,#c9a765,var(--s-gold))!important}
+
+/* ================= 0.1.22: the surah band, as a printed cartouche =================
+ * A mushaf sets the surah name in a cartouche: two rules, pointed ends, the name
+ * between them. Ours is drawn here, not taken from anywhere.
+ */
+.stband-in{border:0!important;background:transparent!important;padding:8px 0 6px!important;position:relative}
+.stband-in::before,.stband-in::after{
+  content:"";position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,rgba(168,129,58,0) 0%,var(--s-rule) 12%,var(--s-rule) 88%,rgba(168,129,58,0) 100%);
+}
+.stband-in::before{top:0}
+.stband-in::after{bottom:0}
+.stband-name{font-family:"Siraj Quran",serif!important;color:var(--s-green)!important;padding:0 54px;position:relative}
+.stband-name::before,.stband-name::after{content:"";position:absolute;top:50%;width:34px;height:1px;background:var(--s-rule)}
+.stband-name::before{right:0}
+.stband-name::after{left:0}
+.stband-orn{width:26px;height:26px;flex:0 0 auto}
+
+/* ================= 0.1.22: the page on a surface (the dark cut) =================
+ * The other way to set the same page: a deep, quiet green field, the leaf the
+ * only light thing on the screen, gold ornaments reading as gold leaf on cloth
+ * rather than ink on paper. Turned on with .dsurface on the body so both cuts
+ * can be shot and compared from one build.
+ */
+body.dsurface{background:#0b2620!important}
+body.dsurface .stwrap{background:radial-gradient(1300px 820px at 50% 42%,#174a3c 0%,#103a30 45%,#0a2620 100%)!important;color:#f3e6c6}
+body.dsurface .stpage{
+  background:linear-gradient(180deg,#fdf8ec,#f7efdc 70%,#f3e9d4);
+  border:1px solid rgba(201,171,109,.85);
+  box-shadow:0 0 0 1px rgba(201,171,109,.55),0 0 0 11px rgba(201,171,109,.45),
+    0 0 60px rgba(0,0,0,.55),0 34px 60px rgba(0,0,0,.45);
+}
+body.dsurface .stpage::after{border-color:rgba(168,129,58,.40)}
+body.dsurface .stfoot-l,body.dsurface .stfoot-c,body.dsurface .stfoot-r{color:#9a7c3e}
+body.dsurface .stband-name{color:var(--s-green)!important}
+body.dsurface .stbar{background:rgba(201,171,109,.25)}
+body.dsurface .sttop{background:linear-gradient(180deg,#0d2f27,#0a2620)!important;border-bottom:1px solid rgba(201,171,109,.45)}
+body.dsurface .stbtn{background:rgba(201,171,109,.10)!important;color:#f0dfae!important;border-color:rgba(201,171,109,.55)!important}
+body.dsurface .stbtn:focus,body.dsurface .stbtn:hover{background:#f0dfae!important;color:#0a2620!important}
+body.dsurface .sttitle{color:#f0dfae}
+body.dsurface #content .qbookwrap{background:radial-gradient(1300px 820px at 50% 38%,#174a3c 0%,#103a30 45%,#0a2620 100%)!important}
+body.dsurface #content .qbookwrap::before{border-color:rgba(201,171,109,.55);box-shadow:inset 0 0 0 7px rgba(201,171,109,.30)}
+body.dsurface #content .qbook{box-shadow:0 0 0 1px rgba(201,171,109,.85),0 0 0 9px rgba(201,171,109,.18),0 0 70px rgba(255,238,190,.10),0 30px 60px rgba(0,0,0,.55)!important}
+body.dsurface #content .qbk-line{color:#e6cf95!important}
+body.dsurface #content .qbook2,body.dsurface #content .qbook3{
+  background:linear-gradient(180deg,rgba(23,74,60,.95),rgba(13,47,39,.95))!important;
+  color:#f3e6c6!important;border:1px solid rgba(201,171,109,.55)!important;
+}
+body.dsurface #content .qbook2::after,body.dsurface #content .qbook3::after{border-color:rgba(201,171,109,.35)!important}
+body.dsurface #content .qbook2:focus,body.dsurface #content .qbook3:focus{background:#f3e6c6!important;color:#0a2620!important}
+body.dsurface #content .sphome{background:linear-gradient(180deg,rgba(23,74,60,.96),rgba(13,47,39,.96))!important;
+  border:1px solid rgba(201,171,109,.55)!important;box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+body.dsurface .sphome-n{color:#e6cf95}
+body.dsurface .sphome-t{color:#f7efdc}
+body.dsurface .sphome-c{color:#cdb27a}
+body.dsurface .sphome-w{color:#a8b7ab}
+
+/* the corner piece: a gold bracket with a small rosette, ours, used on the cover
+ * frame at each of its four corners */
+:root{
+  --s-corner:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23c9ab6d' stroke-width='1.6' opacity='0.95'><path d='M3 61V18C3 9.7 9.7 3 18 3h43'/><path d='M12 61V22c0-5.5 4.5-10 10-10h39' opacity='0.6'/><circle cx='20' cy='20' r='3.6'/><path d='M20 9.5v6M20 24.5v6M9.5 20h6M24.5 20h6' opacity='0.75'/></g></svg>");
+}
+body.dsurface header#top::after{background-image:none!important;background:rgba(201,171,109,.45)!important;height:1px!important}
+body.dsurface header#top{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+
+/* ================= 0.1.22: the header at sofa scale =================
+ * The app name was set at web scale: 30px on a 1920 canvas is a caption at three
+ * metres. The name is now the name, القرآن الكريم is its subordinate line, and
+ * everything else in the row is set to the same scale so nothing is left behind.
+ */
+header#top{
+  height:112px!important;
+  display:grid!important;
+  grid-template-columns:auto 1fr auto;
+  grid-template-rows:auto auto;
+  align-content:center;
+  column-gap:20px;
+  padding:0 48px!important;
+}
+#brand{grid-column:1;grid-row:1;align-self:end;font-size:46px!important;line-height:1.15!important;
+  letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+#brand::before{width:32px;height:32px;margin-left:14px;vertical-align:-3px}
+#who{grid-column:1;grid-row:2;align-self:start;font-size:23px!important;letter-spacing:.06em!important;
+  color:#b9c9bd!important;padding-inline-start:46px}
+#clock{grid-column:3;grid-row:1/3;align-self:center;font-size:26px!important;color:#f3e6c6!important}
+#content .qbookwrap{top:112px!important}
+.sttop{padding:16px 48px!important;gap:16px!important}
+.sttitle{font-size:34px!important}
+.stbtn{padding:12px 24px!important;font-size:23px!important;border-radius:5px}
+.tftop{padding:16px 48px!important;gap:16px!important}
+.tftitle{font-size:34px!important}
+.tfed{padding:12px 26px!important;font-size:23px!important}
+
+/* the pane is pulled 56px left by the shell's slide animation, which put the
+ * cover's frame half off the glass on the right and cut it on the left: the
+ * home pane sits square on the canvas here */
+#content{left:auto!important;width:100%!important;margin:0!important}
+
+/* the prayer plaque keeps the top-left corner of the cover, where it balances
+ * the plate instead of sitting on the frame's bottom edge */
+#content .sphome{left:88px!important;top:170px!important;bottom:auto!important;width:440px!important}
+#content .sphome-n{font-size:24px!important}
+#content .sphome-t{font-size:40px!important}
+#content .sphome-c{font-size:21px!important}
+#content .sphome-w{font-size:18px!important}
+
+/* the header's rule strip is 14px of paper at the foot of the bar: the two lines
+ * clear it instead of running under it */
+header#top{height:122px!important;padding-bottom:16px!important}
+#content .qbookwrap{top:122px!important}
+#brand{line-height:1.05!important}
+
+/* the crescent is the logo, so its opening faces the name rather than the edge */
+#brand::before{width:34px!important;height:34px!important;transform:scaleX(-1);vertical-align:-4px!important}
+/* the cover's one instruction line is read from the sofa, not from the table */
+#content .qbk-line{font-size:24px!important;color:#5c4517!important}
+body.dsurface #content .qbk-line{color:#e6cf95!important}
+
+/* cream cut: the mat is a shade deeper than the leaf, so the page is still the
+ * lightest thing on the screen and its edge reads without a dark frame */
+body:not(.dsurface) .mshstage{background:linear-gradient(180deg,#ecdfc0 0%,#e0cfa6 62%,#d8c59a 100%)!important;
+  box-shadow:inset 0 0 150px rgba(120,95,45,.20)!important}
+body:not(.dsurface) .mshimgwrap{box-shadow:0 0 0 8px #fbf5e6,0 0 0 9px rgba(168,129,58,.6),0 26px 46px rgba(90,70,30,.34)!important}
+
+/* the cartouche's second line: surah place and ayah count */
+.stband-meta{font-size:17px!important}
+
+/* cream cut, reader: the leaf sits on a deeper cream mat, so the page is the
+ * lightest surface and its edge reads without any dark surround */
+body:not(.dsurface) .stwrap{background:radial-gradient(1400px 900px at 50% 30%,#f1e5ca 0%,#e5d4ac 58%,#d9c69b 100%)!important}
+body:not(.dsurface) .stpage{box-shadow:0 0 0 1px rgba(168,129,58,.5),0 0 0 10px rgba(251,245,230,.9),0 0 0 11px rgba(168,129,58,.4),0 28px 50px rgba(90,70,30,.28)!important}
+
+/* the tafsir sheet hugs its text: a short tafsir reads as a printed slip laid on
+ * the mat instead of leaving half a blank page under two lines */
+.tfbody{display:flex!important;align-items:center!important;justify-content:center!important}
+.tftxt{height:auto!important;max-height:100%!important;width:100%!important}
