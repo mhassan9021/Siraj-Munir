@@ -86,13 +86,14 @@ function render(){
   if(!c)return;
   c.textContent="";
   try{if(window.I18N&&I18N.apply)I18N.apply();}catch(e){}
-  if(st.tab==="prayer"&&window.SirajPrayer){window.SirajPrayer.render(c);return;}
+  if(st.tab==="prayer"&&window.SirajPrayer){window.SirajPrayer.render(c,back);return;}
   if(window.Quran&&window.Quran.page)window.Quran.page(c);
   else {setTimeout(render,80);return;}
   /* 0.1.6: one door. The mushaf opens as the printed page, and the switch
    * between the text and the page lives inside the reader, because it is one
    * book seen two ways, not two features. The extra home-screen door is gone. */
   if(window.SirajAr&&SirajAr.sweep)SirajAr.sweep(c);
+  wireRadio(c);
   continueBar(c);
   watchSwitch();
 }
@@ -152,23 +153,71 @@ function watchSwitch(){
     if(open)fitPage();
   },400);
 }
+/* Standalone navigation. The shared Quran renderer owns its subview state;
+ * Siraj owns the hardware key bridge and the radio/prayer screen controls. */
+function radioOpen(){return !!document.querySelector("#content .qregions");}
+function focusControl(e){if(e&&e.focus){try{e.focus({preventScroll:true});}catch(err){e.focus();}}}
+function wireRadio(c){
+  if(!radioOpen())return;
+  var rail=c.querySelector(".srail");
+  if(!rail)return;
+  var prayer=rail.querySelector("button.ritem");
+  if(prayer)prayer.id="siraj-radio-prayer";
+  var b=el("button","ritem f","رجوع");
+  b.type="button";b.id="siraj-radio-back";b.onclick=back;
+  rail.insertBefore(b,prayer);
+}
+function back(){
+  if(st.tab==="prayer"){
+    st.tab="quran";st.view="rows";render();
+    focusControl(document.getElementById("siraj-radio-prayer"));
+    return true;
+  }
+  if(window.SirajText&&SirajText.state().open){SirajText.hide();return true;}
+  if(radioOpen()&&window.Quran&&Quran.back){
+    // Coming from the surah grid, the shared first step clears the grid's
+    // saved open flag. Finish leaving radio on the same press, not the next.
+    var moved=Quran.back();
+    if(moved&&radioOpen())Quran.back();
+    if(!radioOpen())focusControl(document.querySelector("#content .qbook3"));
+    return moved;
+  }
+  if(items.length)stop();
+  return !!(window.Quran&&Quran.back&&Quran.back());
+}
+function radioMove(k){
+  var buttons=document.querySelectorAll("#content .srail button,#content .spane button,#qplayer:not(.hidden) button");
+  var current=document.activeElement,box=current&&current.getBoundingClientRect(),best=null,score=Infinity;
+  if(!box||!box.width||Array.prototype.indexOf.call(buttons,current)<0){focusControl(buttons[0]);return;}
+  var x=(box.left+box.right)/2,y=(box.top+box.bottom)/2,h=k===37||k===39,sign=(k===39||k===40)?1:-1;
+  for(var i=0;i<buttons.length;i++){
+    var r=buttons[i].getBoundingClientRect();if(!r.width||!r.height)continue;
+    var dx=(r.left+r.right)/2-x,dy=(r.top+r.bottom)/2-y;
+    var along=(h?dx:dy)*sign,across=Math.abs(h?dy:dx);
+    if(along<1)continue;
+    var dist=along+across*3;
+    if(dist<score){score=dist;best=buttons[i];}
+  }
+  if(best){focusControl(best);try{best.scrollIntoView({block:"nearest",inline:"nearest"});}catch(err){}}
+}
+function isBack(e,k){
+  return k===27||k===461||k===8||k===166||k===10009||
+    e.key==="Escape"||e.key==="GoBack"||e.key==="BrowserBack"||e.key==="Back";
+}
 document.addEventListener("keydown",function(e){
   var k=e.keyCode||0;
-  /* 0.1.2: Back first closes the player, and only the player. Once nothing is
-   * playing it falls through to quran.js, which closes the reciter sheet, then
-   * the mushaf, then the open surah, then the sub-view. */
-  if(k===27||k===461||k===8||k===166||k===10009){
-    /* 0.1.9: Back used to stop the audio and swallow the key, so on the radio
-     * screen the first press only silenced the station and never left. It now
-     * stops the audio and lets the key through, so one press does both. */
-    if(items.length)stop();
-    if(st.tab==="prayer"){e.preventDefault();e.stopPropagation();st.tab="quran";st.view="rows";render();return;}
+  if(isBack(e,k)){
+    var tag=e.target&&e.target.tagName;
+    if(k===8&&(tag==="INPUT"||tag==="TEXTAREA"||e.target.isContentEditable))return;
+    if(back()){e.preventDefault();e.stopImmediatePropagation();}
     return;
   }
-  else if(k===32){if(items.length){e.preventDefault();toggle();}}
+  if(radioOpen()&&k>=37&&k<=40){e.preventDefault();e.stopImmediatePropagation();radioMove(k);return;}
+  if(k===32){if(items.length&&!(e.target&&e.target.tagName==="BUTTON")){e.preventDefault();toggle();}}
   else if(k===39){if(items.length){e.preventDefault();step(1);}}
   else if(k===37){if(items.length){e.preventDefault();step(-1);}}
 },true);
+window.SirajNav={back:back};
 
 /* 0.1.3: fit the mushaf page ourselves.
  *

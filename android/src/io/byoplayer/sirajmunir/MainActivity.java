@@ -63,16 +63,10 @@ public class MainActivity extends Activity {
             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
     }
 
-    /* 0.1.2: Back belongs to the app before it belongs to Android.
-     * The page is a single document, so canGoBack() was always false and Back
-     * closed the app from inside the reader. Now Back is handed to the page as
-     * the same key a webOS remote sends (461); the page closes the player, the
-     * reciter sheet, the mushaf or the open surah, and only when it says it has
-     * nothing left to close does the app itself finish. */
+    /* Use the same Back action as Siraj's remote and on-screen buttons. */
     @Override public boolean onKeyDown(int code, KeyEvent e) {
         if (code == KeyEvent.KEYCODE_BACK) {
             if (web == null) { finish(); return true; }
-            final boolean[] done = {false};
             web.evaluateJavascript(BACK_JS, value -> {
                 if (value == null || !value.contains("handled")) finish();
             });
@@ -82,11 +76,6 @@ public class MainActivity extends Activity {
     }
 
     private static final String BACK_JS =
-        "(function(){try{"
-      + "if(!(window.Quran&&window.Quran.canBack&&window.Quran.canBack()))return 'none';"
-      + "var e=new KeyboardEvent('keydown',{bubbles:true,cancelable:true});"
-      + "Object.defineProperty(e,'keyCode',{get:function(){return 461;}});"
-      + "Object.defineProperty(e,'which',{get:function(){return 461;}});"
-      + "document.dispatchEvent(e);return 'handled';"
+        "(function(){try{return window.SirajNav&&window.SirajNav.back()?'handled':'none';"
       + "}catch(err){return 'error';}})()";
 }

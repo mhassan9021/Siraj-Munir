@@ -14,6 +14,9 @@ var D={
   "verses":"آيات","verse":"آية","Makki":"مكية","Madani":"مدنية",
   "Next":"التالي","Previous":"السابق","Stop":"إيقاف","Pause":"إيقاف مؤقت","Play":"تشغيل",
   "Reciters":"القرّاء","Quran radio":"إذاعة القرآن","Search":"بحث",
+  "Live Quran radio by country. Press OK to listen, Back to stop.":"إذاعة القرآن حسب الدولة. اضغط OK للاستماع، ورجوع للخروج من الشاشة.",
+  "Live recitation streams from mp3quran.net. Press OK to listen, Back to stop.":"تلاوات مباشرة من mp3quran.net. اضغط OK للاستماع، ورجوع للخروج من الشاشة.",
+  "Reciters and radio streams from the mp3quran.net public API. Nothing here is recorded or re-hosted by Mimo.":"القرّاء والإذاعات من واجهة mp3quran.net العامة.",
   "the last page":"الصفحة الأخيرة"
 };
 /* Arabic counts its nouns: one آية, two آيتان, three to ten آيات, and from

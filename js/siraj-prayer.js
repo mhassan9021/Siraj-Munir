@@ -69,12 +69,15 @@ function render(host,onBack){
   mid.appendChild(el("div","qtitle","مواقيت الصلاة"));
   mid.appendChild(el("div","qsub2",CITY.ar+" · اليوم"));
   head.appendChild(mid);
+  var back=el("button","qrec f spback","رجوع");
+  back.type="button";back.onclick=onBack;head.appendChild(back);
   w.appendChild(head);
   var box=el("div","sptimes");
   w.appendChild(box);
   var note=el("div","spnote","");
   w.appendChild(note);
   host.appendChild(w);
+  try{back.focus({preventScroll:true});}catch(e){back.focus();}
   function paint(data){
     box.textContent="";
     if(!data||!data.times){

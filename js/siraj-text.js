@@ -70,6 +70,7 @@ function ayahSpan(s,a,text){
   var tail=cut>0?text.slice(cut+1):text;
   var m=el("span","stmark");
   m.setAttribute("aria-label","آية "+a);
+  m.setAttribute("data-digits",String(a).length);
   m.appendChild(el("i","stmark-n",ar(a)));
   var glue=el("span","stglue");
   glue.appendChild(document.createTextNode(tail));

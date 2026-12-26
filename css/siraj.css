@@ -4,9 +4,8 @@
  * Mimo's; only surfaces, type and colour change, so a fix to the Quran screens
  * still lands here unchanged.
  *
- * The shapes are marks, not ornament, and there are four of them:
+ * The shapes are marks, not ornament, and there are three of them:
  *   the arch     frames the mushaf cover, and appears faintly behind the reader
- *   the star     marks a number that is already meaningful (a surah's place)
  *   the crescent sits beside the app name, where a logo would go
  *   the rule     replaces a plain divider with a geometric one
  * Nothing else is drawn.
@@ -16,7 +15,6 @@
 :root{
   --s-paper:#f2e8d2; --s-paper2:#fbf5e6; --s-ink:#16352a; --s-ink2:#4a5f52;
   --s-gold:#a8813a; --s-gold-soft:rgba(168,129,58,.45); --s-rule:#c9ab6d; --s-green:#123a2e;
-  --s-star:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'><g fill='none' stroke='%23a8813a' stroke-width='1.6'><rect x='9' y='9' width='16' height='16'/><rect x='9' y='9' width='16' height='16' transform='rotate(45 17 17)'/></g></svg>");
   --s-ruleimg:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'><g stroke='%23c9ab6d' stroke-width='1' fill='none'><path d='M0 7h24M48 7h24'/><g transform='translate(36 7)'><rect x='-5' y='-5' width='10' height='10'/><rect x='-5' y='-5' width='10' height='10' transform='rotate(45)'/></g></g></svg>");
   --s-arch:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='620' viewBox='0 0 400 620'><path d='M40 620V210C40 120 111 48 200 48s160 72 160 162v410' fill='none' stroke='%23a8813a' stroke-width='2' opacity='0.30'/></svg>");
 }
@@ -63,7 +61,7 @@ main#main{padding:26px 56px 34px!important}
 .qbook2:focus,.qbook3:focus,.qbook2:hover,.qbook3:hover{background:#fffdf4!important;
   box-shadow:0 0 0 2px rgba(168,129,58,.4)!important}
 
-/* surah list: a printed index, hairlines, numbers marked by a star */
+/* Surah index: each row has a plain, fixed-width number column. */
 .qhead2{border-bottom:0!important;position:relative;padding-bottom:16px!important}
 .qhead2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--s-ruleimg) repeat-x center}
 .qtitle{font-family:"Mimo Calli","Mimo Arabic",serif!important;color:var(--s-green)!important;font-size:44px!important}
@@ -82,10 +80,12 @@ main#main{padding:26px 56px 34px!important}
 .qsc.f:focus,.qsc.f:hover{background:var(--s-paper2)!important;box-shadow:inset 3px 0 0 var(--s-gold)!important;outline:none!important}
 .qsc .t b{color:var(--s-green)!important;font-size:26px!important} /* the surah name keeps the app's own Quran font; the Aref subset has no diacritics */
 .qsc .t i{color:#7d8a7f!important}
-.qsc .num{flex:0 0 auto;width:34px;height:34px;display:grid!important;place-items:center;position:relative;
-  color:var(--s-gold)!important;font-size:15px!important;font-weight:700;background:transparent!important}
-.qsc .num::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:var(--s-star) center/contain no-repeat;opacity:.85}
-.qsc .num{transform:none}
+.qsc .num,.qmobile .qsc .num{flex:0 0 100px;width:100px;height:52px;margin:0 8px 0 0;
+  display:flex!important;align-items:center;justify-content:center;position:relative;left:auto;top:auto;transform:none;
+  border-right:1px solid var(--s-gold-soft);background:transparent!important;color:var(--s-ink)!important;
+  font-family:"NotoSansArabic",sans-serif;font-size:40px!important;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.qsc .num::before{content:none}
+.qmobile .qsc .num{flex-basis:82px;width:82px}
 
 /* reader: the printed page on a reading mat, arch mark behind, double rule frame
  *
@@ -200,9 +200,11 @@ main#main{padding:26px 56px 34px!important}
 .stglue{white-space:nowrap}
 .stmark{display:inline-block;width:1.15em;height:1.45em;vertical-align:-.34em;margin:0 .22em;position:relative}
 .stmark::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%2316352a' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%2316352a'><circle cx='49' cy='38' r='0.85'/><circle cx='48.35' cy='32.65' r='0.85'/><circle cx='46.46' cy='27.62' r='0.85'/><circle cx='43.46' cy='23.13' r='0.85'/><circle cx='39.54' cy='19.44' r='0.85'/><circle cx='34.94' cy='16.73' r='0.85'/><circle cx='30' cy='15.17' r='0.85'/><circle cx='25.06' cy='16.73' r='0.85'/><circle cx='20.46' cy='19.44' r='0.85'/><circle cx='16.54' cy='23.13' r='0.85'/><circle cx='13.54' cy='27.62' r='0.85'/><circle cx='11.65' cy='32.65' r='0.85'/><circle cx='11' cy='38' r='0.85'/><circle cx='11.65' cy='43.35' r='0.85'/><circle cx='13.54' cy='48.38' r='0.85'/><circle cx='16.54' cy='52.87' r='0.85'/><circle cx='20.46' cy='56.56' r='0.85'/><circle cx='25.06' cy='59.27' r='0.85'/><circle cx='30' cy='60.83' r='0.85'/><circle cx='34.94' cy='59.27' r='0.85'/><circle cx='39.54' cy='56.56' r='0.85'/><circle cx='43.46' cy='52.87' r='0.85'/><circle cx='46.46' cy='48.38' r='0.85'/><circle cx='48.35' cy='43.35' r='0.85'/></g><g fill='none' stroke='%2316352a' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%2316352a' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%2316352a'><circle cx='49.40' cy='38.00' r='0.52'/><circle cx='48.74' cy='44.21' r='0.52'/><circle cx='46.80' cy='50.00' r='0.52'/><circle cx='43.72' cy='54.97' r='0.52'/><circle cx='39.70' cy='58.78' r='0.52'/><circle cx='35.02' cy='61.18' r='0.52'/><circle cx='30.00' cy='62.00' r='0.52'/><circle cx='24.98' cy='61.18' r='0.52'/><circle cx='20.30' cy='58.78' r='0.52'/><circle cx='16.28' cy='54.97' r='0.52'/><circle cx='13.20' cy='50.00' r='0.52'/><circle cx='11.26' cy='44.21' r='0.52'/><circle cx='10.60' cy='38.00' r='0.52'/><circle cx='11.26' cy='31.79' r='0.52'/><circle cx='13.20' cy='26.00' r='0.52'/><circle cx='16.28' cy='21.03' r='0.52'/><circle cx='20.30' cy='17.22' r='0.52'/><circle cx='24.98' cy='14.82' r='0.52'/><circle cx='30.00' cy='14.00' r='0.52'/><circle cx='35.02' cy='14.82' r='0.52'/><circle cx='39.70' cy='17.22' r='0.52'/><circle cx='43.72' cy='21.03' r='0.52'/><circle cx='46.80' cy='26.00' r='0.52'/><circle cx='48.74' cy='31.79' r='0.52'/></g><g fill='none' stroke='%2316352a' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
 .stmark-n{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-family:"NotoSansArabic",sans-serif;
   font-size:.62em;color:#16352a;font-style:normal;font-weight:700;padding-bottom:.06em}
+.stmark[data-digits="2"] .stmark-n{transform:scaleX(.72)}
+.stmark[data-digits="3"] .stmark-n{transform:scaleX(.50)}
 /* the foot of the page: surah name, page, juz — the printed mushaf's habit */
 .stfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
   margin-top:10px;padding-top:8px;border-top:1px solid rgba(168,129,58,.35);
@@ -252,7 +254,7 @@ body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;b
 .stwrap.night .stband-name{color:#f3e6c6}
 .stwrap.night .stband-meta{color:var(--n-dim)}
 .stwrap.night .stflow{color:var(--n-ink)}
-.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%23efe9d6' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%23efe9d6'><circle cx='49' cy='38' r='0.85'/><circle cx='48.35' cy='32.65' r='0.85'/><circle cx='46.46' cy='27.62' r='0.85'/><circle cx='43.46' cy='23.13' r='0.85'/><circle cx='39.54' cy='19.44' r='0.85'/><circle cx='34.94' cy='16.73' r='0.85'/><circle cx='30' cy='15.17' r='0.85'/><circle cx='25.06' cy='16.73' r='0.85'/><circle cx='20.46' cy='19.44' r='0.85'/><circle cx='16.54' cy='23.13' r='0.85'/><circle cx='13.54' cy='27.62' r='0.85'/><circle cx='11.65' cy='32.65' r='0.85'/><circle cx='11' cy='38' r='0.85'/><circle cx='11.65' cy='43.35' r='0.85'/><circle cx='13.54' cy='48.38' r='0.85'/><circle cx='16.54' cy='52.87' r='0.85'/><circle cx='20.46' cy='56.56' r='0.85'/><circle cx='25.06' cy='59.27' r='0.85'/><circle cx='30' cy='60.83' r='0.85'/><circle cx='34.94' cy='59.27' r='0.85'/><circle cx='39.54' cy='56.56' r='0.85'/><circle cx='43.46' cy='52.87' r='0.85'/><circle cx='46.46' cy='48.38' r='0.85'/><circle cx='48.35' cy='43.35' r='0.85'/></g><g fill='none' stroke='%23efe9d6' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
+.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%23efe9d6' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%23efe9d6'><circle cx='49.40' cy='38.00' r='0.52'/><circle cx='48.74' cy='44.21' r='0.52'/><circle cx='46.80' cy='50.00' r='0.52'/><circle cx='43.72' cy='54.97' r='0.52'/><circle cx='39.70' cy='58.78' r='0.52'/><circle cx='35.02' cy='61.18' r='0.52'/><circle cx='30.00' cy='62.00' r='0.52'/><circle cx='24.98' cy='61.18' r='0.52'/><circle cx='20.30' cy='58.78' r='0.52'/><circle cx='16.28' cy='54.97' r='0.52'/><circle cx='13.20' cy='50.00' r='0.52'/><circle cx='11.26' cy='44.21' r='0.52'/><circle cx='10.60' cy='38.00' r='0.52'/><circle cx='11.26' cy='31.79' r='0.52'/><circle cx='13.20' cy='26.00' r='0.52'/><circle cx='16.28' cy='21.03' r='0.52'/><circle cx='20.30' cy='17.22' r='0.52'/><circle cx='24.98' cy='14.82' r='0.52'/><circle cx='30.00' cy='14.00' r='0.52'/><circle cx='35.02' cy='14.82' r='0.52'/><circle cx='39.70' cy='17.22' r='0.52'/><circle cx='43.72' cy='21.03' r='0.52'/><circle cx='46.80' cy='26.00' r='0.52'/><circle cx='48.74' cy='31.79' r='0.52'/></g><g fill='none' stroke='%23efe9d6' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
 .stwrap.night .stmark-n{color:#efe9d6;font-weight:700}
 .stwrap.night .stbasmala{color:var(--n-gold)}
 .stwrap.night .stbar{background:rgba(232,192,114,.14)}
@@ -277,11 +279,6 @@ body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;b
 .stwrap.night .stband-name{color:#f3e6c6}
 .stwrap.night .stband-meta{color:#a9b8ab}
 .stwrap.night .stflow{color:#efe9d6}
-/* on the night page an outline ring is invisible at sofa distance: the stop is a
- * solid disc with the number cut out of it in the page's own dark, the way the
- * day one reads on cream */
-.stwrap.night .stmark::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='76' viewBox='0 0 60 76'><g fill='none' stroke='%23efe9d6' stroke-width='1.6'><ellipse cx='30' cy='38' rx='21.5' ry='26.5'/><ellipse cx='30' cy='38' rx='16.5' ry='21'/></g><g fill='%23efe9d6'><circle cx='49' cy='38' r='0.85'/><circle cx='48.35' cy='32.65' r='0.85'/><circle cx='46.46' cy='27.62' r='0.85'/><circle cx='43.46' cy='23.13' r='0.85'/><circle cx='39.54' cy='19.44' r='0.85'/><circle cx='34.94' cy='16.73' r='0.85'/><circle cx='30' cy='15.17' r='0.85'/><circle cx='25.06' cy='16.73' r='0.85'/><circle cx='20.46' cy='19.44' r='0.85'/><circle cx='16.54' cy='23.13' r='0.85'/><circle cx='13.54' cy='27.62' r='0.85'/><circle cx='11.65' cy='32.65' r='0.85'/><circle cx='11' cy='38' r='0.85'/><circle cx='11.65' cy='43.35' r='0.85'/><circle cx='13.54' cy='48.38' r='0.85'/><circle cx='16.54' cy='52.87' r='0.85'/><circle cx='20.46' cy='56.56' r='0.85'/><circle cx='25.06' cy='59.27' r='0.85'/><circle cx='30' cy='60.83' r='0.85'/><circle cx='34.94' cy='59.27' r='0.85'/><circle cx='39.54' cy='56.56' r='0.85'/><circle cx='43.46' cy='52.87' r='0.85'/><circle cx='46.46' cy='48.38' r='0.85'/><circle cx='48.35' cy='43.35' r='0.85'/></g><g fill='none' stroke='%23efe9d6' stroke-width='1.5'><path d='M30 4.5 L34 9 L30 13 L26 9 Z'/><path d='M30 71.5 L34 67 L30 63 L26 67 Z'/><path d='M30 13 L30 16.5 M30 63 L30 59.5'/></g></svg>") center/contain no-repeat}
-.stwrap.night .stmark-n{color:#0b1712;font-weight:700}
 .stwrap.night .stbasmala{color:#d8c48d}
 .stwrap.night .stbar{background:rgba(232,192,114,.14)}
 .stwrap.night .stpage{background:linear-gradient(180deg,#12251d,#0e1c16 70%,#0b1712);
