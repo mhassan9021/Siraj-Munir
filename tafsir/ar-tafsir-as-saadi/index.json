@@ -1,0 +1,584 @@
+{
+ "id": "ar-tafsir-as-saadi",
+ "name_ar": "تفسير السعدي",
+ "author": "عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ)",
+ "status": "cleared",
+ "licence": "QuranEnc terms",
+ "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/308",
+ "data_source": "https://qul.tarteel.ai/resources/tafsir/308",
+ "ayahs": 6236,
+ "entries": 1739,
+ "bytes": 5583389,
+ "surahs": {
+  "1": {
+   "n": 7,
+   "entries": 1,
+   "bytes": 8132
+  },
+  "2": {
+   "n": 286,
+   "entries": 152,
+   "bytes": 478663
+  },
+  "3": {
+   "n": 200,
+   "entries": 79,
+   "bytes": 169627
+  },
+  "4": {
+   "n": 176,
+   "entries": 92,
+   "bytes": 354315
+  },
+  "5": {
+   "n": 120,
+   "entries": 54,
+   "bytes": 202841
+  },
+  "6": {
+   "n": 165,
+   "entries": 65,
+   "bytes": 209641
+  },
+  "7": {
+   "n": 206,
+   "entries": 47,
+   "bytes": 206345
+  },
+  "8": {
+   "n": 75,
+   "entries": 32,
+   "bytes": 80234
+  },
+  "9": {
+   "n": 129,
+   "entries": 66,
+   "bytes": 180365
+  },
+  "10": {
+   "n": 109,
+   "entries": 44,
+   "bytes": 113874
+  },
+  "11": {
+   "n": 123,
+   "entries": 25,
+   "bytes": 104713
+  },
+  "12": {
+   "n": 111,
+   "entries": 27,
+   "bytes": 123609
+  },
+  "13": {
+   "n": 43,
+   "entries": 26,
+   "bytes": 56219
+  },
+  "14": {
+   "n": 52,
+   "entries": 17,
+   "bytes": 51695
+  },
+  "15": {
+   "n": 99,
+   "entries": 16,
+   "bytes": 38794
+  },
+  "16": {
+   "n": 128,
+   "entries": 53,
+   "bytes": 107353
+  },
+  "17": {
+   "n": 111,
+   "entries": 46,
+   "bytes": 97098
+  },
+  "18": {
+   "n": 110,
+   "entries": 37,
+   "bytes": 135163
+  },
+  "19": {
+   "n": 98,
+   "entries": 28,
+   "bytes": 85514
+  },
+  "20": {
+   "n": 135,
+   "entries": 31,
+   "bytes": 109530
+  },
+  "21": {
+   "n": 112,
+   "entries": 31,
+   "bytes": 102316
+  },
+  "22": {
+   "n": 78,
+   "entries": 32,
+   "bytes": 96443
+  },
+  "23": {
+   "n": 118,
+   "entries": 25,
+   "bytes": 91419
+  },
+  "24": {
+   "n": 64,
+   "entries": 27,
+   "bytes": 108412
+  },
+  "25": {
+   "n": 77,
+   "entries": 24,
+   "bytes": 81488
+  },
+  "26": {
+   "n": 227,
+   "entries": 14,
+   "bytes": 83901
+  },
+  "27": {
+   "n": 93,
+   "entries": 22,
+   "bytes": 73542
+  },
+  "28": {
+   "n": 88,
+   "entries": 14,
+   "bytes": 101785
+  },
+  "29": {
+   "n": 69,
+   "entries": 28,
+   "bytes": 66397
+  },
+  "30": {
+   "n": 60,
+   "entries": 25,
+   "bytes": 57151
+  },
+  "31": {
+   "n": 34,
+   "entries": 11,
+   "bytes": 45397
+  },
+  "32": {
+   "n": 30,
+   "entries": 11,
+   "bytes": 25948
+  },
+  "33": {
+   "n": 73,
+   "entries": 30,
+   "bytes": 103002
+  },
+  "34": {
+   "n": 54,
+   "entries": 15,
+   "bytes": 64119
+  },
+  "35": {
+   "n": 45,
+   "entries": 21,
+   "bytes": 52910
+  },
+  "36": {
+   "n": 83,
+   "entries": 14,
+   "bytes": 55359
+  },
+  "37": {
+   "n": 182,
+   "entries": 18,
+   "bytes": 59244
+  },
+  "38": {
+   "n": 88,
+   "entries": 14,
+   "bytes": 60601
+  },
+  "39": {
+   "n": 75,
+   "entries": 31,
+   "bytes": 92346
+  },
+  "40": {
+   "n": 85,
+   "entries": 21,
+   "bytes": 85843
+  },
+  "41": {
+   "n": 54,
+   "entries": 19,
+   "bytes": 53598
+  },
+  "42": {
+   "n": 53,
+   "entries": 19,
+   "bytes": 67039
+  },
+  "43": {
+   "n": 89,
+   "entries": 15,
+   "bytes": 59376
+  },
+  "44": {
+   "n": 59,
+   "entries": 6,
+   "bytes": 22927
+  },
+  "45": {
+   "n": 37,
+   "entries": 10,
+   "bytes": 22604
+  },
+  "46": {
+   "n": 35,
+   "entries": 13,
+   "bytes": 34291
+  },
+  "47": {
+   "n": 38,
+   "entries": 19,
+   "bytes": 41572
+  },
+  "48": {
+   "n": 29,
+   "entries": 15,
+   "bytes": 53932
+  },
+  "49": {
+   "n": 18,
+   "entries": 9,
+   "bytes": 27298
+  },
+  "50": {
+   "n": 45,
+   "entries": 11,
+   "bytes": 26419
+  },
+  "51": {
+   "n": 60,
+   "entries": 15,
+   "bytes": 32481
+  },
+  "52": {
+   "n": 49,
+   "entries": 6,
+   "bytes": 29294
+  },
+  "53": {
+   "n": 62,
+   "entries": 6,
+   "bytes": 33485
+  },
+  "54": {
+   "n": 55,
+   "entries": 7,
+   "bytes": 26315
+  },
+  "55": {
+   "n": 78,
+   "entries": 13,
+   "bytes": 24676
+  },
+  "56": {
+   "n": 96,
+   "entries": 10,
+   "bytes": 30867
+  },
+  "57": {
+   "n": 29,
+   "entries": 9,
+   "bytes": 38410
+  },
+  "58": {
+   "n": 22,
+   "entries": 10,
+   "bytes": 25145
+  },
+  "59": {
+   "n": 24,
+   "entries": 3,
+   "bytes": 38706
+  },
+  "60": {
+   "n": 13,
+   "entries": 4,
+   "bytes": 23179
+  },
+  "61": {
+   "n": 14,
+   "entries": 5,
+   "bytes": 18962
+  },
+  "62": {
+   "n": 11,
+   "entries": 4,
+   "bytes": 11855
+  },
+  "63": {
+   "n": 11,
+   "entries": 3,
+   "bytes": 10161
+  },
+  "64": {
+   "n": 18,
+   "entries": 8,
+   "bytes": 20132
+  },
+  "65": {
+   "n": 12,
+   "entries": 4,
+   "bytes": 18477
+  },
+  "66": {
+   "n": 12,
+   "entries": 6,
+   "bytes": 15168
+  },
+  "67": {
+   "n": 30,
+   "entries": 11,
+   "bytes": 20086
+  },
+  "68": {
+   "n": 52,
+   "entries": 6,
+   "bytes": 21755
+  },
+  "69": {
+   "n": 52,
+   "entries": 6,
+   "bytes": 18738
+  },
+  "70": {
+   "n": 44,
+   "entries": 5,
+   "bytes": 17125
+  },
+  "71": {
+   "n": 28,
+   "entries": 1,
+   "bytes": 10622
+  },
+  "72": {
+   "n": 28,
+   "entries": 12,
+   "bytes": 14820
+  },
+  "73": {
+   "n": 20,
+   "entries": 6,
+   "bytes": 14210
+  },
+  "74": {
+   "n": 56,
+   "entries": 4,
+   "bytes": 18300
+  },
+  "75": {
+   "n": 40,
+   "entries": 5,
+   "bytes": 12782
+  },
+  "76": {
+   "n": 31,
+   "entries": 2,
+   "bytes": 17170
+  },
+  "77": {
+   "n": 50,
+   "entries": 8,
+   "bytes": 11843
+  },
+  "78": {
+   "n": 40,
+   "entries": 5,
+   "bytes": 11105
+  },
+  "79": {
+   "n": 46,
+   "entries": 5,
+   "bytes": 11729
+  },
+  "80": {
+   "n": 42,
+   "entries": 3,
+   "bytes": 7982
+  },
+  "81": {
+   "n": 29,
+   "entries": 2,
+   "bytes": 11154
+  },
+  "82": {
+   "n": 19,
+   "entries": 3,
+   "bytes": 4137
+  },
+  "83": {
+   "n": 36,
+   "entries": 4,
+   "bytes": 11493
+  },
+  "84": {
+   "n": 25,
+   "entries": 2,
+   "bytes": 6193
+  },
+  "85": {
+   "n": 22,
+   "entries": 1,
+   "bytes": 9471
+  },
+  "86": {
+   "n": 17,
+   "entries": 1,
+   "bytes": 4693
+  },
+  "87": {
+   "n": 19,
+   "entries": 1,
+   "bytes": 6002
+  },
+  "88": {
+   "n": 26,
+   "entries": 2,
+   "bytes": 8481
+  },
+  "89": {
+   "n": 30,
+   "entries": 4,
+   "bytes": 9691
+  },
+  "90": {
+   "n": 20,
+   "entries": 1,
+   "bytes": 6097
+  },
+  "91": {
+   "n": 15,
+   "entries": 1,
+   "bytes": 4397
+  },
+  "92": {
+   "n": 21,
+   "entries": 1,
+   "bytes": 7446
+  },
+  "93": {
+   "n": 11,
+   "entries": 1,
+   "bytes": 4714
+  },
+  "94": {
+   "n": 8,
+   "entries": 1,
+   "bytes": 3678
+  },
+  "95": {
+   "n": 8,
+   "entries": 1,
+   "bytes": 3010
+  },
+  "96": {
+   "n": 19,
+   "entries": 1,
+   "bytes": 5039
+  },
+  "97": {
+   "n": 5,
+   "entries": 1,
+   "bytes": 2443
+  },
+  "98": {
+   "n": 8,
+   "entries": 1,
+   "bytes": 4646
+  },
+  "99": {
+   "n": 8,
+   "entries": 1,
+   "bytes": 2298
+  },
+  "100": {
+   "n": 11,
+   "entries": 1,
+   "bytes": 3816
+  },
+  "101": {
+   "n": 11,
+   "entries": 1,
+   "bytes": 2472
+  },
+  "102": {
+   "n": 8,
+   "entries": 1,
+   "bytes": 3100
+  },
+  "103": {
+   "n": 3,
+   "entries": 1,
+   "bytes": 1752
+  },
+  "104": {
+   "n": 9,
+   "entries": 1,
+   "bytes": 2033
+  },
+  "105": {
+   "n": 5,
+   "entries": 1,
+   "bytes": 1494
+  },
+  "106": {
+   "n": 4,
+   "entries": 1,
+   "bytes": 1391
+  },
+  "107": {
+   "n": 7,
+   "entries": 1,
+   "bytes": 2509
+  },
+  "108": {
+   "n": 3,
+   "entries": 1,
+   "bytes": 1945
+  },
+  "109": {
+   "n": 6,
+   "entries": 1,
+   "bytes": 1017
+  },
+  "110": {
+   "n": 3,
+   "entries": 1,
+   "bytes": 2726
+  },
+  "111": {
+   "n": 5,
+   "entries": 1,
+   "bytes": 1994
+  },
+  "112": {
+   "n": 4,
+   "entries": 1,
+   "bytes": 1441
+  },
+  "113": {
+   "n": 5,
+   "entries": 1,
+   "bytes": 1818
+  },
+  "114": {
+   "n": 6,
+   "entries": 1,
+   "bytes": 2814
+  }
+ }
+}

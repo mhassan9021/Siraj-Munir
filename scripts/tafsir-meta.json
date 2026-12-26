@@ -1,0 +1,53 @@
+{
+ "ar-tafseer-al-qurtubi": {
+  "name_ar": "تفسير القرطبي",
+  "author": "أبو عبد الله القرطبي (ت ٦٧١هـ)",
+  "status": "cleared",
+  "licence": "Public domain",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/23"
+ },
+ "ar-tafsir-al-baghawi": {
+  "name_ar": "تفسير البغوي",
+  "author": "الحسين بن مسعود البغوي (ت ٥١٦هـ)",
+  "status": "public domain, listed in SOURCES.md",
+  "licence": "Public domain",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/27"
+ },
+ "ar-tafsir-al-jalalayn": {
+  "name_ar": "تفسير الجلالين",
+  "author": "جلال الدين المحلي وجلال الدين السيوطي",
+  "status": "public domain, listed in SOURCES.md; 226 ayahs have no entry",
+  "licence": "Public domain",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/523"
+ },
+ "ar-tafsir-al-mukhtasar": {
+  "name_ar": "المختصر في تفسير القرآن الكريم",
+  "author": "مركز تفسير للدراسات القرآنية",
+  "status": "cleared",
+  "licence": "QuranEnc terms",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/251",
+  "data_source": "https://qul.tarteel.ai/resources/tafsir/251"
+ },
+ "ar-tafsir-al-tabari": {
+  "name_ar": "تفسير الطبري",
+  "author": "محمد بن جرير الطبري (ت ٣١٠هـ)",
+  "status": "public domain, listed in SOURCES.md",
+  "licence": "Public domain",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/37"
+ },
+ "ar-tafsir-as-saadi": {
+  "name_ar": "تفسير السعدي",
+  "author": "عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ)",
+  "status": "cleared",
+  "licence": "QuranEnc terms",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/308",
+  "data_source": "https://qul.tarteel.ai/resources/tafsir/308"
+ },
+ "ar-tafsir-ibn-kathir": {
+  "name_ar": "تفسير ابن كثير",
+  "author": "إسماعيل بن عمر بن كثير (ت ٧٧٤هـ)",
+  "status": "cleared",
+  "licence": "Public domain",
+  "licence_evidence": "https://qul.tarteel.ai/resources/tafsir/22"
+ }
+}
