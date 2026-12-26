@@ -188,6 +188,9 @@ function build(){
   var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn","ليلي"), close=el("button","stbtn","رجوع");
   /* the same 604 pages, the other rendering: the printed page of this page */
   var page=el("button","stbtn","الصفحة");
+  /* 0.1.21: the tafsir of the ayah on this page, in the panel of its own */
+  var tafsir=el("button","stbtn","تفسير");
+  tafsir.onclick=function(){try{if(window.SirajTafsir)SirajTafsir.openAt(st.page);}catch(e){}};
   page.onclick=function(){
     var p=st.page;hide();
     setTimeout(function(){try{if(window.Quran&&Quran.openMushaf)Quran.openMushaf(p);}catch(e){}},60);
@@ -195,7 +198,7 @@ function build(){
   prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
   day.onclick=function(){st.day=st.day?0:1;applyDay();day.textContent=st.day?"ليلي":"نهاري"};
   close.onclick=function(){hide()};
-  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(day);top.appendChild(close);
+  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(tafsir);top.appendChild(day);top.appendChild(close);
   var bar=el("div","stbar");bar.appendChild(el("i"));
   var body=el("div","stbody");
   w.appendChild(top);w.appendChild(bar);w.appendChild(body);
@@ -251,5 +254,7 @@ document.addEventListener("keydown",function(e){
   if(k===39||k===38||k===33){e.preventDefault();turn(-1);return;}  /* right / up / page up */
 },true);
 window.SirajText={show:show,hide:hide,turn:turn,go:turn,goPage:goPage,
+  pageAyahs:function(){return pageVerses(st.page);},
+  ayahCount:function(s){var m=META[s-1]||[];return m[0]||0;},
   state:function(){return {open:st.open,page:st.page,total:TOTAL,day:st.day,fs:st.fs,lines:st.lines};}};
 })();

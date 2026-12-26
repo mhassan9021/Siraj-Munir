@@ -414,3 +414,31 @@ body.night-reader .stswap{background:#0d1a15!important;color:#f3e6c6!important;b
 .stwrap.night .stfoot{color:#a9b8ab;border-top-color:rgba(232,192,114,.3)}
 .stwrap.night .stfoot-c{color:#e8c072}
 .stwrap.night .stbtn{color:#f3e6c6}
+
+/* ---------- التفسير: the tafsir panel over the reader ---------- */
+.tfwrap{position:absolute;top:0;left:0;width:1920px;height:1080px;z-index:62;display:none;
+  background:radial-gradient(1400px 900px at 50% 26%,#fbf5e6,#eee2c8 78%);color:var(--s-ink)}
+.tfwrap.on{display:block}
+.tftop{display:flex;align-items:center;gap:14px;padding:14px 44px;background:var(--s-green);position:relative}
+.tftop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'><g stroke='%23c9ab6d' stroke-width='1' fill='none'><path d='M0 6h26M46 6h26'/><g transform='translate(36 6)'><rect x='-4' y='-4' width='8' height='8'/><rect x='-4' y='-4' width='8' height='8' transform='rotate(45)'/></g></g></svg>") repeat-x center}
+.tftitle{font-family:"Mimo Arabic",serif;font-size:30px;color:#f3e6c6;flex:1}
+.tfeds{display:flex;gap:10px;flex:0 0 auto}
+.tfed{background:rgba(243,230,198,.10)!important;color:#f3e6c6!important;border:1px solid rgba(243,230,198,.35)!important;
+  border-radius:4px;padding:10px 22px;font-family:"NotoSansArabic",sans-serif;font-size:19px;cursor:pointer;white-space:nowrap}
+.tfed.on{background:#f3e6c6!important;color:#0d2b21!important;border-color:#f3e6c6!important}
+.tfed:hover,.tfed:focus{background:#f3e6c6!important;color:#0d2b21!important}
+.tfbody{position:absolute;top:104px;bottom:96px;left:0;right:0;overflow:hidden;padding:0 120px}
+.tftxt{height:100%;overflow-y:auto;font-family:"NotoSansArabic",sans-serif;font-size:31px;line-height:1.95;
+  color:var(--s-ink);white-space:pre-wrap;padding:26px 40px 40px;
+  background:linear-gradient(180deg,#fdf8ec,#f6eeda);border:1px solid var(--s-rule);
+  box-shadow:0 0 0 7px #fbf5e6,0 0 0 8px rgba(168,129,58,.45)}
+.tftxt.empty{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--s-ink2)}
+.tffoot{position:absolute;left:120px;right:120px;bottom:26px;font-family:"NotoSansArabic",sans-serif;
+  font-size:17px;color:var(--s-ink2);text-align:center;border-top:1px solid rgba(168,129,58,.35);padding-top:14px}
+body.tf-on .stwrap{filter:none}
+.tfmore{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:none;
+  font-family:"NotoSansArabic",sans-serif;font-size:17px;color:#6d5423;letter-spacing:.02em;
+  background:#f6eeda;border:1px solid var(--s-rule);border-radius:12px;padding:3px 16px;
+  box-shadow:0 2px 6px rgba(90,70,30,.18)}
+.tfmore.on{display:block}
