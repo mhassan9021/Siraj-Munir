@@ -40,6 +40,8 @@ cp "$HERE/js/siraj-pages.js" "$WORK/app/js/siraj-pages.js"
 cp "$HERE/js/siraj-lang.js" "$WORK/app/js/siraj-lang.js"
 cp "$HERE/js/siraj-ar.js" "$WORK/app/js/siraj-ar.js"
 cp "$HERE/js/siraj-prayer.js" "$WORK/app/js/siraj-prayer.js"
+# the mushaf page never sits blank: wraps the shared page renderer, does not edit it
+cp "$HERE/js/siraj-pagefix.js" "$WORK/app/js/siraj-pagefix.js"
 # the adhan recording, with its licence beside it
 mkdir -p "$WORK/app/audio"
 cp "$HERE"/audio/* "$WORK/app/audio/"
