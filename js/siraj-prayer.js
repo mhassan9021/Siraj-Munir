@@ -182,7 +182,10 @@ function paint(){
     if(!w.el||!document.body.contains(w.el)){watchers.splice(i,1);continue;}
     if(!nx){if(w.c)w.c.textContent="";continue;}
     if(w.n)w.n.textContent=(w.plain?"":"الصلاة القادمة · ")+nx.name;
-    if(w.hero){var st=skyState(now);if(w.ph!==st.p){w.ph=st.p;w.skyEl.innerHTML=skySvg(now);w.inEl.style.color=PHASES[st.p].ink;}}
+    if(w.skyEl||w.onSky){var st=skyState(now);
+      if(w.ph!==st.p){w.ph=st.p;
+        if(w.onSky)w.onSky(st);else{w.skyEl.innerHTML=skySvg(now);w.inEl.style.color=PHASES[st.p].ink;}}
+      if(w.onTick)w.onTick();}
     if(w.t)w.t.textContent=w.lat?latin(timeOf(nx)):clock(timeOf(nx));
     if(w.c)w.c.textContent=remaining(nx.at-now,w.lat);
     if(w.w)w.w.textContent="هذا الأسبوع: "+(w.lat?weekCount():ar(weekCount()))+" من "+(w.lat?35:ar(35));
@@ -385,6 +388,47 @@ function skySvg(now){
   if(sp.moon)g.push('<circle cx="'+(sp.x+sp.r*0.55)+'" cy="'+(sp.y-sp.r*0.22)+'" r="'+(sp.r*0.94)+'" fill="'+skyColorAt(ph,sp.y)+'"/>');
   g.push(ridge(SKYH-96,ph.sil1));
   g.push(ridge(SKYH-52,ph.sil2));
+  g.push('</svg>');
+  return g.join("");
+}
+/* the same sky on the cover's card. The card is a plaque, not a 1672-wide band,
+ * so the phase is laid out for the card's own box instead of being squeezed
+ * into it: the same palette, the same stars, the sun or moon in the same place
+ * for this hour, and the same two ridges along the foot. */
+function skySvgCard(now,W,H){
+  W=W||440;H=H||262;
+  var s=skyState(now),ph=PHASES[s.p],sp=skyPos(s.p,s.k),g=[];
+  var cx=sp.x/SKYW*W,cy=sp.y/SKYH*H,sr=Math.max(9,sp.r*(H/SKYH));
+  g.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">');
+  g.push('<defs><linearGradient id="ckg" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+ph.top+'"/><stop offset="0.55" stop-color="'+ph.mid+'"/>'+
+    '<stop offset="1" stop-color="'+ph.bot+'"/></linearGradient>'+
+    '<radialGradient id="ckl"><stop offset="0" stop-color="'+ph.sun+'" stop-opacity="0.5"/>'+
+    '<stop offset="1" stop-color="'+ph.sun+'" stop-opacity="0"/></radialGradient></defs>');
+  g.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="url(#ckg)"/>');
+  if(ph.star>0)STARS.forEach(function(st){
+    if(st[1]>248)return;
+    g.push('<circle cx="'+(st[0]/SKYW*W).toFixed(1)+'" cy="'+(st[1]/SKYH*H).toFixed(1)+
+      '" r="'+Math.max(0.9,st[2]).toFixed(1)+'" fill="#f8f1df" opacity="'+ph.star+'"/>');
+  });
+  g.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(sr*(sp.moon?2.6:4)).toFixed(1)+
+    '" fill="url(#ckl)" opacity="'+(sp.moon?".55":"1")+'"/>');
+  g.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+sr.toFixed(1)+'" fill="'+ph.sun+'"/>');
+  if(sp.moon)g.push('<circle cx="'+(cx+sr*0.55).toFixed(1)+'" cy="'+(cy-sr*0.22).toFixed(1)+
+    '" r="'+(sr*0.94).toFixed(1)+'" fill="'+skyColorAt(ph,sp.y)+'"/>');
+  function cardRidge(y,color,a,b,c2,d,e){
+    return '<path d="M0 '+H+' L0 '+y.toFixed(1)+
+      ' C'+(W*a).toFixed(1)+' '+(y-H*.10).toFixed(1)+','+(W*b).toFixed(1)+' '+(y+H*.05).toFixed(1)+','+(W*c2).toFixed(1)+' '+y.toFixed(1)+
+      ' C'+(W*d).toFixed(1)+' '+(y-H*.08).toFixed(1)+','+(W*e).toFixed(1)+' '+(y+H*.05).toFixed(1)+','+W+' '+(y-H*.03).toFixed(1)+
+      ' L'+W+' '+H+' Z" fill="'+color+'"/>';
+  }
+  /* the card's text runs down to the ridges, and the day's ink is the app's
+     green: on the day phases the hills are lifted towards the sky's own foot so
+     the last line still reads, and at night they stay the hero's silhouettes */
+  var r1=ph.sil1,r2=ph.sil2;
+  if(ph.ink!=="#f8f1df"){r1=lerpHex(ph.sil1,ph.bot,0.55);r2=lerpHex(ph.sil2,ph.bot,0.42);}
+  g.push(cardRidge(H*0.74,r1,0.18,0.32,0.47,0.64,0.80));
+  g.push(cardRidge(H*0.88,r2,0.24,0.40,0.56,0.72,0.86));
   g.push('</svg>');
   return g.join("");
 }
@@ -749,11 +793,14 @@ function homeCard(root){
   if(!root)return;
   var wrap=root.querySelector(".qbookwrap");
   if(!wrap||wrap.querySelector(".sphome"))return;
-  var c=el("button","sphome f","");
+  var c=el("button","sphome f sky","");
   c.type="button";c.id="siraj-home-prayer";
   var n=el("div","sphome-n",""),t=el("div","sphome-t",""),x=el("div","sphome-c","");
   var k=el("div","sphome-w","");
-  c.appendChild(n);c.appendChild(t);c.appendChild(x);c.appendChild(k);
+  /* the same sky the prayer screen draws, over the card, behind its text */
+  var sky=el("div","sphome-sky",""),box=el("div","sphome-in","");
+  box.appendChild(n);box.appendChild(t);box.appendChild(x);box.appendChild(k);
+  c.appendChild(sky);c.appendChild(box);
   c.onclick=function(){
     try{__app.st.tab="prayer";__app.st.view="rows";__app.render();}catch(e){}
   };
@@ -761,10 +808,26 @@ function homeCard(root){
   safeMarginsCard(c,wrap);
   /* the card sits beside the hero on the cover, so it prints the same Latin
      digits the hero does; a clock time next to the hero must not disagree */
-  watchers.push({el:c,n:n,t:t,c:x,w:k,lat:1});
+  /* the card's height comes from its text, so the sky is measured and drawn
+     after the text is in it, and redrawn only when the card's own box changes */
+  var ph0=skyState(Date.now()),lastW=0,lastH=0;
+  function drawSky(force){
+    var app=document.getElementById("app"),k=1,r=c.getBoundingClientRect();
+    try{if(app&&app.getBoundingClientRect().width)k=app.getBoundingClientRect().width/1920;}catch(e){}
+    var W=Math.round(r.width/k)||440,H=Math.round(r.height/k)||262;
+    if(!force&&W===lastW&&H===lastH)return;
+    lastW=W;lastH=H;
+    var st=skyState(Date.now());
+    sky.innerHTML=skySvgCard(Date.now(),W,H);
+    c.classList.toggle("sphome-day",PHASES[st.p].ink!=="#f8f1df");
+  }
+  watchers.push({el:c,n:n,t:t,c:x,w:k,lat:1,skyEl:sky,ph:ph0.p,
+    onSky:function(){drawSky(true);},onTick:function(){drawSky(false);}});
   var nx=next(Date.now());
   if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=latin(timeOf(nx));x.textContent=remaining(nx.at-Date.now(),1);}
   paint();
+  drawSky(true);
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){drawSky(true);});
 }
 function safeMarginsCard(c,wrap){
   try{
