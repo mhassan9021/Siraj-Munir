@@ -200,6 +200,8 @@ function wireRadio(c){
   rail.insertBefore(b,prayer);
 }
 function back(){
+  /* inside the prayer screen, the month's table comes back to today first */
+  if(st.tab==="prayer"&&window.SirajPrayer&&SirajPrayer.back&&SirajPrayer.back())return true;
   if(st.tab==="prayer"){
     st.tab="quran";st.view="rows";render();
     focusControl(document.getElementById("siraj-radio-prayer"));

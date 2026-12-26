@@ -13,7 +13,7 @@
  */
 (function(){
 var ARNUM="٠١٢٣٤٥٦٧٨٩";
-var KEY="siraj_prayer_month_v2";
+var KEY="siraj_prayer_month_v3";
 var CITY={name:"Cairo",country:"Egypt",ar:"القاهرة",tz:"Africa/Cairo",lat:30.0444,lon:31.2357};
 /* Sunrise is shown on the screen but it is not a prayer, so it never becomes the
  * next prayer and never counts in a day's five */
@@ -73,9 +73,20 @@ function parseDay(d){
           third:t.Lastthird?String(t.Lastthird).replace(/\s*\(.*$/,""):"",
           mid:t.Midnight?String(t.Midnight).replace(/\s*\(.*$/,""):""};
 }
+function cachedMonth(key){
+  var all=store(KEY);
+  return (all&&all[key]&&all[key].days&&all[key].days.length)?all[key]:null;
+}
+function putMonth(key,data){
+  var all=store(KEY)||{};
+  all[key]=data;
+  var keys=Object.keys(all);
+  if(keys.length>6)keys.sort().slice(0,keys.length-6).forEach(function(k){delete all[k];});
+  store(KEY,all);
+}
 function loadMonth(y,m,cb){
-  var key=monthKey(y,m),c=store(KEY);
-  if(c&&c.key===key&&c.days&&c.days.length){cb(c);return;}
+  var key=monthKey(y,m),c=cachedMonth(key);
+  if(c){cb(c);return;}
   var u="https://api.aladhan.com/v1/calendar/"+y+"/"+m+"?latitude="+CITY.lat+"&longitude="+CITY.lon+"&method=5";
   var done=0,to=setTimeout(function(){if(!done){done=1;cb(null);}},12000);
   fetch(u).then(function(r){return r.json();}).then(function(j){
@@ -83,13 +94,13 @@ function loadMonth(y,m,cb){
     var days=((j&&j.data)||[]).map(parseDay).filter(Boolean);
     if(!days.length){cb(null);return;}
     var out={key:key,y:y,m:m,days:days};
-    store(KEY,out);
+    putMonth(key,out);
     cb(out);
   }).catch(function(){if(!done){done=1;clearTimeout(to);cb(null);}});
 }
 /* every prayer instant of the cached month, in order */
 function schedule(){
-  var c=store(KEY);
+  var d=new Date(),c=cachedMonth(monthKey(d.getFullYear(),d.getMonth()+1));
   if(!c||!c.days)return null;
   var list=[];
   c.days.forEach(function(d){
@@ -102,7 +113,9 @@ function schedule(){
   return list;
 }
 function timeOf(nx){
-  var d=store(KEY);if(!d||!d.days||!nx)return "";
+  var d=null;
+  if(nx&&nx.day){var p=nx.day.split("-");d=cachedMonth(monthKey(+p[0],+p[1]));}
+  if(!d||!d.days||!nx)return "";
   for(var i=0;i<d.days.length;i++)if(d.days[i].day===nx.day)return d.days[i].times[nx.key]||"";
   return "";
 }
@@ -170,7 +183,12 @@ setInterval(paint,1000);
 document.addEventListener("keydown",function(){setTimeout(paint,60);},true);
 
 /* ---- the prayer screen ---- */
+var view={mode:"today",y:0,m:0};
+var lastHost=null,lastBack=null;
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function render(host,onBack){
+  lastHost=host;lastBack=onBack;
+  if(view.mode==="month")return renderMonth(host,onBack);
   host.textContent="";
   var w=el("div","qwrap");
   /* its own header line: the shared three-line header is taller than the strip
@@ -178,8 +196,14 @@ function render(host,onBack){
   var head=el("div","sphead");
   head.appendChild(el("div","sphead-t","مواقيت الصلاة"));
   head.appendChild(el("div","sphead-s",CITY.ar+" · اليوم"));
+  var tools=el("div","sphead-b");
+  var mbtn=el("button","qrec f spmonth","جدول الشهر");
+  mbtn.type="button";
+  mbtn.onclick=function(){view.mode="month";render(host,onBack);};
   var back=el("button","qrec f spback","رجوع");
-  back.type="button";back.onclick=onBack;head.appendChild(back);
+  back.type="button";back.onclick=onBack;
+  tools.appendChild(mbtn);tools.appendChild(back);
+  head.appendChild(tools);
   w.appendChild(head);
   var card=el("div","spnext");
   var cn=el("div","spnext-n",""),ct=el("div","spnext-t",""),cc=el("div","spnext-c","");
@@ -217,7 +241,7 @@ function render(host,onBack){
   function paintNight(data){
     night.textContent="";
     if(!data||!data.times||!data.times.Maghrib)return;
-    var c=store(KEY),nextFajr=null;
+    var c=cachedMonth(monthKey(+data.day.split("-")[0],+data.day.split("-")[1])),nextFajr=null;
     if(c&&c.days){
       for(var i=0;i<c.days.length;i++){
         if(c.days[i].day===data.day&&c.days[i+1]&&c.days[i+1].times.Fajr){nextFajr=c.days[i+1];break;}
@@ -259,7 +283,7 @@ function render(host,onBack){
     paintCard();
   }
   watchers.push({el:card,n:cn,c:cc});
-  var cached=store(KEY),d0=new Date();
+  var d0=new Date(),cached=cachedMonth(monthKey(d0.getFullYear(),d0.getMonth()+1));
   if(cached&&cached.days){
     var tdy=todayStr(),hit=null;
     cached.days.forEach(function(d){if(d.day===tdy)hit=d;});
@@ -322,6 +346,72 @@ function safeMargins(node){
     node.style.paddingRight=Math.max(0,Math.round(96-rightGap))+"px";
   }catch(e){}
 }
+/* ---- the month ---- */
+function renderMonth(host,onBack){
+  host.textContent="";
+  var now=new Date();
+  if(!view.y){view.y=now.getFullYear();view.m=now.getMonth()+1;}
+  var w=el("div","qwrap");
+  var head=el("div","sphead");
+  head.appendChild(el("div","sphead-t","جدول الشهر"));
+  var nav=el("div","spnav");
+  var prev=el("button","qrec f spnav-b","الشهر السابق");
+  var next=el("button","qrec f spnav-b","الشهر التالي");
+  var back=el("button","qrec f spback","رجوع");
+  prev.onclick=function(){step(-1);};next.onclick=function(){step(1);};
+  back.onclick=function(){view.mode="today";render(host,onBack);};
+  nav.appendChild(prev);nav.appendChild(next);nav.appendChild(back);
+  head.appendChild(nav);
+  w.appendChild(head);
+  var title=el("div","spm-title","");
+  w.appendChild(title);
+  var body=el("div","spm-body","");
+  w.appendChild(body);
+  var note=el("div","spnote","");
+  w.appendChild(note);
+  host.appendChild(w);
+  safeMargins(w);
+  function step(d){
+    var m=view.m+d,y=view.y;
+    if(m<1){m=12;y--;}if(m>12){m=1;y++;}
+    view.m=m;view.y=y;render(host,onBack);
+  }
+  function paint(mo){
+    body.textContent="";
+    if(!mo||!mo.days||!mo.days.length){note.textContent="لم يصل جدول هذا الشهر من الشبكة. جرّب مرة أخرى بعد قليل.";return;}
+    var hijri=(mo.days[0]&&mo.days[0].hijri)?mo.days[0].hijri.replace(/^\S+\s*/,""):"";
+    title.textContent=MONTHS[view.m-1]+" "+ar(view.y)+(hijri?" · "+ar(hijri):"");
+    var today=todayStr();
+    var half=Math.ceil(mo.days.length/2);
+    [mo.days.slice(0,half),mo.days.slice(half)].forEach(function(part){
+      var tbl=el("table","spm-t");
+      var hr=el("tr","");
+      ["اليوم","الفجر","الظهر","العصر","المغرب","العشاء"].forEach(function(h){hr.appendChild(el("th","",h));});
+      tbl.appendChild(hr);
+      part.forEach(function(d){
+        var tr=el("tr",d.day===today?"on":"");
+        tr.appendChild(el("td","spm-d",ar(+d.day.split("-")[2])));
+        ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(function(k){
+          tr.appendChild(el("td","",d.times[k]?clock(d.times[k]):""));
+        });
+        tbl.appendChild(tr);
+      });
+      body.appendChild(tbl);
+    });
+    note.textContent="بتوقيت "+CITY.ar+" · الطريقة المصرية";
+  }
+  var cached=cachedMonth(monthKey(view.y,view.m));
+  if(cached)paint(cached); else note.textContent="جارٍ جلب جدول الشهر...";
+  loadMonth(view.y,view.m,function(mo){paint(mo);});
+  try{back.focus({preventScroll:true});}catch(e){back.focus();}
+  return w;
+}
+/* Back inside the prayer screen: the month returns to today, and only then does
+   the press leave for the radio */
+function back(){
+  if(view.mode==="month"){view.mode="today";if(lastHost)render(lastHost,lastBack);return true;}
+  return false;
+}
 /* ---- the card on the home ---- */
 function homeCard(root){
   if(!root)return;
@@ -358,5 +448,5 @@ function warm(){
   loadMonth(d.getFullYear(),d.getMonth()+1,function(){paint();});
 }
 warm();
-window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla};
+window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla,back:back};
 })();
