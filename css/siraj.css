@@ -289,6 +289,30 @@ body.msh-on .mshcbot{left:96px!important;right:96px!important;bottom:34px!import
 .spw-b:focus{outline:none;box-shadow:0 0 0 3px var(--s-gold)}
 .sphome-w{font-size:17px;color:var(--s-ink2);margin-top:3px}
 
+
+/* the adhan: switches for each prayer, the iqamah offset, and the banner that
+   says the time has come while the app is open */
+.spa-body{display:flex;flex-direction:column;gap:10px;max-width:900px;margin:8px auto 0}
+.spa-row{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fbf5e6;border:1px solid var(--s-rule);
+  border-radius:3px;box-shadow:0 0 0 5px #f8f1de inset;padding:10px 24px}
+.spa-n{font-family:"NotoSansArabic",sans-serif;font-size:24px;font-weight:700;color:var(--s-green)}
+.spa-b{min-width:150px;height:52px;border-radius:6px;border:1px solid var(--s-rule);background:#f2e8d2;color:var(--s-ink2);
+  font-family:"NotoSansArabic",sans-serif;font-size:21px;font-weight:700;cursor:pointer}
+.spa-b.on{background:var(--s-green);color:#f7efdc;border-color:var(--s-green)}
+.spa-b:focus,.spa-st:focus{outline:none;box-shadow:0 0 0 3px var(--s-gold)}
+.spa-st{width:58px;height:52px;border-radius:6px;border:1px solid var(--s-rule);background:#f2e8d2;color:var(--s-green);font-size:26px;font-weight:700;cursor:pointer}
+.spa-v{font-family:"NotoSansArabic",sans-serif;font-size:24px;font-weight:700;color:var(--s-ink);min-width:170px;text-align:center}
+.spa-iq .spa-n{font-size:22px}
+.sphbanner{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:90;min-width:620px;text-align:center;
+  background:linear-gradient(180deg,#fbf5e6,#f2e8d2);border:1px solid var(--s-rule);border-radius:6px;
+  box-shadow:0 0 0 6px #f8f1de inset,0 18px 40px rgba(20,30,20,.45);padding:20px 34px;font-family:"NotoSansArabic",sans-serif;
+  transition:opacity .4s ease}
+.sphbanner.fade{opacity:.55}
+.sphb-n{font-size:34px;font-weight:700;color:var(--s-green)}
+.sphb-t{font-size:30px;font-weight:700;color:var(--s-ink);margin-top:2px}
+.sphb-i{font-size:22px;color:#8a6a28;margin-top:6px}
+.sphb-h{font-size:18px;color:var(--s-ink2);margin-top:6px}
+
 .spqibla{display:flex;align-items:center;justify-content:center;gap:18px;margin:0;
   background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;box-shadow:0 0 0 5px #f8f1de inset;
   padding:8px 20px}

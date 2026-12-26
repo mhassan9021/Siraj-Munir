@@ -217,6 +217,64 @@ function weekCount(){
   });
   return n;
 }
+/* ---- the adhan ---- */
+var AKEY="siraj_adhan_v1";
+function adhanSet(){
+  var a=store(AKEY)||{};
+  if(!a.on)a.on={Fajr:1,Dhuhr:1,Asr:1,Maghrib:1,Isha:1};
+  if(a.iq==null)a.iq=10;
+  return a;
+}
+function adhanSave(a){store(AKEY,a);}
+var adhanAudio=null,adhanBanner=null,fired={};
+function adhanStop(){
+  if(adhanAudio){try{adhanAudio.pause();adhanAudio.currentTime=0;}catch(e){}adhanAudio=null;}
+  if(adhanBanner&&adhanBanner.parentNode)adhanBanner.parentNode.removeChild(adhanBanner);
+  adhanBanner=null;
+}
+function adhanPlay(nx,now){
+  var a=adhanSet();
+  try{if(window.Rattel&&Rattel.state&&Rattel.state().playing)Rattel.stop();}catch(e){}
+  try{if(window.Quran&&Quran.state&&Quran.state().playing)Quran.stop();}catch(e){}
+  try{
+    adhanAudio=new Audio("audio/adhan.mp3");
+    adhanAudio.volume=1;
+    adhanAudio.play();
+  }catch(e){}
+  adhanStopBannerOnly();
+  var b=el("div","sphbanner");
+  b.appendChild(el("div","sphb-n","حان الآن وقت "+nx.name));
+  b.appendChild(el("div","sphb-t",clock(timeOf(nx))));
+  b.appendChild(el("div","sphb-i","الإقامة بعد "+ar(a.iq)+" "+(a.iq===1?"دقيقة":(a.iq===2?"دقيقتان":(a.iq<=10?"دقائق":"دقيقة")))));
+  b.appendChild(el("div","sphb-h","OK لإسكات الأذان"));
+  b.onclick=function(){adhanStop();};
+  document.getElementById("app").appendChild(b);
+  adhanBanner=b;
+  setTimeout(function(){if(adhanBanner===b){b.classList.add("fade");}},20000);
+}
+function adhanStopBannerOnly(){
+  if(adhanBanner&&adhanBanner.parentNode)adhanBanner.parentNode.removeChild(adhanBanner);
+  adhanBanner=null;
+}
+/* fires once, on the minute of the prayer, while the app is open. Nothing here
+ * can wake a sleeping TV or run with the app closed, and the screen says so. */
+function adhanCheck(){
+  var now=Date.now(),nx=next(now-60000);
+  if(!nx)return;
+  var k=nx.day+"/"+nx.key;
+  if(now-nx.at<0||now-nx.at>60000)return;
+  if(fired[k])return;
+  var a=adhanSet();
+  if(!a.on[nx.key])return;
+  fired[k]=1;
+  adhanPlay(nx,now);
+}
+document.addEventListener("keydown",function(e){
+  if(!adhanBanner)return;
+  var k=e.keyCode||0;
+  if(k===13||k===461||k===27||k===8){adhanStop();e.stopPropagation();e.preventDefault();}
+},true);
+setInterval(adhanCheck,1000);
 var view={mode:"today",y:0,m:0};
 var lastHost=null,lastBack=null;
 var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -224,6 +282,7 @@ function render(host,onBack){
   lastHost=host;lastBack=onBack;
   if(view.mode==="month")return renderMonth(host,onBack);
   if(view.mode==="week")return renderWeek(host,onBack);
+  if(view.mode==="adhan")return renderAdhan(host,onBack);
   host.textContent="";
   var w=el("div","qwrap");
   /* its own header line: the shared three-line header is taller than the strip
@@ -238,9 +297,12 @@ function render(host,onBack){
   var wbtn=el("button","qrec f spweek","حصاد الأسبوع");
   wbtn.type="button";
   wbtn.onclick=function(){view.mode="week";render(host,onBack);};
+  var abtn=el("button","qrec f spadhan","الأذان");
+  abtn.type="button";
+  abtn.onclick=function(){view.mode="adhan";render(host,onBack);};
   var back=el("button","qrec f spback","رجوع");
   back.type="button";back.onclick=onBack;
-  tools.appendChild(wbtn);tools.appendChild(mbtn);tools.appendChild(back);
+  tools.appendChild(abtn);tools.appendChild(wbtn);tools.appendChild(mbtn);tools.appendChild(back);
   head.appendChild(tools);
   w.appendChild(head);
   var card=el("div","spnext");
@@ -494,10 +556,53 @@ function renderWeek(host,onBack){
   try{back.focus({preventScroll:true});}catch(e){back.focus();}
   return w;
 }
+/* the adhan switches and the iqamah offset, kept on the device */
+function renderAdhan(host,onBack){
+  host.textContent="";
+  var w=el("div","qwrap");
+  var head=el("div","sphead");
+  head.appendChild(el("div","sphead-t","الأذان والإقامة"));
+  var nav=el("div","spnav");
+  var back=el("button","qrec f spback","رجوع");
+  back.onclick=function(){view.mode="today";render(host,onBack);};
+  nav.appendChild(back);head.appendChild(nav);
+  w.appendChild(head);
+  var body=el("div","spa-body");
+  w.appendChild(body);
+  var note=el("div","spnote","الأذان يسمع داخل التطبيق فقط، والتلفاز نائم أو التطبيق مغلق لا أذان فيه.");
+  w.appendChild(note);
+  host.appendChild(w);
+  safeMargins(w);
+  function paint(){
+    body.textContent="";
+    var a=adhanSet();
+    ROWS.forEach(function(r){
+      if(!r[2])return;
+      var row=el("div","spa-row");
+      row.appendChild(el("div","spa-n",r[1]));
+      var b=el("button","spa-b f"+(a.on[r[0]]?" on":""),a.on[r[0]]?"مفعّل":"موقوف");
+      b.type="button";
+      b.onclick=function(){a.on[r[0]]=a.on[r[0]]?0:1;adhanSave(a);paint();};
+      row.appendChild(b);
+      body.appendChild(row);
+    });
+    var iq=el("div","spa-row spa-iq");
+    iq.appendChild(el("div","spa-n","الإقامة بعد الأذان"));
+    var minus=el("button","spa-st f","−"),plus=el("button","spa-st f","+");
+    var val=el("div","spa-v",ar(a.iq)+" "+(a.iq===1?"دقيقة":(a.iq===2?"دقيقتان":(a.iq<=10?"دقائق":"دقيقة"))));
+    minus.onclick=function(){a.iq=Math.max(0,a.iq-1);adhanSave(a);paint();};
+    plus.onclick=function(){a.iq=Math.min(60,a.iq+1);adhanSave(a);paint();};
+    iq.appendChild(minus);iq.appendChild(val);iq.appendChild(plus);
+    body.appendChild(iq);
+  }
+  paint();
+  try{back.focus({preventScroll:true});}catch(e){back.focus();}
+  return w;
+}
 /* Back inside the prayer screen: the month returns to today, and only then does
    the press leave for the radio */
 function back(){
-  if(view.mode==="month"||view.mode==="week"){view.mode="today";if(lastHost)render(lastHost,lastBack);return true;}
+  if(view.mode==="month"||view.mode==="week"||view.mode==="adhan"){view.mode="today";if(lastHost)render(lastHost,lastBack);return true;}
   return false;
 }
 /* ---- the card on the home ---- */
@@ -537,5 +642,5 @@ function warm(){
   loadMonth(d.getFullYear(),d.getMonth()+1,function(){paint();});
 }
 warm();
-window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla,back:back,weekCount:weekCount};
+window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla,back:back,weekCount:weekCount,adhanCheck:adhanCheck,adhanStop:adhanStop};
 })();
