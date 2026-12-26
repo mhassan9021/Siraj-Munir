@@ -87,8 +87,8 @@ html[lang="ar"] .lang-ar.inl,html[lang="en"] .lang-en.inl{display:inline}
 .dl a{flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;background:var(--acc2);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:15px}
 .dl a:hover{text-decoration:none;background:var(--acc)}
 .dl a.alt{background:var(--chip);color:var(--tx);border:1px solid var(--line)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
-.shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0}
+.shots img{flex:1 1 280px;max-width:340px;width:100%;border-radius:12px;border:1px solid var(--line);display:block}
 </style>
 </head>
 <body>
