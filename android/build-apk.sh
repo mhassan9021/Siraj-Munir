@@ -1,6 +1,8 @@
 set -e
-V=0.1.2
-VC=3
+# the version comes from the repo's VERSION file, so a release never ships an apk
+# stamped with a stale number; versionCode is derived from it and only grows
+V=$(tr -d '[:space:]' < ../VERSION)
+VC=$(printf '%s' "$V" | awk -F. '{printf "%d%02d%02d", $1, $2, $3}')
 BT=/tmp/btx/android-14
 AJ=/tmp/sdk/platforms/android-33/android.jar
 JDK=/tmp/sdkdl/jdk-17.0.13+11/bin
