@@ -333,11 +333,6 @@ body.msh-on .mshcbot{left:96px!important;right:96px!important;bottom:34px!import
 .sphead-t{font-family:"NotoSansArabic",sans-serif;font-size:38px;font-weight:700;color:var(--s-green);line-height:1.4}
 .sphead-s{font-family:"NotoSansArabic",sans-serif;font-size:21px;color:var(--s-ink2);flex:1;text-align:right;margin-right:14px}
 
-.spnext{background:linear-gradient(180deg,#fbf5e6,#f2e8d2);border:1px solid var(--s-rule);border-radius:4px;
-  box-shadow:0 0 0 6px #f8f1de inset,0 8px 18px rgba(90,70,30,.12);padding:12px 26px;margin:2px auto 10px;max-width:1040px;text-align:center}
-.spnext-n{font-family:"NotoSansArabic",sans-serif;font-size:24px;font-weight:700;color:var(--s-green)}
-.spnext-t{font-family:"NotoSansArabic",sans-serif;font-size:40px;font-weight:700;color:var(--s-ink);margin-top:2px;direction:rtl}
-.spnext-c{font-family:"NotoSansArabic",sans-serif;font-size:24px;color:#8a6a28;margin-top:2px}
 .sphome{position:absolute;left:96px;top:118px;z-index:2;display:block;width:430px;padding:16px 22px;text-align:right;
   background:linear-gradient(180deg,#fbf5e6,#f2e8d2);border:1px solid var(--s-rule);border-radius:4px;
   box-shadow:0 0 0 6px #f8f1de inset,0 10px 22px rgba(90,70,30,.20);cursor:pointer;font-family:"NotoSansArabic",sans-serif}
@@ -346,14 +341,6 @@ body.msh-on .mshcbot{left:96px!important;right:96px!important;bottom:34px!import
 .sphome-t{font-size:34px;font-weight:700;color:var(--s-ink);margin-top:2px}
 .sphome-c{font-size:20px;color:#8a6a28;margin-top:2px}
 
-/* prayer times: the same parchment as the reader, six tiles, the next one marked */
-.sptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px;margin:6px 0 4px}
-.sptile{background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;padding:14px 16px;text-align:center;
-  box-shadow:0 0 0 6px #f8f1de inset}
-.sptile.on{background:#fffdf4;box-shadow:0 0 0 2px var(--s-gold) inset,0 6px 18px rgba(90,70,30,.12)}
-.spname{font-family:"NotoSansArabic",sans-serif;font-size:26px;color:var(--s-green);font-weight:700}
-.sptime{font-family:"NotoSansArabic",sans-serif;font-size:36px;color:var(--s-ink);margin-top:4px;direction:rtl}
-.sptile.on .sptime{color:#8a6a28}
 .spnote{font-size:19px;color:var(--s-ink2);margin:8px 0 0;text-align:center}
 /* the switch between the two renderings of the same 604 pages */
 .stswap{position:absolute;z-index:80;top:6px;left:24px;display:none;line-height:1.1;
@@ -767,3 +754,49 @@ body.dsurface header#top::after,body.dsurface .sttop::after{
  * painting it on the body as well turned the prayer screen into green cards on
  * green with the titles unreadable */
 body.dsurface{background:#f6eeda!important}
+
+/* ================= 0.1.24: the next prayer as a hero =================
+ * The top of the prayer screen is a sky drawn for this hour, in the app's own
+ * green and gold, inside the same paper-and-gold frame as the cover plate. The
+ * band round the sky is paper, which is what keeps the header from being the
+ * only bright surface once the sky goes dark.
+ */
+.spwrap .sphead{padding:0}
+.sphero{position:relative;height:420px;padding:12px;margin:10px 0 0;
+  background:linear-gradient(180deg,#fbf5e6,#efe3c8);
+  border:1px solid #c9ab6d;border-radius:4px;
+  box-shadow:0 0 0 1px rgba(168,129,58,.55) inset,0 10px 24px rgba(90,70,30,.16)}
+.spsky{position:relative;height:100%;overflow:hidden;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(168,129,58,.75) inset}
+.spsky svg{display:block;width:100%;height:100%}
+/* the stack is placed off the hero's own right edge, not laid out by flex: a
+   flex line here let the widest line set the box and the rest spill past the
+   frame, which is what cut the last glyph of the time */
+.sphero-in{position:absolute;left:0;right:100px;top:50%;transform:translateY(-50%);
+  text-align:right;white-space:nowrap;pointer-events:none}
+.sphero-n{display:block;font-family:"NotoSansArabic",sans-serif;font-size:90px;font-weight:700;line-height:1.08;
+  text-shadow:0 2px 14px rgba(0,0,0,.40)}
+.sphero-t{display:block;font-family:"NotoSansArabic",sans-serif;font-size:110px;font-weight:700;line-height:1.12;
+  direction:rtl;text-shadow:0 2px 14px rgba(0,0,0,.40)}
+.sphero-c{display:inline-block;margin-top:10px;font-family:"NotoSansArabic",sans-serif;font-size:30px;font-weight:700;
+  color:#0d3a2e;background:linear-gradient(180deg,#fbf5e6,#efe3c8);border:1px solid #c9ab6d;
+  border-radius:999px;padding:5px 26px;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+
+/* the five prayers in one row, each with the tick that is the tracker */
+.spfive{display:flex;align-items:stretch;margin:18px 0 0}
+.spf{flex:1 1 0;margin-left:14px;padding:14px 12px 12px;text-align:center;position:relative;
+  background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;
+  box-shadow:0 0 0 6px #f8f1de inset}
+.spf:first-child{margin-left:0}
+.spf-n{font-family:"NotoSansArabic",sans-serif;font-size:26px;font-weight:700;line-height:1.35;color:var(--s-green)}
+.spf-t{font-family:"NotoSansArabic",sans-serif;font-size:34px;line-height:1.3;color:var(--s-ink);margin-top:2px;direction:rtl}
+.spf.next{background:#fffdf4;box-shadow:0 0 0 2px var(--s-gold) inset,0 6px 18px rgba(90,70,30,.14)}
+/* the tick is a real target, so it reads as one at three metres: a gold-edged
+   box with a faint mark when the prayer is unmarked, a filled green box with a
+   cream mark when it is */
+.spf-b{display:block;margin:10px auto 0;width:56px;height:46px;border-radius:6px;
+  border:1px solid #bf9c58;background:linear-gradient(180deg,#fffdf4,#f2e8d2);
+  color:rgba(13,58,46,.55);font-size:28px;font-weight:700;line-height:1;
+  font-family:"NotoSansArabic",sans-serif;cursor:pointer}
+.spf-b.on{background:#0d3a2e;border-color:#0d3a2e;color:#f3e6c6}
+.spf-b:focus,.spf-b:hover{outline:none;box-shadow:0 0 0 2px var(--s-gold)}

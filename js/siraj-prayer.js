@@ -172,7 +172,8 @@ function paint(){
     var w=watchers[i];
     if(!w.el||!document.body.contains(w.el)){watchers.splice(i,1);continue;}
     if(!nx){if(w.c)w.c.textContent="";continue;}
-    if(w.n)w.n.textContent="الصلاة القادمة · "+nx.name;
+    if(w.n)w.n.textContent=(w.plain?"":"الصلاة القادمة · ")+nx.name;
+    if(w.hero){var st=skyState(now);if(w.ph!==st.p){w.ph=st.p;w.skyEl.innerHTML=skySvg(now);w.inEl.style.color=PHASES[st.p].ink;}}
     if(w.t)w.t.textContent=clock(timeOf(nx));
     if(w.c)w.c.textContent=remaining(nx.at-now);
     if(w.w)w.w.textContent="هذا الأسبوع: "+ar(weekCount())+" من "+ar(35);
@@ -275,6 +276,110 @@ document.addEventListener("keydown",function(e){
   if(k===13||k===461||k===27||k===8){adhanStop();e.stopPropagation();e.preventDefault();}
 },true);
 setInterval(adhanCheck,1000);
+/* ---- the sky over the next prayer ----
+ * Drawn, not photographed: a gradient, two ridges and a sun or a moon placed by
+ * the clock, built as an SVG string. Nothing to fetch, nothing to licence, sharp
+ * at any size, and it changes through the day, so Fajr is a dawn, Maghrib a low
+ * sun and Isha stars. The palette is the app's own green and gold.
+ */
+var PHASES={
+  night:{top:"#0a2a22",mid:"#12382c",bot:"#1d4a38",ink:"#f8f1df",star:1,sil1:"#07211a",sil2:"#0d2f24",sun:"#f6eeda"},
+  dawn:{top:"#123a30",mid:"#6b5a48",bot:"#e0a866",ink:"#f8f1df",star:.28,sil1:"#0e2c22",sil2:"#17392b",sun:"#f6d79a"},
+  morning:{top:"#93b8a6",mid:"#cfd0ac",bot:"#e8d9b6",ink:"#0d3a2e",star:0,sil1:"#2f5c47",sil2:"#3f6d55",sun:"#fff2cf"},
+  noon:{top:"#9dc2ae",mid:"#d2dfc4",bot:"#ecdfbe",ink:"#0d3a2e",star:0,sil1:"#356248",sil2:"#46755c",sun:"#fff6da"},
+  late:{top:"#a2bd97",mid:"#ddc99c",bot:"#e8c184",ink:"#0d3a2e",star:0,sil1:"#3a6349",sil2:"#4b7458",sun:"#ffd79a"},
+  dusk:{top:"#16352a",mid:"#7a4a35",bot:"#e0913f",ink:"#f8f1df",star:.15,sil1:"#0f2c22",sil2:"#16382b",sun:"#f7b45c"}
+};
+var SKYW=1672,SKYH=396;
+/* the same stars every time: a fixed seed, so the sky does not flicker between
+   two redraws of the same night */
+var STARS=(function(){
+  var s=20261227,out=[];
+  for(var i=0;i<96;i++){
+    s=(s*1103515245+12345)%2147483648;var x=Math.round((s/2147483648)*SKYW);
+    s=(s*1103515245+12345)%2147483648;var y=Math.round((s/2147483648)*248);
+    s=(s*1103515245+12345)%2147483648;out.push([x,y,(s/2147483648)*1.5+0.6]);
+  }
+  return out;
+})();
+/* today's six times as real instants, from the same cached month the screen uses */
+function todayTimes(now){
+  var d=new Date(now||Date.now());
+  var key=monthKey(d.getFullYear(),d.getMonth()+1),c=cachedMonth(key);
+  if(!c||!c.days)return null;
+  var p=dayKeyOf(d),day=null;
+  for(var i=0;i<c.days.length;i++)if(c.days[i].day===p){day=c.days[i];break;}
+  if(!day||!day.times)return null;
+  var out={};
+  ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].forEach(function(k){
+    if(day.times[k])out[k.toLowerCase()]=instant(day.day,day.times[k],day.suffix);
+  });
+  if(!out.fajr||!out.maghrib)return null;
+  return out;
+}
+/* which sky belongs to this instant, and how far through that stretch we are */
+function skyState(now){
+  now=now||Date.now();
+  var t=todayTimes(now);
+  if(!t)return {p:"night",k:0};
+  if(now<t.fajr)return {p:"night",k:0};
+  if(t.sunrise&&now<t.sunrise)return {p:"dawn",k:(now-t.fajr)/(t.sunrise-t.fajr)};
+  if(now<t.dhuhr)return {p:"morning",k:t.sunrise?(now-t.sunrise)/(t.dhuhr-t.sunrise):.5};
+  if(now<t.asr)return {p:"noon",k:(now-t.dhuhr)/(t.asr-t.dhuhr)};
+  if(now<t.maghrib)return {p:"late",k:(now-t.asr)/(t.maghrib-t.asr)};
+  if(t.isha&&now<t.isha)return {p:"dusk",k:(now-t.maghrib)/(t.isha-t.maghrib)};
+  return {p:"night",k:0};
+}
+/* the sun climbs through the day and sets through dusk; the moon hangs at night */
+function skyPos(p,k){
+  if(p==="night")return {x:420,y:104,r:26,moon:1};
+  if(p==="dawn")return {x:300+200*k,y:SKYH-62-96*k,r:30};
+  if(p==="morning")return {x:560+160*k,y:SKYH-310+90*k,r:32};
+  if(p==="noon")return {x:700,y:78,r:34};
+  if(p==="late")return {x:760+120*k,y:100+120*k,r:34};
+  return {x:760-160*k,y:SKYH-160+140*k,r:32};
+}
+function hexToRgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function lerpHex(a,b,t){
+  var A=hexToRgb(a),B=hexToRgb(b),o="#";
+  for(var i=0;i<3;i++){var v=Math.round(A[i]+(B[i]-A[i])*t);o+=("0"+v.toString(16)).slice(-2);}
+  return o;
+}
+/* the sky's own colour at a height, so a shape drawn over it can disappear into
+   it: the moon's bite is painted in this, not in a guessed dark */
+function skyColorAt(ph,y){
+  var f=y/SKYH;
+  if(f<=0.55)return lerpHex(ph.top,ph.mid,f/0.55);
+  return lerpHex(ph.mid,ph.bot,(f-0.55)/0.45);
+}
+function ridge(y,color){
+  return '<path d="M0 '+SKYH+' L0 '+y+' C180 '+(y-42)+',320 '+(y+20)+',470 '+y+
+    ' C620 '+(y-32)+',760 '+(y+26)+',900 '+(y-4)+
+    ' C1040 '+(y-40)+',1180 '+(y+16)+',1330 '+(y-18)+
+    ' C1450 '+(y-40)+',1580 '+(y+12)+','+SKYW+' '+y+
+    ' L'+SKYW+' '+SKYH+' Z" fill="'+color+'"/>';
+}
+function skySvg(now){
+  var s=skyState(now),ph=PHASES[s.p],sp=skyPos(s.p,s.k),g=[];
+  g.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+SKYW+' '+SKYH+'" preserveAspectRatio="none" aria-hidden="true">');
+  g.push('<defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+ph.top+'"/><stop offset="0.55" stop-color="'+ph.mid+'"/>'+
+    '<stop offset="1" stop-color="'+ph.bot+'"/></linearGradient>'+
+    '<radialGradient id="sgl"><stop offset="0" stop-color="'+ph.sun+'" stop-opacity="0.5"/>'+
+    '<stop offset="1" stop-color="'+ph.sun+'" stop-opacity="0"/></radialGradient></defs>');
+  g.push('<rect x="0" y="0" width="'+SKYW+'" height="'+SKYH+'" fill="url(#skg)"/>');
+  if(ph.star>0)STARS.forEach(function(st){
+    g.push('<circle cx="'+st[0]+'" cy="'+st[1]+'" r="'+st[2].toFixed(1)+'" fill="#f8f1df" opacity="'+ph.star+'"/>');
+  });
+  g.push('<circle cx="'+sp.x+'" cy="'+sp.y+'" r="'+(sp.r*(sp.moon?2.6:4))+'" fill="url(#sgl)" opacity="'+(sp.moon?".55":"1")+'"/>');
+  g.push('<circle cx="'+sp.x+'" cy="'+sp.y+'" r="'+sp.r+'" fill="'+ph.sun+'"/>');
+  if(sp.moon)g.push('<circle cx="'+(sp.x+sp.r*0.55)+'" cy="'+(sp.y-sp.r*0.22)+'" r="'+(sp.r*0.94)+'" fill="'+skyColorAt(ph,sp.y)+'"/>');
+  g.push(ridge(SKYH-96,ph.sil1));
+  g.push(ridge(SKYH-52,ph.sil2));
+  g.push('</svg>');
+  return g.join("");
+}
+
 var view={mode:"today",y:0,m:0};
 var lastHost=null,lastBack=null;
 var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -284,7 +389,7 @@ function render(host,onBack){
   if(view.mode==="week")return renderWeek(host,onBack);
   if(view.mode==="adhan")return renderAdhan(host,onBack);
   host.textContent="";
-  var w=el("div","qwrap");
+  var w=el("div","qwrap spwrap");
   /* its own header line: the shared three-line header is taller than the strip
      it sits in, and the title ran into the rule under it */
   var head=el("div","sphead");
@@ -305,12 +410,22 @@ function render(host,onBack){
   tools.appendChild(abtn);tools.appendChild(wbtn);tools.appendChild(mbtn);tools.appendChild(back);
   head.appendChild(tools);
   w.appendChild(head);
-  var card=el("div","spnext");
-  var cn=el("div","spnext-n",""),ct=el("div","spnext-t",""),cc=el("div","spnext-c","");
-  card.appendChild(cn);card.appendChild(ct);card.appendChild(cc);
-  w.appendChild(card);
-  var box=el("div","sptimes");
-  w.appendChild(box);
+  /* the next prayer is the whole top of the screen: a sky drawn for this hour,
+     the name and the time over it, the countdown under them. Nothing is fetched
+     here; the gradient, the ridges and the sun or moon are generated below. */
+  var st0=skyState(Date.now());
+  var hero=el("div","sphero");
+  var skyEl=el("div","spsky");
+  skyEl.innerHTML=skySvg(Date.now());
+  hero.appendChild(skyEl);
+  var hi=el("div","sphero-in");
+  hi.style.color=PHASES[st0.p].ink;
+  var hn=el("div","sphero-n",""),ht=el("div","sphero-t",""),hc=el("div","sphero-c","");
+  hi.appendChild(hn);hi.appendChild(ht);hi.appendChild(hc);
+  hero.appendChild(hi);
+  w.appendChild(hero);
+  var five=el("div","spfive");
+  w.appendChild(five);
   /* the night, in thirds: Maghrib to Fajr, which is the night the API measures */
   var row=el("div","sprow");
   w.appendChild(row);
@@ -327,13 +442,13 @@ function render(host,onBack){
   safeMargins(w);
   paintQibla(qText);
   try{back.focus({preventScroll:true});}catch(e){back.focus();}
-  var rec={el:card,n:cn,c:cc};
+  var rec={el:hero,n:hn,c:hc};
   function paintCard(){
     var nx=next(Date.now());
-    if(!nx){cn.textContent="";ct.textContent="";cc.textContent="";return;}
-    cn.textContent="الصلاة القادمة · "+nx.name;
-    ct.textContent=clock(timeOf(nx));
-    cc.textContent=remaining(nx.at-Date.now());
+    if(!nx){hn.textContent="";ht.textContent="";hc.textContent="";return;}
+    hn.textContent=nx.name;
+    ht.textContent=clock(timeOf(nx));
+    hc.textContent=remaining(nx.at-Date.now());
   }
   /* the night is Maghrib to the next Fajr, and the thirds are counted on that
      night. The API's own midnight runs sunset to sunrise, which is a different
@@ -360,15 +475,30 @@ function render(host,onBack){
       night.appendChild(box);
     });
   }
-  function paintTiles(data){
-    box.textContent="";
-    ROWS.forEach(function(r){
-      var t=data&&data.times?data.times[r[0]]:"";
-      if(!t)return;
-      var c=el("div","sptile");
-      c.appendChild(el("div","spname",r[1]));
-      c.appendChild(el("div","sptime",clock(t)));
-      box.appendChild(c);
+  /* the five prayers in one row, each with a tick. The tick is the tracker: one
+     press marks the prayer in the same store the week screen reads, so the count
+     on the cover and the week table agree, and a restart keeps it. */
+  function paintFive(data){
+    five.textContent="";
+    var nx=next(Date.now()),dk=todayStr();
+    FIVE.forEach(function(k){
+      var row=ROWS.filter(function(r){return r[0]===k;})[0];
+      var on=isTicked(dk,k);
+      var c=el("div","spf"+(nx&&nx.key===k?" next":"")+(on?" done":""));
+      c.appendChild(el("div","spf-n",row[1]));
+      c.appendChild(el("div","spf-t",(data&&data.times&&data.times[k])?clock(data.times[k]):"—"));
+      var b=el("button","spf-b f"+(on?" on":""),"✓");
+      b.type="button";
+      b.setAttribute("aria-label","علّم صلاة "+row[1]);
+      b.onclick=function(){
+        setTick(dk,k,!isTicked(dk,k));
+        paintFive(data);
+        paint();
+        var again=five.querySelectorAll(".spf-b")[FIVE.indexOf(k)];
+        if(again){try{again.focus({preventScroll:true});}catch(e){again.focus();}}
+      };
+      c.appendChild(b);
+      five.appendChild(c);
     });
   }
   function show(data){
@@ -377,12 +507,12 @@ function render(host,onBack){
       paintCard();
       return;
     }
-    paintTiles(data);
+    paintFive(data);
     paintNight(data);
     note.textContent="بتوقيت "+CITY.ar+" · الطريقة المصرية"+(data.hijri?" · "+ar(data.hijri):"");
     paintCard();
   }
-  watchers.push({el:card,n:cn,c:cc});
+  watchers.push({el:hero,n:hn,t:ht,c:hc,plain:1,hero:1,skyEl:skyEl,inEl:hi,ph:st0.p});
   var d0=new Date(),cached=cachedMonth(monthKey(d0.getFullYear(),d0.getMonth()+1));
   if(cached&&cached.days){
     var tdy=todayStr(),hit=null;
@@ -486,12 +616,12 @@ function renderMonth(host,onBack){
     [mo.days.slice(0,half),mo.days.slice(half)].forEach(function(part){
       var tbl=el("table","spm-t");
       var hr=el("tr","");
-      ["اليوم","الفجر","الظهر","العصر","المغرب","العشاء"].forEach(function(h){hr.appendChild(el("th","",h));});
+      ["اليوم","الفجر","الشروق","الظهر","العصر","المغرب","العشاء"].forEach(function(h){hr.appendChild(el("th","",h));});
       tbl.appendChild(hr);
       part.forEach(function(d){
         var tr=el("tr",d.day===today?"on":"");
         tr.appendChild(el("td","spm-d",ar(+d.day.split("-")[2])));
-        ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(function(k){
+        ["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].forEach(function(k){
           tr.appendChild(el("td","",d.times[k]?clock(d.times[k]):""));
         });
         tbl.appendChild(tr);
