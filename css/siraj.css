@@ -258,6 +258,13 @@ body.msh-on .mshcbot{left:96px!important;right:96px!important;bottom:34px!import
  * same parchment as the rest of the app. The countdown is written once a second
  * from a real instant in Cairo time, not from the TV's own clock. */
 
+
+.spnight{display:flex;justify-content:center;gap:22px;margin:10px 0 0}
+.spn-cell{background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;padding:8px 22px;text-align:center;min-width:240px;
+  box-shadow:0 0 0 5px #f8f1de inset}
+.spn-l{font-family:"NotoSansArabic",sans-serif;font-size:18px;color:var(--s-ink2)}
+.spn-v{font-family:"NotoSansArabic",sans-serif;font-size:26px;font-weight:700;color:var(--s-green);margin-top:2px;direction:rtl}
+
 .sphead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:6px 0 2px;padding:0 96px}
 .sphead-t{font-family:"NotoSansArabic",sans-serif;font-size:38px;font-weight:700;color:var(--s-green);line-height:1.4}
 .sphead-s{font-family:"NotoSansArabic",sans-serif;font-size:21px;color:var(--s-ink2);flex:1;text-align:right;margin-right:14px}

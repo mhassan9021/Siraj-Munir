@@ -126,6 +126,15 @@ function remaining(ms){
   if(m>0)return "متبقي "+mins+" و"+secs;
   return "متبقي "+secs;
 }
+/* an instant written as Cairo wall-clock, whatever zone the TV is in */
+function clockAt(ms){
+  var off=tzOffset(CITY.tz,new Date(ms));
+  if(off==null)off=2*3600000;
+  var d=new Date(ms+off);
+  var h=d.getUTCHours(),mi=d.getUTCMinutes();
+  var ap=h>=12?"م":"ص",h12=h%12;if(h12===0)h12=12;
+  return ar(h12)+":"+ar(mi<10?"0"+mi:mi)+" "+ap;
+}
 function clock(hhmm){
   var m=/^(\d{1,2}):(\d{2})$/.exec(String(hhmm||""));
   if(!m)return "";
@@ -140,7 +149,7 @@ function paint(){
     var w=watchers[i];
     if(!w.el||!document.body.contains(w.el)){watchers.splice(i,1);continue;}
     if(!nx){if(w.c)w.c.textContent="";continue;}
-    if(w.n)w.n.textContent=nx.name;
+    if(w.n)w.n.textContent="الصلاة القادمة · "+nx.name;
     if(w.t)w.t.textContent=clock(timeOf(nx));
     if(w.c)w.c.textContent=remaining(nx.at-now);
   }
@@ -168,25 +177,53 @@ function render(host,onBack){
   w.appendChild(card);
   var box=el("div","sptimes");
   w.appendChild(box);
+  /* the night, in thirds: Maghrib to Fajr, which is the night the API measures */
+  var night=el("div","spnight");
+  w.appendChild(night);
   var note=el("div","spnote","");
   w.appendChild(note);
   host.appendChild(w);
+  safeMargins(w);
   try{back.focus({preventScroll:true});}catch(e){back.focus();}
   var rec={el:card,n:cn,c:cc};
   function paintCard(){
     var nx=next(Date.now());
     if(!nx){cn.textContent="";ct.textContent="";cc.textContent="";return;}
     cn.textContent="الصلاة القادمة · "+nx.name;
-    ct.textContent=clock(timeOf(nx))+" · "+CITY.ar;
+    ct.textContent=clock(timeOf(nx));
     cc.textContent=remaining(nx.at-Date.now());
+  }
+  /* the night is Maghrib to the next Fajr, and the thirds are counted on that
+     night. The API's own midnight runs sunset to sunrise, which is a different
+     night, so it is computed here from the two times the screen already shows. */
+  function paintNight(data){
+    night.textContent="";
+    if(!data||!data.times||!data.times.Maghrib)return;
+    var c=store(KEY),nextFajr=null;
+    if(c&&c.days){
+      for(var i=0;i<c.days.length;i++){
+        if(c.days[i].day===data.day&&c.days[i+1]&&c.days[i+1].times.Fajr){nextFajr=c.days[i+1];break;}
+      }
+    }
+    if(!nextFajr)return;
+    var start=instant(data.day,data.times.Maghrib,data.suffix);
+    var end=instant(nextFajr.day,nextFajr.times.Fajr,nextFajr.suffix);
+    var nightMs=end-start;
+    if(!(nightMs>0))return;
+    var cells=[["منتصف الليل",start+nightMs/2],["الثلث الأخير يبدأ",start+nightMs*2/3],["ينتهي بالفجر",end]];
+    cells.forEach(function(cell2){
+      var box=el("div","spn-cell");
+      box.appendChild(el("div","spn-l",cell2[0]));
+      box.appendChild(el("div","spn-v",clockAt(cell2[1])));
+      night.appendChild(box);
+    });
   }
   function paintTiles(data){
     box.textContent="";
-    var nx=next(Date.now());
     ROWS.forEach(function(r){
       var t=data&&data.times?data.times[r[0]]:"";
       if(!t)return;
-      var c=el("div","sptile"+(nx&&nx.key===r[0]&&nx.day===todayStr()?" on":""));
+      var c=el("div","sptile");
       c.appendChild(el("div","spname",r[1]));
       c.appendChild(el("div","sptime",clock(t)));
       box.appendChild(c);
@@ -199,6 +236,7 @@ function render(host,onBack){
       return;
     }
     paintTiles(data);
+    paintNight(data);
     note.textContent="بتوقيت "+CITY.ar+" · الطريقة المصرية"+(data.hijri?" · "+ar(data.hijri):"");
     paintCard();
   }
@@ -220,6 +258,21 @@ function render(host,onBack){
   return w;
 }
 
+/* the app draws on a canvas that its own stage insets and scales, so a 96 px
+ * margin written in CSS lands wherever the stage happens to be. This measures
+ * the glass and pads the screen to 96 px from it on both sides. */
+function safeMargins(node){
+  try{
+    var app=document.getElementById("app");if(!app||!node)return;
+    var a=app.getBoundingClientRect(),r=node.getBoundingClientRect();
+    if(!a.width)return;
+    var k=a.width/1920;
+    var leftGap=(r.left-a.left)/k,rightGap=(a.right-r.right)/k;
+    node.style.boxSizing="border-box";
+    node.style.paddingLeft=Math.max(0,Math.round(96-leftGap))+"px";
+    node.style.paddingRight=Math.max(0,Math.round(96-rightGap))+"px";
+  }catch(e){}
+}
 /* ---- the card on the home ---- */
 function homeCard(root){
   if(!root)return;
@@ -233,10 +286,21 @@ function homeCard(root){
     try{__app.st.tab="prayer";__app.st.view="rows";__app.render();}catch(e){}
   };
   wrap.appendChild(c);
+  safeMarginsCard(c,wrap);
   watchers.push({el:c,n:n,t:t,c:x});
   var nx=next(Date.now());
   if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=clock(timeOf(nx));x.textContent=remaining(nx.at-Date.now());}
   paint();
+}
+function safeMarginsCard(c,wrap){
+  try{
+    var app=document.getElementById("app");if(!app||!c||!wrap)return;
+    var a=app.getBoundingClientRect(),r=wrap.getBoundingClientRect();
+    if(!a.width)return;
+    var k=a.width/1920;
+    var gap=(r.left-a.left)/k;
+    c.style.left=Math.max(0,Math.round(96-gap))+"px";
+  }catch(e){}
 }
 /* the month is fetched once at start so the home card has something to show,
  * and again when the month turns over */
