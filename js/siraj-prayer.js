@@ -175,6 +175,7 @@ function paint(){
     if(w.n)w.n.textContent="الصلاة القادمة · "+nx.name;
     if(w.t)w.t.textContent=clock(timeOf(nx));
     if(w.c)w.c.textContent=remaining(nx.at-now);
+    if(w.w)w.w.textContent="هذا الأسبوع: "+ar(weekCount())+" من "+ar(35);
   }
 }
 function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
@@ -183,12 +184,46 @@ setInterval(paint,1000);
 document.addEventListener("keydown",function(){setTimeout(paint,60);},true);
 
 /* ---- the prayer screen ---- */
+/* ---- the week ---- */
+var WKEY="siraj_week_v1";
+var DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+var FIVE=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+function dayKeyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function weekStart(){
+  var d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  x.setDate(x.getDate()-((x.getDay()+1)%7));   /* Saturday starts the week */
+  return x;
+}
+function weekDays(){
+  var s0=weekStart(),out=[];
+  for(var i=0;i<7;i++){var d=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+i);out.push(d);}
+  return out;
+}
+function ticks(){return store(WKEY)||{};}
+function isTicked(day,k){var t=ticks();return !!(t[day]&&t[day][k]);}
+function setTick(day,k,on){
+  var t=ticks();
+  if(!t[day])t[day]={};
+  if(on)t[day][k]=1;else delete t[day][k];
+  if(!Object.keys(t[day]).length)delete t[day];
+  store(WKEY,t);
+}
+function weekCount(){
+  var t=ticks(),n=0;
+  weekDays().forEach(function(d){
+    var k=dayKeyOf(d),row=t[k];
+    if(!row)return;
+    FIVE.forEach(function(p){if(row[p])n++;});
+  });
+  return n;
+}
 var view={mode:"today",y:0,m:0};
 var lastHost=null,lastBack=null;
 var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function render(host,onBack){
   lastHost=host;lastBack=onBack;
   if(view.mode==="month")return renderMonth(host,onBack);
+  if(view.mode==="week")return renderWeek(host,onBack);
   host.textContent="";
   var w=el("div","qwrap");
   /* its own header line: the shared three-line header is taller than the strip
@@ -200,9 +235,12 @@ function render(host,onBack){
   var mbtn=el("button","qrec f spmonth","جدول الشهر");
   mbtn.type="button";
   mbtn.onclick=function(){view.mode="month";render(host,onBack);};
+  var wbtn=el("button","qrec f spweek","حصاد الأسبوع");
+  wbtn.type="button";
+  wbtn.onclick=function(){view.mode="week";render(host,onBack);};
   var back=el("button","qrec f spback","رجوع");
   back.type="button";back.onclick=onBack;
-  tools.appendChild(mbtn);tools.appendChild(back);
+  tools.appendChild(wbtn);tools.appendChild(mbtn);tools.appendChild(back);
   head.appendChild(tools);
   w.appendChild(head);
   var card=el("div","spnext");
@@ -406,10 +444,60 @@ function renderMonth(host,onBack){
   try{back.focus({preventScroll:true});}catch(e){back.focus();}
   return w;
 }
+/* the week: five prayers a day, seven days, ticked by hand. The app never marks
+ * a prayer for him: it cannot know what he prayed. */
+function renderWeek(host,onBack){
+  host.textContent="";
+  var w=el("div","qwrap");
+  var head=el("div","sphead");
+  head.appendChild(el("div","sphead-t","حصاد الأسبوع"));
+  var nav=el("div","spnav");
+  var back=el("button","qrec f spback","رجوع");
+  back.onclick=function(){view.mode="today";render(host,onBack);};
+  nav.appendChild(back);head.appendChild(nav);
+  w.appendChild(head);
+  var count=el("div","spw-count","");
+  w.appendChild(count);
+  var grid=el("table","spw-t");
+  w.appendChild(grid);
+  var note=el("div","spnote","علّم ما صلّيت بيدك: OK على المربع، ورجوع يعود إلى المواقيت.");
+  w.appendChild(note);
+  host.appendChild(w);
+  safeMargins(w);
+  function paint(){
+    grid.textContent="";
+    var hr=el("tr","");
+    hr.appendChild(el("th","spw-h",""));
+    var days=weekDays(),today=dayKeyOf(new Date());
+    days.forEach(function(d){
+      var th=el("th","spw-h"+(dayKeyOf(d)===today?" on":""),DAYS[(d.getDay()+1)%7]);
+      th.appendChild(el("div","spw-d",ar(d.getDate())));
+      hr.appendChild(th);
+    });
+    grid.appendChild(hr);
+    FIVE.forEach(function(k){
+      var tr=el("tr","");
+      tr.appendChild(el("th","spw-p",ROWS.filter(function(r){return r[0]===k;})[0][1]));
+      days.forEach(function(d){
+        var dk=dayKeyOf(d),on=isTicked(dk,k);
+        var td=el("td","spw-c");
+        var b=el("button","spw-b f"+(on?" on":""),on?"✓":"");
+        b.type="button";
+        b.onclick=function(){setTick(dk,k,!isTicked(dk,k));paint();try{b.focus();}catch(e){}};
+        td.appendChild(b);tr.appendChild(td);
+      });
+      grid.appendChild(tr);
+    });
+    count.textContent="هذا الأسبوع: "+ar(weekCount())+" من "+ar(35);
+  }
+  paint();
+  try{back.focus({preventScroll:true});}catch(e){back.focus();}
+  return w;
+}
 /* Back inside the prayer screen: the month returns to today, and only then does
    the press leave for the radio */
 function back(){
-  if(view.mode==="month"){view.mode="today";if(lastHost)render(lastHost,lastBack);return true;}
+  if(view.mode==="month"||view.mode==="week"){view.mode="today";if(lastHost)render(lastHost,lastBack);return true;}
   return false;
 }
 /* ---- the card on the home ---- */
@@ -420,13 +508,14 @@ function homeCard(root){
   var c=el("button","sphome f","");
   c.type="button";c.id="siraj-home-prayer";
   var n=el("div","sphome-n",""),t=el("div","sphome-t",""),x=el("div","sphome-c","");
-  c.appendChild(n);c.appendChild(t);c.appendChild(x);
+  var k=el("div","sphome-w","");
+  c.appendChild(n);c.appendChild(t);c.appendChild(x);c.appendChild(k);
   c.onclick=function(){
     try{__app.st.tab="prayer";__app.st.view="rows";__app.render();}catch(e){}
   };
   wrap.appendChild(c);
   safeMarginsCard(c,wrap);
-  watchers.push({el:c,n:n,t:t,c:x});
+  watchers.push({el:c,n:n,t:t,c:x,w:k});
   var nx=next(Date.now());
   if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=clock(timeOf(nx));x.textContent=remaining(nx.at-Date.now());}
   paint();
@@ -448,5 +537,5 @@ function warm(){
   loadMonth(d.getFullYear(),d.getMonth()+1,function(){paint();});
 }
 warm();
-window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla,back:back};
+window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla,back:back,weekCount:weekCount};
 })();
