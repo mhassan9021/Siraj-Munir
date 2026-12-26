@@ -644,3 +644,17 @@ body:not(.dsurface) .stpage{box-shadow:0 0 0 1px rgba(168,129,58,.5),0 0 0 10px 
  * the mat instead of leaving half a blank page under two lines */
 .tfbody{display:flex!important;align-items:center!important;justify-content:center!important}
 .tftxt{height:auto!important;max-height:100%!important;width:100%!important}
+
+/* ================= 0.1.23: seven tafsir editions =================
+ * Two editions fit in the top bar; seven do not. The editions get their own row
+ * under it, on paper, so the strip reads as tabs on a page rather than as more
+ * buttons crowded against the title. The sheet starts below the row.
+ */
+.tfeds{position:absolute!important;left:0!important;right:0!important;top:104px!important;height:68px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:12px!important;padding:0 120px!important;box-sizing:border-box!important;flex:0 0 auto!important}
+.tfeds .tfed{background:#fbf5e6!important;color:#0d3a2e!important;border:1px solid var(--s-rule)!important;
+  border-radius:3px!important;padding:10px 24px!important;font-size:23px!important;font-weight:600}
+.tfeds .tfed.on,.tfeds .tfed:hover,.tfeds .tfed:focus{background:#0d3a2e!important;color:#f3e6c6!important;
+  border-color:#0d3a2e!important;outline:none!important}
+.tfbody{top:184px!important}
