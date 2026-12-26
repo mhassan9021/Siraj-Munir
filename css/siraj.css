@@ -32,7 +32,7 @@ header#top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14
   background-color:#f2e8d2}
 #brand{position:static!important;font-family:"Mimo Arabic",ArefD,serif!important;color:#f3e6c6!important;font-size:30px!important;line-height:1.9}
 #brand::before{content:"";display:inline-block;width:22px;height:22px;margin-left:12px;vertical-align:-2px;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M14.6 2.2a9 9 0 1 0 0 17.6 10.6 10.6 0 1 1 0-17.6z' fill='%23f3e6c6'/></svg>") no-repeat center/contain}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g fill='none' stroke='%23f3e6c6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 6.4C9.5 5 6.4 4.6 3.4 5.3v12.3c3-.7 6.1-.3 8.6 1.1'/><path d='M12 6.4c2.5-1.4 5.6-1.8 8.6-1.1v12.3c-3-.7-6.1-.3-8.6 1.1'/><path d='M12 6.4v12.3'/></g></svg>") no-repeat center/contain}
 #who{position:static!important;top:auto!important;left:auto!important;background:none!important;
   border:0!important;padding:0!important;color:#cfe0d2!important;font-size:17px!important;letter-spacing:.22em}
 
@@ -608,7 +608,7 @@ header#top{height:122px!important;padding-bottom:16px!important}
 #brand{line-height:1.05!important}
 
 /* the crescent is the logo, so its opening faces the name rather than the edge */
-#brand::before{width:34px!important;height:34px!important;transform:scaleX(-1);vertical-align:-4px!important}
+#brand::before{width:36px!important;height:36px!important;transform:none;vertical-align:-5px!important}
 /* the cover's one instruction line is read from the sofa, not from the table */
 #content .qbk-line{font-size:24px!important;color:#5c4517!important}
 body.dsurface #content .qbk-line{color:#e6cf95!important}
@@ -673,7 +673,7 @@ body.dsurface header#top{background:linear-gradient(180deg,#f8f1df 0%,#efe3c8 10
   box-shadow:0 1px 0 #d9c69a,0 8px 22px rgba(0,0,0,.30)!important}
 body.dsurface header#top::after{background-color:#efe3c8!important}
 body.dsurface #brand{color:#0d3a2e!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important}
-body.dsurface #brand::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M14.6 2.2a9 9 0 1 0 0 17.6 10.6 10.6 0 1 1 0-17.6z' fill='%230d3a2e'/></svg>")!important}
+body.dsurface #brand::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g fill='none' stroke='%23a8813a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 6.4C9.5 5 6.4 4.6 3.4 5.3v12.3c3-.7 6.1-.3 8.6 1.1'/><path d='M12 6.4c2.5-1.4 5.6-1.8 8.6-1.1v12.3c-3-.7-6.1-.3-8.6 1.1'/><path d='M12 6.4v12.3'/></g></svg>")!important}
 body.dsurface #who{color:#5f7458!important}
 body.dsurface #clock{color:#0d3a2e!important}
 
@@ -745,7 +745,7 @@ body.dsurface .sttitle{margin-inline-end:auto!important;text-align:end!important
 body.dsurface #who{text-shadow:none!important}
 /* the same crescent as the cover, so the name is the same mark on both screens */
 body.dsurface .stbrand-n::before{content:"";display:inline-block;width:26px;height:26px;margin-left:10px;vertical-align:-2px;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M14.6 2.2a9 9 0 1 0 0 17.6 10.6 10.6 0 1 1 0-17.6z' fill='%230d3a2e'/></svg>") no-repeat center/contain}
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g fill='none' stroke='%23a8813a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 6.4C9.5 5 6.4 4.6 3.4 5.3v12.3c3-.7 6.1-.3 8.6 1.1'/><path d='M12 6.4c2.5-1.4 5.6-1.8 8.6-1.1v12.3c-3-.7-6.1-.3-8.6 1.1'/><path d='M12 6.4v12.3'/></g></svg>") no-repeat center/contain}
 /* gold on paper needs a darker gold than gold on green to read at all */
 body.dsurface header#top::after,body.dsurface .sttop::after{
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'><g stroke='%23a8813a' stroke-width='1.2' fill='none'><path d='M0 7h24M48 7h24'/><g transform='translate(36 7)'><rect x='-5' y='-5' width='10' height='10'/><rect x='-5' y='-5' width='10' height='10' transform='rotate(45)'/></g></g></svg>")!important}
@@ -800,3 +800,72 @@ body.dsurface{background:#f6eeda!important}
   font-family:"NotoSansArabic",sans-serif;cursor:pointer}
 .spf-b.on{background:#0d3a2e;border-color:#0d3a2e;color:#f3e6c6}
 .spf-b:focus,.spf-b:hover{outline:none;box-shadow:0 0 0 2px var(--s-gold)}
+
+/* ================= 0.1.23: four doors on the cover =================
+ * One row for a remote. The two shared buttons stay in the page (hidden) and
+ * this row presses them, so nothing in the shared cover file is edited. The
+ * tiles are paper panels with a gold icon, the same language as the buttons
+ * they replace, and a 3px gold ring is the focus mark at sofa distance.
+ */
+/* the two shared buttons keep their space, so the plate stays exactly where it
+   was on the cover he approved; they are drawn out and taken off the D-pad */
+.qnav-on .qbook2{opacity:0!important;pointer-events:none!important}
+.qnav{position:absolute;left:50%;transform:translateX(-50%);bottom:38px;
+  display:flex;gap:18px;width:1696px;max-width:92%;margin:0}
+.qnav-t{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:24px 18px;border-radius:4px;background:linear-gradient(180deg,#fbf5e6,#efe3c8);
+  border:1px solid #c9ab6d;box-shadow:0 0 0 1px rgba(168,129,58,.45) inset,0 8px 20px rgba(90,70,30,.18);
+  color:#0d3a2e;font-family:"NotoSansArabic",sans-serif;font-size:31px;font-weight:700;cursor:pointer}
+.qnav-t:focus,.qnav-t:hover{outline:none;background:#fffdf4;
+  box-shadow:0 0 0 3px var(--s-gold) inset,0 10px 24px rgba(90,70,30,.26)}
+.qnav-i{width:52px;height:52px;flex:0 0 auto;color:#a8813a;display:block}
+.qnav-i svg{width:52px;height:52px;display:block}
+.qnav-n{line-height:1.2}
+
+/* ================= 0.1.23: the name's second line, read from the sofa =================
+ * القرآن الكريم was set at 23px under a 46px name: a caption, not a subtitle.
+ * It is now 40px, in a weight that holds at three
+ * metres, and the bar grew to hold it whole, so nothing is cut and the gold
+ * rule under the bar keeps its clearance. The name itself is untouched.
+ */
+header#top{height:136px!important}
+#content .qbookwrap{top:136px!important}
+#who{font-size:40px!important;line-height:1.24!important;font-weight:600!important;letter-spacing:.02em!important}
+body.dsurface #who{top:68px!important}
+
+/* ================= 0.1.23: the sky over the cover's card =================
+ * The cover's card and the prayer screen show the same sky at the same moment:
+ * the card is a small plaque, so the same phase is laid out for its own box
+ * (js/siraj-prayer.js, skySvgCard) rather than stretched into it. The card's
+ * text switches with the sky the way the hero's does: light ink on the night,
+ * the dawn and the dusk, the app's green on the day.
+ */
+#content .sphome.sky{overflow:hidden!important;padding:0!important;
+  background:transparent!important;border:1px solid rgba(201,171,109,.65)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.40)!important}
+#content .sphome.sky:focus,#content .sphome.sky:hover{background:transparent!important;
+  box-shadow:0 0 0 3px rgba(232,192,114,.9),0 10px 26px rgba(0,0,0,.45)!important;outline:none!important}
+#content .sphome-sky{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0}
+#content .sphome-sky svg{display:block;width:100%;height:100%}
+#content .sphome.sky>*:not(.sphome-sky){position:relative;z-index:1}
+#content .sphome-in{padding:16px 22px}
+body.dsurface #content .sphome.sky *{color:#f8f1df!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+body.dsurface #content .sphome.sky .sphome-n{color:#f2e2b8!important}
+body.dsurface #content .sphome.sky .sphome-c,body.dsurface #content .sphome.sky .sphome-w{color:#e4dcc4!important}
+body.dsurface #content .sphome.sky.sphome-day *{color:#0d3a2e!important;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+body.dsurface #content .sphome.sky.sphome-day .sphome-w{color:#3f5a46!important}
+
+/* ================= 0.1.23: the tile row leaves the gold rule =================
+ * The row was pinned 38px from the foot of the frame while the frame's gold rule
+ * is 26px in, so its bottom edge sat on the line. It is no longer pinned at all:
+ * it is the frame's third row, and the plate, its instruction line and the row
+ * are one stack, centred in the rule box, with the same gap at the foot as at
+ * the sides. The two old plaques stay in the DOM and stay pressable, but they
+ * stop holding a row of the grid, so they no longer push the stack off centre.
+ */
+#content .qbookwrap{padding:26px 0!important}
+#content .qbookwrap .qbook2{position:absolute!important;top:0!important;left:0!important;
+  visibility:hidden!important;pointer-events:none!important}
+#content .qnav{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
+  grid-column:1/3!important;justify-self:center!important;
+  width:1676px!important;max-width:96%!important;margin:6px 0 0!important}
