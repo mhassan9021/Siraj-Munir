@@ -44,6 +44,16 @@ function instant(day,hhmm,suffix){
   if(off2!=null&&off2!==off)t0=guess-off2;
   return t0;
 }
+/* the bearing to the Kaaba from the city, measured from true north. A TV has no
+ * compass, so this is a fixed direction for one place: point the dial's north at
+ * north on the floor and the needle is the qibla. */
+var KAABA={lat:21.4225,lon:39.8262};
+function qibla(lat,lon){
+  var p1=lat*Math.PI/180,p2=KAABA.lat*Math.PI/180,dl=(KAABA.lon-lon)*Math.PI/180;
+  var y=Math.sin(dl),x=Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl);
+  var d=Math.atan2(y,x)*180/Math.PI;
+  return Math.round((d+360)%360);
+}
 function monthKey(y,m){return y+"-"+pad(m);}
 function parseDay(d){
   var g=d&&d.date&&d.date.gregorian,h=d&&d.date&&d.date.hijri,t=d&&d.timings;
@@ -178,12 +188,20 @@ function render(host,onBack){
   var box=el("div","sptimes");
   w.appendChild(box);
   /* the night, in thirds: Maghrib to Fajr, which is the night the API measures */
+  var row=el("div","sprow");
+  w.appendChild(row);
   var night=el("div","spnight");
-  w.appendChild(night);
+  row.appendChild(night);
+  var qib=el("div","spqibla");
+  row.appendChild(qib);
+  var qText=el("div","spq-text","");
+  qib.appendChild(dial());
+  qib.appendChild(qText);
   var note=el("div","spnote","");
   w.appendChild(note);
   host.appendChild(w);
   safeMargins(w);
+  paintQibla(qText);
   try{back.focus({preventScroll:true});}catch(e){back.focus();}
   var rec={el:card,n:cn,c:cc};
   function paintCard(){
@@ -258,6 +276,37 @@ function render(host,onBack){
   return w;
 }
 
+/* the dial: a circle with the four directions, and a needle at the bearing */
+function dial(){
+  var deg=qibla(CITY.lat,CITY.lon);
+  var box=el("div","spq-dial");
+  var svg='<svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">'+
+    '<circle cx="60" cy="60" r="56" fill="none" stroke="#c9ab6d" stroke-width="1.5"/>'+
+    '<circle cx="60" cy="60" r="48" fill="none" stroke="rgba(201,171,109,.45)" stroke-width="1"/>';
+  for(var i=0;i<24;i++){
+    var a=i*15*Math.PI/180,r1=i%6===0?44:47,r2=49;
+    svg+='<line x1="'+(60+Math.sin(a)*r1).toFixed(1)+'" y1="'+(60-Math.cos(a)*r1).toFixed(1)+'" x2="'+(60+Math.sin(a)*r2).toFixed(1)+'" y2="'+(60-Math.cos(a)*r2).toFixed(1)+'" stroke="'+(i%6===0?"#a8813a":"rgba(168,129,58,.55)")+'" stroke-width="'+(i%6===0?1.8:1)+'"/>';
+  }
+  svg+='<text x="60" y="15" text-anchor="middle" font-size="11" fill="#16352a" font-family="NotoSansArabic,sans-serif">ش</text>'+
+       '<text x="60" y="112" text-anchor="middle" font-size="11" fill="#435d4f" font-family="NotoSansArabic,sans-serif">ج</text>'+
+       '<text x="110" y="64" text-anchor="middle" font-size="11" fill="#435d4f" font-family="NotoSansArabic,sans-serif">ق</text>'+
+       '<text x="10" y="64" text-anchor="middle" font-size="11" fill="#435d4f" font-family="NotoSansArabic,sans-serif">غ</text>'+
+       '<g transform="rotate('+deg+' 60 60)">'+
+       '<line x1="60" y1="60" x2="60" y2="16" stroke="#a8813a" stroke-width="3" stroke-linecap="round"/>'+
+       '<path d="M60 8 L65 18 L55 18 Z" fill="#a8813a"/>'+
+       '</g>'+
+       '<circle cx="60" cy="60" r="3.2" fill="#16352a"/></svg>';
+  box.innerHTML=svg;
+  return box;
+}
+function paintQibla(node){
+  if(!node)return;
+  var deg=qibla(CITY.lat,CITY.lon);
+  node.textContent="";
+  node.appendChild(el("div","spq-t","اتجاه القبلة من "+CITY.ar));
+  node.appendChild(el("div","spq-v",ar(deg)+"° من الشمال"));
+  node.appendChild(el("div","spq-h","البوصلة على الشمال، والقبلة في اتجاه السهم"));
+}
 /* the app draws on a canvas that its own stage insets and scales, so a 96 px
  * margin written in CSS lands wherever the stage happens to be. This measures
  * the glass and pads the screen to 96 px from it on both sides. */
@@ -309,5 +358,5 @@ function warm(){
   loadMonth(d.getFullYear(),d.getMonth()+1,function(){paint();});
 }
 warm();
-window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY};
+window.SirajPrayer={render:render,homeCard:homeCard,next:next,remaining:remaining,clock:clock,city:CITY,qibla:qibla};
 })();
