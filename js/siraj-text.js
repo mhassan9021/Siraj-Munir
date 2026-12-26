@@ -199,6 +199,12 @@ function build(){
   day.onclick=function(){st.day=st.day?0:1;applyDay();day.textContent=st.day?"ليلي":"نهاري"};
   close.onclick=function(){hide()};
   top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(tafsir);top.appendChild(day);top.appendChild(close);
+  /* 0.1.22: the app's name is the middle of the bar, with the surah name and the
+   * page counter at one end and the controls at the other */
+  var brand=el("div","stbrand");
+  brand.appendChild(el("div","stbrand-n","\u0633\u0631\u0627\u062c \u0645\u0646\u064a\u0631"));
+  brand.appendChild(el("div","stbrand-w","\u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645"));
+  top.appendChild(brand);
   var bar=el("div","stbar");bar.appendChild(el("i"));
   var body=el("div","stbody");
   w.appendChild(top);w.appendChild(bar);w.appendChild(body);

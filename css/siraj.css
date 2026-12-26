@@ -658,3 +658,112 @@ body:not(.dsurface) .stpage{box-shadow:0 0 0 1px rgba(168,129,58,.5),0 0 0 10px 
 .tfeds .tfed.on,.tfeds .tfed:hover,.tfeds .tfed:focus{background:#0d3a2e!important;color:#f3e6c6!important;
   border-color:#0d3a2e!important;outline:none!important}
 .tfbody{top:184px!important}
+
+/* the sheet's last line: a passage longer than the sheet used to be cut through
+ * the middle of a line at the bottom edge, with the المزيد chip on top of the
+ * letters. Now the text fades under a gradient that matches the paper, the chip
+ * sits below the fade, and the scroll area keeps a bottom margin so the last
+ * line always ends above it. */
+.tfbody{position:absolute}
+.tfbody::after{content:"";position:absolute;left:120px;right:120px;bottom:0;height:130px;z-index:2;
+  pointer-events:none;background:linear-gradient(to top,#f6eeda 0%,#f6eeda 46%,rgba(246,238,218,0) 100%)}
+.tftxt{padding-bottom:120px!important}
+.tfmore{bottom:16px!important;z-index:3}
+
+/* the sheet's last line, corrected: the fade was reaching the final line itself,
+ * so the passage now ends well above it */
+.tftxt{padding-bottom:170px!important}
+.tfbody::after{height:112px!important}
+
+/* ================= 0.1.22: the pick — deep green field, paper chrome =================
+ * He chose the green field and asked for the chrome on paper: the top bar cream
+ * with the name in green and the gold rule under it, the buttons cream panels
+ * with green labels, the cover's plaques the same. The chrome cream is a shade
+ * deeper than the leaf (#efe3c8 against #fbf5e6), so the page is still the
+ * lightest surface on the screen and the bar does not compete with it.
+ */
+body.dsurface header#top{background:linear-gradient(180deg,#f8f1df 0%,#efe3c8 100%)!important;
+  box-shadow:0 1px 0 #d9c69a,0 8px 22px rgba(0,0,0,.30)!important}
+body.dsurface header#top::after{background-color:#efe3c8!important}
+body.dsurface #brand{color:#0d3a2e!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important}
+body.dsurface #brand::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M14.6 2.2a9 9 0 1 0 0 17.6 10.6 10.6 0 1 1 0-17.6z' fill='%230d3a2e'/></svg>")!important}
+body.dsurface #who{color:#5f7458!important}
+body.dsurface #clock{color:#0d3a2e!important}
+
+/* the name is the middle of the bar, not a thing pushed to one side: it is
+ * placed on the bar's own centre line, so it stays centred whatever sits at the
+ * ends and whatever length the surah name at the end happens to be */
+body.dsurface header#top{display:block!important}
+body.dsurface #brand{position:absolute!important;left:50%!important;top:16px!important;
+  transform:translateX(-50%)!important;text-align:center!important;width:auto!important}
+body.dsurface #who{position:absolute!important;left:50%!important;top:74px!important;
+  transform:translateX(-50%)!important;text-align:center!important;width:auto!important;padding-inline-start:0!important}
+body.dsurface #clock{position:absolute!important;left:52px!important;top:50%!important;
+  transform:translateY(-50%)!important;width:auto!important}
+
+/* the reader strip loses its own band: the field shows through and only the
+ * buttons are paper, so there is one cream bar (the header) and not two */
+body.dsurface .sttop{background:transparent!important;box-shadow:none!important}
+body.dsurface .sttop::after{display:none!important}
+body.dsurface .stbtn{background:linear-gradient(180deg,#fbf5e6,#efe3c8)!important;color:#0d3a2e!important;
+  border:1px solid #c9ab6d!important;box-shadow:0 2px 0 #d9c69a!important}
+body.dsurface .stbtn:focus,body.dsurface .stbtn:hover{background:#fffdf4!important;color:#0d3a2e!important;
+  box-shadow:0 0 0 2px rgba(168,129,58,.55)!important}
+body.dsurface .sttitle{color:#f3e6c6!important}
+/* the scanned-page view's controls follow the same rule */
+body.dsurface .mshctop,body.dsurface .mshcbot{background:linear-gradient(180deg,#fbf5e6,#efe3c8)!important;
+  border:1px solid #c9ab6d!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+body.dsurface .mshctop .cb,body.dsurface .mshcbot .cb,body.dsurface .mshctop button,body.dsurface .mshcbot button,
+body.dsurface .mshctop .lbl,body.dsurface .mshcbot .lbl,body.dsurface .mshctop .qpsub,body.dsurface .mshcbot .qpsub{color:#0d3a2e!important}
+body.dsurface .mshctop .cb.ic.f,body.dsurface .mshcbot .cb.ic.f{color:#0d3a2e!important}
+/* the tafsir sheet's own bar is chrome too */
+body.dsurface .tftop{background:linear-gradient(180deg,#f8f1df,#efe3c8)!important}
+body.dsurface .tftitle{color:#0d3a2e!important}
+body.dsurface .tftop .stbtn{background:#fbf5e6!important}
+
+/* the cover's plaques and the prayer card are the same paper as the buttons */
+body.dsurface #content .qbook2,body.dsurface #content .qbook3{
+  background:linear-gradient(180deg,#fbf5e6,#efe3c8)!important;color:#0d3a2e!important;
+  border:1px solid #c9ab6d!important;box-shadow:0 2px 0 #d9c69a!important}
+body.dsurface #content .qbook2:focus,body.dsurface #content .qbook3:focus,
+body.dsurface #content .qbook2:hover,body.dsurface #content .qbook3:hover{
+  background:#fffdf4!important;color:#0d3a2e!important;box-shadow:0 0 0 2px rgba(168,129,58,.6)!important}
+body.dsurface #content .qbook2::after,body.dsurface #content .qbook3::after{border-color:rgba(168,129,58,.45)!important}
+body.dsurface #content .sphome{background:linear-gradient(180deg,#fbf5e6,#efe3c8)!important;
+  border:1px solid #c9ab6d!important;box-shadow:0 2px 0 #d9c69a,0 10px 26px rgba(0,0,0,.30)!important}
+body.dsurface #content .sphome *{color:#0d3a2e!important}
+body.dsurface #content .sphome-t{color:#0d3a2e!important}
+body.dsurface #content .sphome-w{color:#5f7458!important}
+
+/* the reader's bar is the app bar: cream, the name in the middle, the surah name
+ * and the page counter at the right end, the controls at the left end */
+body.dsurface .sttop{background:linear-gradient(180deg,#f8f1df 0%,#efe3c8 100%)!important;
+  height:123px!important;padding:0 48px!important;gap:8px!important;
+  box-shadow:0 1px 0 #d9c69a,0 8px 22px rgba(0,0,0,.30)!important}
+body.dsurface .sttop::after{display:block!important;background-color:#efe3c8!important}
+body.dsurface .stbar{top:122px!important}
+body.dsurface .stbrand{position:absolute!important;left:50%!important;top:12px!important;
+  transform:translateX(-50%)!important;text-align:center!important;pointer-events:none;z-index:2}
+body.dsurface .stbrand-n{font-family:"Mimo Arabic",ArefD,serif;font-size:34px;line-height:1.1;color:#0d3a2e}
+body.dsurface .stbrand-w{font-size:17px;line-height:1.4;color:#5f7458;letter-spacing:.06em}
+body.dsurface .sttitle{color:#0d3a2e!important;font-size:26px!important;flex:0 0 auto!important}
+body.dsurface .stbtn{padding:10px 16px!important}
+
+/* the title keeps the right end and the buttons take the left end: the auto
+ * margin on the title's end side absorbs the free space between them */
+body.dsurface .sttitle{margin-inline-end:auto!important;text-align:end!important}
+
+/* the sub-line on the cover carried the shadow the dark bar needed; on paper it
+ * reads as a smudge behind the letters, so it goes */
+body.dsurface #who{text-shadow:none!important}
+/* the same crescent as the cover, so the name is the same mark on both screens */
+body.dsurface .stbrand-n::before{content:"";display:inline-block;width:26px;height:26px;margin-left:10px;vertical-align:-2px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M14.6 2.2a9 9 0 1 0 0 17.6 10.6 10.6 0 1 1 0-17.6z' fill='%230d3a2e'/></svg>") no-repeat center/contain}
+/* gold on paper needs a darker gold than gold on green to read at all */
+body.dsurface header#top::after,body.dsurface .sttop::after{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'><g stroke='%23a8813a' stroke-width='1.2' fill='none'><path d='M0 7h24M48 7h24'/><g transform='translate(36 7)'><rect x='-5' y='-5' width='10' height='10'/><rect x='-5' y='-5' width='10' height='10' transform='rotate(45)'/></g></g></svg>")!important}
+
+/* the green field belongs to the reader and the cover, which paint it themselves;
+ * painting it on the body as well turned the prayer screen into green cards on
+ * green with the titles unreadable */
+body.dsurface{background:#f6eeda!important}
