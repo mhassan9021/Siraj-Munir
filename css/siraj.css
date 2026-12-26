@@ -222,6 +222,36 @@ html,body,#app,#main,#content,.stbody,.stflow,.stpage{scrollbar-width:none;-ms-o
 html::-webkit-scrollbar,body::-webkit-scrollbar,#app::-webkit-scrollbar,#main::-webkit-scrollbar,
 #content::-webkit-scrollbar,.stbody::-webkit-scrollbar,.stflow::-webkit-scrollbar,.stpage::-webkit-scrollbar{
   width:0!important;height:0!important;display:none!important}
+
+/* ---------- 0.1.14: the reader's control row ----------
+ * The spread, the zoom and the reciter were three unlabelled 64 px circles at
+ * the very edge of the glass, and نص was a loose box above them. At TV distance
+ * they read as debris. They are one row now, inset inside the safe area, each
+ * with its mark over its Arabic word, and نص is the fourth of them. */
+body.msh-on .mshctop{left:96px!important;right:96px!important;top:34px!important}
+body.msh-on .mshcbot{left:96px!important;right:96px!important;bottom:34px!important}
+.mshchips{display:flex!important;align-items:flex-end!important;gap:14px!important}
+.mshchips .cb.ic{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  width:auto!important;min-width:104px!important;height:84px!important;padding:8px 14px!important;
+  border-radius:8px!important;background:rgba(10,20,16,.86)!important;color:#f3e6c6!important;
+  border:1px solid rgba(232,192,114,.55)!important;font-size:0!important;line-height:1!important;margin:0!important}
+.mshchips .cb.ic:focus,.mshchips .cb.ic:hover{background:#f3e6c6!important;color:#0d2b21!important;border-color:#f3e6c6!important}
+.mshchips .cb.ic svg{width:34px!important;height:34px!important}
+.mshchips .cb.ic::after{font-family:"NotoSansArabic",sans-serif;font-size:19px;font-weight:700;line-height:1;color:inherit}
+.mshchips .cb.ic:nth-child(1)::after{content:"صفحتان"}
+.mshchips .cb.ic:nth-child(2)::after{content:"تكبير"}
+.mshchips .cb.ic:nth-child(3)::after{content:"القارئ"}
+.mshchips .cb.ic.stxt::after{content:"نص"}
+/* the text mark: three lines of a paragraph, drawn with gradients, so no engine
+   has to own a glyph for it */
+.tk.txt{display:block;width:28px;height:24px;margin:0 auto;background:
+  linear-gradient(currentColor,currentColor) 0 1px/28px 4px no-repeat,
+  linear-gradient(currentColor,currentColor) 8px 10px/20px 4px no-repeat,
+  linear-gradient(currentColor,currentColor) 0 19px/28px 4px no-repeat}
+/* the text reader's own bar: the page counter is the line he photographed at the
+   very edge, so the bar keeps a 96 px margin at both ends */
+.sttop{padding:14px 96px!important}
+
 /* prayer times: the same parchment as the reader, six tiles, the next one marked */
 .sptimes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin:34px 0 10px}
 .sptile{background:#fbf5e6;border:1px solid var(--s-rule);border-radius:3px;padding:22px 18px;text-align:center;

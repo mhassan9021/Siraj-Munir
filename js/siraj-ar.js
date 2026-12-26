@@ -41,14 +41,37 @@ function t(s){
   if(m)return ayahCount(m[2])+" · "+(m[3]==="Makki"?"مكية":"مدنية");
   m=/^Continue \u00b7 (.+) \u00b7 verse (\d+)$/.exec(k);
   if(m)return "متابعة · "+m[1]+" · الآية "+arNum(m[2]);
+  m=/^Page (\d+) could not be drawn on this device\./.exec(k);
+  if(m)return "تعذّر عرض الصفحة "+arNum(m[1])+" على هذا الجهاز.";
   return orig(s);
 }
 if(window.I18N)window.I18N.t=t;
 window.t=t;
+/* Only format known numeric display fields. Station names, web addresses,
+ * typed input, IDs, CSS values and the Quran data are not changed. */
+var numberObservers=[];
+function numberText(e){
+  var before=e.textContent, after=arNum(before);
+  if(after!==before)e.textContent=after;
+}
+function digits(root){
+  for(var i=0;i<numberObservers.length;i++)numberObservers[i].disconnect();
+  numberObservers=[];
+  var index=root.querySelectorAll(".qgrid2 .qsc .num");
+  for(var j=0;j<index.length;j++)numberText(index[j]);
+  var changing=root.querySelectorAll(".qcount,.mshctime .cur,.mshctime .dur");
+  for(var k=0;k<changing.length;k++)(function(e){
+    numberText(e);
+    if(!window.MutationObserver)return;
+    var o=new MutationObserver(function(){numberText(e);});
+    o.observe(e,{childList:true,characterData:true,subtree:true});numberObservers.push(o);
+  })(changing[k]);
+}
 /* the labels quran.js writes straight into an element never meet t(): this walks
  * the built screen once and rewrites the ones we know */
 function sweep(root){
   if(!root||!document.createTreeWalker)return 0;
+  digits(root);
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,list=[],n2=0;
   while(n=w.nextNode())list.push(n);
   for(var i=0;i<list.length;i++){

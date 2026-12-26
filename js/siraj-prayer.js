@@ -93,7 +93,7 @@ function render(host,onBack){
       c.appendChild(el("div","sptime",hhmm(t)));
       box.appendChild(c);
     });
-    note.textContent="بتوقيت "+CITY.ar+" · الطريقة المصرية"+(data.extra?" · "+data.extra:"");
+    note.textContent="بتوقيت "+CITY.ar+" · الطريقة المصرية"+(data.extra?" · "+ar(data.extra):"");
   }
   var c=cache();
   if(c)paint(c); else note.textContent="جارٍ جلب المواقيت...";

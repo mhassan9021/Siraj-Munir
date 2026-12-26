@@ -57,7 +57,11 @@ function setNow(){
   if(label)label.textContent=it.name||"";
   if(title)title.textContent=(it.quran?"":"")+(audio&&audio.duration?fmt(audio.currentTime)+" / "+fmt(audio.duration):"");
 }
-function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+function fmt(s){
+  s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;
+  var time=m+":"+(x<10?"0":"")+x;
+  return window.SirajAr?SirajAr.arNum(time):time;
+}
 function play(list,i){
   if(!list||!list.length)return;
   items=list.slice();idx=Math.max(0,Math.min(list.length-1,i|0));
@@ -123,25 +127,50 @@ function continueBar(c){
 }
 /* the switch inside the reader: the printed page and the text are the same 604
  * pages, so the number carries across without a lookup */
+/* 0.1.14: نص is the fourth control of the reader's row, beside the spread, the
+ * zoom and the reciter, drawn as a text mark. It used to be a loose box at the
+ * top-left corner of the glass, outside every other control. The row is rebuilt
+ * by the app on every render, so the chip is put back the moment the row is
+ * there without it. */
+function ensureTextChip(){
+  var chips=document.querySelector(".mshctop .mshchips");
+  if(!chips||document.getElementById("st-to-text"))return;
+  var c=el("button","cb ic f stxt","");
+  c.id="st-to-text";c.type="button";c.title="نص";
+  var g=document.createElement("span");g.className="tk txt";c.appendChild(g);
+  c.onclick=function(ev){
+    if(ev)ev.stopPropagation();
+    /* in place: the printed page stays open under the text, so Back and رجوع
+       both put him back on the page he was reading, not on the cover */
+    var p=1;try{p=(Quran.state().page|0)||1;}catch(e){}
+    try{SirajText.show(p);}catch(e){}
+    try{c.blur();}catch(e){}
+  };
+  chips.appendChild(c);
+}
+var chipWatch=0;
+function watchChips(){
+  if(chipWatch||!window.MutationObserver)return;
+  var soon=0;
+  var obs=new MutationObserver(function(){
+    if(soon)return;
+    soon=setTimeout(function(){soon=0;try{ensureTextChip();}catch(e){}},40);
+  });
+  obs.observe(document.body,{childList:true,subtree:true});
+}
 var switchT=0;
 function watchSwitch(){
   if(switchT)return;
+  watchChips();
   switchT=setInterval(function(){
-    var b=document.getElementById("st-to-text");
     var open=!!(window.Quran&&Quran.mshafOpen&&Quran.mshafOpen());
     var textOpen=!!(window.SirajText&&SirajText.state().open);
-    if(open&&!b&&document.getElementById("app")){
-      b=el("button","stswap","نص");
-      b.id="st-to-text";
-      b.onclick=function(){
-        var p=1;
-        try{p=(Quran.state().page|0)||1;}catch(e){}
-        try{Quran.mshafExit();}catch(e){}
-        setTimeout(function(){SirajText.show(p);},60);
-      };
-      document.getElementById("app").appendChild(b);
-    }
-    if(b)b.classList.toggle("on",open&&!textOpen);
+    /* 0.1.14: نص is one control of the reader, in the same row as the spread,
+       the zoom and the reciter, and it is drawn as a text mark. It used to be a
+       loose box at the top-left corner of the glass, outside every other
+       control. The row is rebuilt by the app on every render, so the chip is
+       put back whenever the row is there without it. */
+    if(open)ensureTextChip();
     document.body.classList.toggle("msh-on",!!open);
     /* the bar is his: it is where the reciter and the playback options live, so
      * it stays on a mushaf page. Only the text view, which has no player, hides it. */
@@ -233,6 +262,39 @@ var CANVAS_W=1920,CANVAS_H=1080,HEADER=88,SIDE=40,BOTTOM=40,PLAYER_H=64; /* kept
 function fitPage(){
   var wraps=document.querySelectorAll(".mshimgwrap");
   var stage=document.querySelector(".mshstage");
+  /* 0.1.14: zoom set its class but nothing changed on screen, because the fit
+     below writes an inline width and height on every page and an inline size
+     beats the zoom rules in the stylesheet. Zoomed, the page is sized here
+     instead: one screen wide at the first step, wider than the screen at the
+     second, with the app's own panning moving it. */
+  var wrapEl=document.querySelector(".mshwrap");
+  var z=wrapEl?(wrapEl.classList.contains("z1")?1:(wrapEl.classList.contains("z2")?2:0)):0;
+  if(z){
+    var ZW=z===2?3072:CANVAS_W;
+    if(stage){
+      stage.style.setProperty("top","0","important");
+      stage.style.setProperty("height",CANVAS_H+"px","important");
+      stage.style.setProperty("left","0","important");
+      stage.style.setProperty("width",CANVAS_W+"px","important");
+      stage.style.setProperty("overflow","hidden","important");
+    }
+    for(var zi=0;zi<wraps.length;zi++){
+      var zw=wraps[zi],zim=zw.querySelector(".mshim");
+      if(!zim)continue;
+      var znw=+(zim.getAttribute("data-w")||0),znh=+(zim.getAttribute("data-h")||0);
+      if(!znw||!znh)continue;
+      var zk=ZW/znw,zh=Math.round(znh*zk);
+      zim.style.maxWidth="none";zim.style.maxHeight="none";
+      zw.style.maxWidth="none";zw.style.maxHeight="none";
+      zim.style.width=ZW+"px";zim.style.height=zh+"px";
+      zw.style.width=ZW+"px";zw.style.height=zh+"px";
+      zw.style.position="static";zw.style.setProperty("margin","0 12px","important");
+      zw.style.setProperty("left","auto","important");zw.style.setProperty("top","auto","important");
+      var zpg=zw.firstElementChild;
+      if(zpg&&zpg.style&&zpg.getAttribute("data-page")){zpg.style.transform="scale("+zk+")";zpg.style.transformOrigin="0 0";}
+    }
+    return;
+  }
   /* the box the pair may use: between the mushaf's own top bar and the player,
    * in canvas pixels. The app measures its own box inside a scaled canvas and
    * moves it, so we pin it here and let the app centre the pages inside it. */
@@ -293,14 +355,35 @@ function wantSpread(){
   var w=window.innerWidth||CANVAS_W,h=window.innerHeight||CANVAS_H;
   return (w/h)>=1.2;
 }
+/* 0.1.14: the spread used to be re-decided from the screen shape on every click
+   and every render, so pressing the spread chip set it and the same press put it
+   straight back: the control looked dead. The shape only picks the starting
+   state now; once he chooses, his choice is kept and survives the app's own
+   re-render. */
+var spreadPref=(function(){
+  try{var v=localStorage.getItem("siraj_spread");if(v==="0"||v==="1")return +v;}catch(e){}
+  return wantSpread()?1:0;
+})();
+function saveSpread(){
+  try{localStorage.setItem("siraj_spread",String(spreadPref));}catch(e){}
+}
 function applySpread(){
   try{
     if(!window.Quran||!Quran.setSpread||!Quran.state)return;
     var st=Quran.state();
     if(!st||!st.open)return;
-    if(!!st.spread!==wantSpread())Quran.setSpread(wantSpread());
+    if(!!st.spread!==!!spreadPref)Quran.setSpread(!!spreadPref);
   }catch(e){}
 }
+/* a press on any chip of the row is his choice; the spread chip is the only one
+   that changes it, so reading it back after the press is enough */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||!t.closest||!t.closest(".mshchips"))return;
+  setTimeout(function(){
+    try{var st=Quran.state&&Quran.state();if(st&&st.open){spreadPref=st.spread?1:0;saveSpread();}}catch(err){}
+  },0);
+},true);
 function fitSoon(){
   applySpread();
   /* the app fits the page again on every image load and on resize, and its box
