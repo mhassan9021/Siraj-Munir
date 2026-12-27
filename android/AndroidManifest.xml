@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.byoplayer.sirajmunir" android:versionCode="00125" android:versionName="0.1.25">
+    package="io.byoplayer.sirajmunir" android:versionCode="00126" android:versionName="0.1.26">
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
