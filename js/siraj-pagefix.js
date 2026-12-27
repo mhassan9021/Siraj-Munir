@@ -116,18 +116,33 @@ if(!wrap()){
     if(wrap()||tries>250)clearInterval(timer);
   },80);
 }
+/* 0.1.24: the cache is bounded.
+ *
+ * A scan is 1280x1830, which is 9.37 MB once decoded, and the cache used to keep
+ * every page read for the whole run: ten pages was 94 MB held on a set that
+ * restarts the app when it runs short of memory. Now only the pages on screen
+ * and the one either side are kept, the rest is released the moment it leaves,
+ * and the whole cache is dropped when the printed view is not up -- nothing the
+ * cover or the prayer screen can see should still be holding a page bitmap. */
+function release(k){
+  var im=cache[k];
+  delete cache[k];
+  if(!im)return;
+  try{im.onload=null;im.onerror=null;im.removeAttribute("src");}catch(e){}
+}
+function prune(keep){
+  for(var k in cache){if(cache.hasOwnProperty(k)&&!keep[k])release(k);}
+}
 /* the pages around the ones on screen, decoded as soon as a page is drawn */
 function around(){
   var w=document.querySelector(".mshwrap");
-  if(!w)return;
+  if(!w){prune({});return;}
   var list=[].slice.call(w.querySelectorAll(".mshimgwrap")).map(function(i){return +i.getAttribute("data-page")||0;});
   if(!list.length)return;
-  var spread=w.classList.contains("sp");
-  for(var i=0;i<list.length;i++){
-    preload(list[i]);
-    preload(list[i]+1);preload(list[i]-1);
-    if(spread){preload(list[i]+2);preload(list[i]-2);}
-  }
+  var keep={};
+  for(var i=0;i<list.length;i++){keep[list[i]]=1;keep[list[i]+1]=1;keep[list[i]-1]=1;}
+  prune(keep);
+  for(var j=0;j<list.length;j++){preload(list[j]);preload(list[j]+1);preload(list[j]-1);}
 }
 try{
   new MutationObserver(function(ms){
@@ -138,6 +153,10 @@ try{
         if(e.nodeType===1&&(e.classList&&e.classList.contains("mshwrap")||e.querySelector&&e.querySelector(".mshwrap"))){around();return;}
       }
     }
+    /* the printed view left the screen: hold no page bitmap at all. Checked
+       after the turn settles, so a turn that swaps the spread is not mistaken
+       for leaving it. */
+    setTimeout(function(){if(!document.querySelector(".mshwrap"))prune({});},400);
   }).observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 window.SirajPageFix={preload:preload,cached:function(){return Object.keys(cache).length;}};

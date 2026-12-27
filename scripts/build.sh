@@ -63,6 +63,13 @@ cp "$HERE/branding/icon-192.png"  "$WORK/app/assets/icon192.png"
 cp "$HERE/branding/icon-192.png"  "$WORK/app/apple-touch-icon.png"
 cp "$HERE/branding/favicon.ico"   "$WORK/app/assets/favicon.ico"
 cp "$HERE/branding/banner.png"    "$WORK/app/assets/banner.png" 2>/dev/null || true
+# ---- 0.1.24: the cover plate at the size it is drawn ----
+# Mimo's quran/cover.png is 1193x1830 (8.33 MB decoded) drawn into a 369x566
+# box. That one decode is the largest allocation the cover makes, and a TV under
+# memory pressure drops it half-painted and then restarts the app. Our own
+# 566x869 copy (1.97 MB decoded) is what ships; the shared file is not edited.
+# Regenerate it with scripts/make-plate.py.
+cp "$HERE/branding/cover-tv.png"  "$WORK/app/quran/cover.png"
 rm -rf "$WORK/app/quran/assets/qcf2" "$WORK/app/quran/assets/print" "$WORK/app/quran/pages" "$WORK/app/quran/data"
 
 while read -r f h; do

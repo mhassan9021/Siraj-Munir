@@ -789,6 +789,20 @@ function back(){
   return false;
 }
 /* ---- the card on the home ---- */
+/* 0.1.24: the cover's plate is the one big image the app decodes, and it is the
+   screen's first paint. The sky used to be built in the same turn as the card,
+   so the two fought for that frame. The sky is now built once the plate is up,
+   and a timer keeps the card from ever going without one. */
+function whenPlateUp(fn){
+  var done=false,go=function(){if(done)return;done=true;try{fn();}catch(e){}};
+  var im=null;
+  try{im=document.querySelector("#content .qbook .qbk-cover")||document.querySelector(".qbook .qbk-cover");}catch(e){}
+  var after=function(){if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(go);});else setTimeout(go,0);};
+  if(!im||(im.complete&&im.naturalWidth)){after();return;}
+  im.addEventListener("load",after,{once:true});
+  im.addEventListener("error",go,{once:true});
+  setTimeout(go,1500);
+}
 function homeCard(root){
   if(!root)return;
   var wrap=root.querySelector(".qbookwrap");
@@ -826,8 +840,10 @@ function homeCard(root){
   var nx=next(Date.now());
   if(nx){n.textContent="الصلاة القادمة · "+nx.name;t.textContent=latin(timeOf(nx));x.textContent=remaining(nx.at-Date.now(),1);}
   paint();
-  drawSky(true);
-  if(window.requestAnimationFrame)requestAnimationFrame(function(){drawSky(true);});
+  whenPlateUp(function(){
+    drawSky(true);
+    if(window.requestAnimationFrame)requestAnimationFrame(function(){drawSky(true);});
+  });
 }
 function safeMarginsCard(c,wrap){
   try{
