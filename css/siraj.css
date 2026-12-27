@@ -869,3 +869,15 @@ body.dsurface #content .sphome.sky.sphome-day .sphome-w{color:#3f5a46!important}
 #content .qnav{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;
   grid-column:1/3!important;justify-self:center!important;
   width:1676px!important;max-width:96%!important;margin:6px 0 0!important}
+
+/* 0.1.25: the plate's box belongs to the layout, not to the image.
+   On the set the decoder handed the cover image no size at all, so `width:auto`
+   collapsed the plate to a strip and the cover lost its book. The box and the
+   fit are fixed here, so the plate keeps its frame whatever the file does. */
+#content .qbook{width:402px!important}
+#content .qbook .qbk-cover{width:100%!important;height:100%!important;object-fit:contain;object-position:center}
+/* the line shown when the reader is asked for before its data has landed */
+#siraj-wait{
+  position:fixed;left:0;right:0;top:50%;margin-top:-40px;text-align:center;z-index:9000;
+  font-family:inherit;font-size:34px;color:#6d5423;letter-spacing:.01em;pointer-events:none;
+}

@@ -40,6 +40,7 @@ cp "$HERE/js/siraj-pages.js" "$WORK/app/js/siraj-pages.js"
 cp "$HERE/js/siraj-lang.js" "$WORK/app/js/siraj-lang.js"
 cp "$HERE/js/siraj-ar.js" "$WORK/app/js/siraj-ar.js"
 cp "$HERE/js/siraj-prayer.js" "$WORK/app/js/siraj-prayer.js"
+cp "$HERE/js/siraj-lazy.js" "$WORK/app/js/siraj-lazy.js"
 # the mushaf page never sits blank: wraps the shared page renderer, does not edit it
 cp "$HERE/js/siraj-pagefix.js" "$WORK/app/js/siraj-pagefix.js"
 # التفسير: the panel and the two editions bundled with it
@@ -69,7 +70,16 @@ cp "$HERE/branding/banner.png"    "$WORK/app/assets/banner.png" 2>/dev/null || t
 # memory pressure drops it half-painted and then restarts the app. Our own
 # 566x869 copy (1.97 MB decoded) is what ships; the shared file is not edited.
 # Regenerate it with scripts/make-plate.py.
-cp "$HERE/branding/cover-tv.png"  "$WORK/app/quran/cover.png"
+# the page asks for quran/cover.png first; that one is a 1x1 blank so the first
+# request costs nothing. The plate itself is the baseline JPEG the set can
+# decode, with our downscaled PNG kept beside it as the fallback.
+cp "$HERE/branding/cover-stub.png" "$WORK/app/quran/cover.png"
+# 0.1.25: the plate also ships as a baseline JPEG and the cover asks for it
+# first (js/siraj-lazy.js): the set's decoder gave the PNG no size at all, which
+# collapsed the plate to a strip. A baseline JPEG is the least demanding thing
+# to decode; the PNG stays as the fallback.
+cp "$HERE/branding/cover-tv.jpg"  "$WORK/app/quran/cover-tv.jpg"
+cp "$HERE/branding/cover-tv.png"  "$WORK/app/quran/cover-fallback.png"
 rm -rf "$WORK/app/quran/assets/qcf2" "$WORK/app/quran/assets/print" "$WORK/app/quran/pages" "$WORK/app/quran/data"
 
 while read -r f h; do

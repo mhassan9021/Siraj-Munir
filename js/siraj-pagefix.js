@@ -21,6 +21,7 @@
  */
 (function(){
 var BASE=(window.APP_CONFIG&&APP_CONFIG.quranBase)||"";
+var leaveTimer=0;
 var LOCAL="quran/";
 var cache={},pre={},localOk=1;
 function ar(n){var d="\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";return String(n).replace(/[0-9]/g,function(c){return d[+c];});}
@@ -124,10 +125,30 @@ if(!wrap()){
  * and the one either side are kept, the rest is released the moment it leaves,
  * and the whole cache is dropped when the printed view is not up -- nothing the
  * cover or the prayer screen can see should still be holding a page bitmap. */
+/* 0.1.25: a page is only released when it is safe to release it.
+ *
+ * 0.1.24 evicted on a timer without asking whether the element was on screen,
+ * which on a slow set threw away the spread a moment before it painted and left
+ * two blank sheets with the alt text showing. Now:
+ *   - an element still in the document is never touched, so nothing on screen
+ *     can be emptied;
+ *   - only a page that has finished decoding is ever released, so nothing still
+ *     loading is thrown away;
+ *   - the cache is trimmed only where a page is actually being drawn, never from
+ *     a timer, and the whole cache is dropped only when the printed view has
+ *     really gone and stayed gone.
+ */
+function inUse(im){
+  try{if(im.isConnected)return true;}catch(e){}
+  try{if(document.body&&document.body.contains(im))return true;}catch(e){}
+  return false;
+}
 function release(k){
   var im=cache[k];
-  delete cache[k];
   if(!im)return;
+  if(inUse(im))return;
+  if(!im.complete||!im.naturalWidth)return;
+  delete cache[k];
   try{im.onload=null;im.onerror=null;im.removeAttribute("src");}catch(e){}
 }
 function prune(keep){
@@ -153,10 +174,16 @@ try{
         if(e.nodeType===1&&(e.classList&&e.classList.contains("mshwrap")||e.querySelector&&e.querySelector(".mshwrap"))){around();return;}
       }
     }
-    /* the printed view left the screen: hold no page bitmap at all. Checked
-       after the turn settles, so a turn that swaps the spread is not mistaken
-       for leaving it. */
-    setTimeout(function(){if(!document.querySelector(".mshwrap"))prune({});},400);
+    /* the printed view left the screen: hold no page bitmap at all. Only when
+       the view is really gone and has stayed gone - a slow set can take longer
+       than a moment to put the next spread up, and 0.1.24 mistook that gap for
+       leaving and emptied the pages it was about to draw. */
+    if(leaveTimer)return;
+    leaveTimer=setTimeout(function(){
+      leaveTimer=0;
+      if(document.querySelector(".mshwrap,.mshpg,.mshcol"))return;
+      prune({});
+    },1500);
   }).observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 window.SirajPageFix={preload:preload,cached:function(){return Object.keys(cache).length;}};
