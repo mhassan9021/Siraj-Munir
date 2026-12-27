@@ -43,13 +43,34 @@ function style(){
 }
 /* decode a page before it is needed, and keep the element: an element that has
    finished decoding paints at once, a fresh one with the same URL does not */
+/* 0.1.26: a scan is 1280x1830, which is 9.37 MB of bitmap for a page shown about
+ * 700 px wide. Every page kept its full size in the cache, and four of them was
+ * 37 MB on a set that restarts the app when it runs short. A page is drawn into a
+ * canvas at the size it is actually shown and the full image is dropped, so a
+ * kept page costs 2.9 MB instead of 9.4. */
+var SCANW=760;
+function shrink(im){
+  try{
+    var w=im.naturalWidth,h=im.naturalHeight;
+    if(!w||!h)return null;
+    var s=SCANW/w;
+    if(s>=1)return null;
+    var c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(w*s));
+    c.height=Math.max(1,Math.round(h*s));
+    var g=c.getContext("2d");
+    if(!g)return null;
+    g.drawImage(im,0,0,c.width,c.height);
+    return c;
+  }catch(e){return null;}
+}
 function preload(p){
   p=+p;
   if(!(p>=1&&p<=604)||cache[p]||pre[p])return;
   pre[p]=1;
   var list=sources(p),k=0,im=new Image();
   im.alt="";im.draggable=false;
-  function ok(){cache[p]=im;pre[p]=0;}
+  function ok(sh){cache[p]=sh||im;pre[p]=0;}
   function fail(){
     /* a local name that failed once is not tried again for the rest of the run,
        but the page keeps walking its own list: the remote scan is still ahead */
@@ -58,7 +79,7 @@ function preload(p){
   }
   im.onload=function(){
     /* a local name that failed once is not tried again for the rest of the run */
-    try{im.decode().then(ok,ok);}catch(e){ok();}
+    try{im.decode().then(function(){ok(shrink(im));},function(){ok(shrink(im));});}catch(e){ok(shrink(im));}
   };
   im.onerror=function(){
     if(list[k]&&list[k].indexOf(LOCAL)===0)localOk=0;
@@ -78,8 +99,9 @@ function wrap(){
     var img=inner?inner.querySelector(".mshscan"):null;
     if(!inner||!img)return el;
     var hit=cache[p];
-    if(hit&&hit.naturalWidth){
+    if(hit&&(hit.tagName==="CANVAS"||hit.naturalWidth)){
       hit.className="mshscan";
+      try{img.removeAttribute("src");}catch(e){}
       if(img.parentNode)img.parentNode.replaceChild(hit,img);
       inner.setAttribute("data-ready","1");
       try{window.dispatchEvent(new Event("resize"));}catch(e){}
@@ -147,6 +169,11 @@ function release(k){
   var im=cache[k];
   if(!im)return;
   if(inUse(im))return;
+  if(im.tagName==="CANVAS"){
+    delete cache[k];
+    try{im.width=0;im.height=0;}catch(e){}
+    return;
+  }
   if(!im.complete||!im.naturalWidth)return;
   delete cache[k];
   try{im.onload=null;im.onerror=null;im.removeAttribute("src");}catch(e){}
@@ -186,5 +213,11 @@ try{
     },1500);
   }).observe(document.body,{childList:true,subtree:true});
 }catch(e){}
-window.SirajPageFix={preload:preload,cached:function(){return Object.keys(cache).length;}};
+window.SirajPageFix={preload:preload,cached:function(){return Object.keys(cache).length;},
+  /* what the kept pages actually cost, in bytes of bitmap */
+  bytes:function(){var t=0;for(var k in cache){if(!cache.hasOwnProperty(k))continue;var e=cache[k];
+    if(!e)continue;
+    if(e.tagName==="CANVAS")t+=e.width*e.height*4;
+    else if(e.naturalWidth)t+=e.naturalWidth*e.naturalHeight*4;}
+    return t;}};
 })();

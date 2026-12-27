@@ -887,3 +887,7 @@ body.dsurface #content .sphome.sky.sphome-day .sphome-w{color:#3f5a46!important}
    which a set does not have: over the pages there was no bar and no reciter
    chip at all. While the printed view is open the row stays up. */
 body.msh-on .mshctop{opacity:1!important;pointer-events:auto!important}
+
+/* 0.1.26: a kept page is a canvas drawn at the size it is shown, so it takes
+   the same box the scan took */
+canvas.mshscan{position:absolute;left:0;top:0;width:1280px;height:1830px;display:block}

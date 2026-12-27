@@ -60,8 +60,13 @@ function afterPaint(fn){
     requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(fn,120);});});
   }else setTimeout(fn,600);
 }
-if(document.readyState==="complete")afterPaint(start);
-else window.addEventListener("load",function(){afterPaint(start);});
+/* the document paints the cover itself until the app has drawn its own header;
+   the boot class carries only the static header layout, so it goes at once */
+function dropBoot(){
+  try{if(document.body)document.body.className=document.body.className.replace(/\s*boot\b/,"");}catch(e){}
+}
+if(document.readyState==="complete")afterPaint(function(){dropBoot();start();});
+else window.addEventListener("load",function(){afterPaint(function(){dropBoot();start();});});
 
 window.SirajLazy={start:start,when:when,ready:function(){return state===2;}};
 
