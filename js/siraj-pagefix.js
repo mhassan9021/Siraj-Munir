@@ -182,9 +182,26 @@ function prune(keep){
   for(var k in cache){if(cache.hasOwnProperty(k)&&!keep[k])release(k);}
 }
 /* the pages around the ones on screen, decoded as soon as a page is drawn */
+/* the app puts the header back after the printed view has drawn, so it is pushed
+   aside for as long as the view is up rather than once */
+var topTimer=0;
+function hideTop(){
+  var put=function(){try{var t=document.querySelector("#top");if(t&&t.style.display!=="none")t.style.display="none";}catch(e){}};
+  put();
+  if(!topTimer)topTimer=setInterval(put,400);
+}
+function showTop(){
+  if(topTimer){clearInterval(topTimer);topTimer=0;}
+  try{var t=document.querySelector("#top");if(t)t.style.display="";}catch(e){}
+}
 function around(){
   var w=document.querySelector(".mshwrap");
   if(!w){prune({});return;}
+  /* 0.1.27: the app's header is drawn over the top of the printed view, which
+     left the reader's own row hidden behind it. This class moves it aside for as
+     long as the printed view is up. */
+  try{document.body.classList.add("siraj-msh");}catch(e){}
+  hideTop();
   var list=[].slice.call(w.querySelectorAll(".mshimgwrap")).map(function(i){return +i.getAttribute("data-page")||0;});
   if(!list.length)return;
   var keep={};
@@ -209,6 +226,8 @@ try{
     leaveTimer=setTimeout(function(){
       leaveTimer=0;
       if(document.querySelector(".mshwrap,.mshpg,.mshcol"))return;
+      try{document.body.classList.remove("siraj-msh");}catch(e){}
+      showTop();
       prune({});
     },1500);
   }).observe(document.body,{childList:true,subtree:true});

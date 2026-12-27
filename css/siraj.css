@@ -891,3 +891,25 @@ body.msh-on .mshctop{opacity:1!important;pointer-events:auto!important}
 /* 0.1.26: a kept page is a canvas drawn at the size it is shown, so it takes
    the same box the scan took */
 canvas.mshscan{position:absolute;left:0;top:0;width:1280px;height:1830px;display:block}
+
+/* 0.1.27: the printed view takes the whole screen.
+   The app's header sits at the top of the document and the printed view was
+   laid under it, so the reader's top row was hidden behind the header and only
+   the bottom sliver of each chip showed. While the printed view is open the
+   header steps aside and the spread gets the full frame; the bar's own label
+   carries the surah name, so nothing is lost. */
+body.dsurface.siraj-msh header#top{display:none!important}
+body.siraj-msh #main,body.siraj-msh #content{top:0!important}
+
+/* 0.1.27: the reader's controls are readable on the set's cream chrome.
+   The chips kept their dark fill while the surface rule turned their text dark
+   green, so the row was four dark boxes with dark writing in them. */
+body.siraj-msh .mshctop,body.siraj-msh .mshcbot{opacity:1!important;pointer-events:auto!important}
+body.dsurface .mshctop .cb,body.dsurface .mshcbot .cb{
+  background:linear-gradient(180deg,#fbf5e6,#efe3c8)!important;
+  border:1px solid rgba(168,129,58,.55)!important;
+  color:#0d3a2e!important;
+}
+body.dsurface .mshctop .cb svg,body.dsurface .mshcbot .cb svg{stroke:#0d3a2e!important;fill:none!important}
+body.dsurface .mshctop .cb .lbl,body.dsurface .mshcbot .cb .lbl,
+body.dsurface .mshctop .cb .qpsub,body.dsurface .mshcbot .cb .qpsub{color:#0d3a2e!important}
