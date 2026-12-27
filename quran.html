@@ -34,7 +34,12 @@
 <body class="dsurface">
 <div id="app">
   <header id="top"><div id="brand">سراج منير</div><div id="who">القرآن الكريم</div><div id="clock"></div></header>
-  <main id="main"><div id="content"></div></main>
+  <!-- 0.1.26: the cover, drawn by the document itself.
+     Nothing here needs a script: the frame, the plate, the line and the four
+     tiles are in the HTML, so the set paints the cover before any JavaScript is
+     parsed. The app's first render replaces this with its own cover, and the two
+     are the same markup, so nothing moves when it does. -->
+<main id="main"><div id="content"><div class="qbookwrap qnav-on"><button class="qbook f" tabindex="-1"><img class="qbk-cover" alt="" draggable="false" src="quran/cover-tv.jpg"></button><div class="qbk-line">١١٤ سورة · اضغط OK للفتح</div><button class="qbook2" tabindex="-1">سور القرآن</button><button class="qbook2 qbook3" tabindex="-1">إذاعة القرآن</button><div class="qnav"><button tabindex="-1" class="qnav-t f" type="button" data-boot-prayer"><span class="qnav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"></path><path d="M5.5 20.5v-7a6.5 6.5 0 0 1 13 0v7"></path><path d="M12 6.2V3.6"></path><path d="M9.8 20.5v-2.6a2.2 2.2 0 0 1 4.4 0v2.6"></path></svg></span><span class="qnav-n">مواقيت الصلاة</span></button><button tabindex="-1" class="qnav-t f" type="button" data-boot-surahs"><span class="qnav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5.2 8.5 4.5 6 4.5v13.2c2.5 0 4.4.7 6 2.1 1.6-1.4 3.5-2.1 6-2.1V4.5c-2.5 0-4.4.7-6 2.1z"></path><path d="M12 6.6v13.2"></path></svg></span><span class="qnav-n">سور القرآن</span></button><button tabindex="-1" class="qnav-t f" type="button" data-boot-tafsir"><span class="qnav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5h10.5a2.5 2.5 0 0 1 2.5 2.5v13H8a2.5 2.5 0 0 1-2.5-2.5z"></path><path d="M8.8 8.6h6.4M8.8 12h6.4M8.8 15.4h4"></path></svg></span><span class="qnav-n">التفسير</span></button><button tabindex="-1" class="qnav-t f" type="button" data-boot-radio"><span class="qnav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.3"></circle><path d="M8.3 15.7a5.3 5.3 0 0 1 0-7.4M15.7 8.3a5.3 5.3 0 0 1 0 7.4M5.5 18.5a9.3 9.3 0 0 1 0-13M18.5 5.5a9.3 9.3 0 0 1 0 13"></path></svg></span><span class="qnav-n">إذاعة القرآن</span></button></div></div></div></main>
 </div>
 </body>
 </html>

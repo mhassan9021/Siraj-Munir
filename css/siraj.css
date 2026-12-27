@@ -881,3 +881,9 @@ body.dsurface #content .sphome.sky.sphome-day .sphome-w{color:#3f5a46!important}
   position:fixed;left:0;right:0;top:50%;margin-top:-40px;text-align:center;z-index:9000;
   font-family:inherit;font-size:34px;color:#6d5423;letter-spacing:.01em;pointer-events:none;
 }
+
+/* 0.1.26: the printed view's own controls stay up.
+   The top row is drawn at opacity 0 and only comes back on pointer activity,
+   which a set does not have: over the pages there was no bar and no reciter
+   chip at all. While the printed view is open the row stays up. */
+body.msh-on .mshctop{opacity:1!important;pointer-events:auto!important}
