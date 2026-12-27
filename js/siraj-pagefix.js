@@ -64,13 +64,26 @@ function shrink(im){
     return c;
   }catch(e){return null;}
 }
+/* a page that is on screen and waiting: put the drawn copy in as soon as it is
+ * ready, so the page never has to wait for another render */
+var slots={};
+function place(p){
+  var s=slots[p],c=cache[p];
+  if(!s||!c)return;
+  slots[p]=null;
+  try{
+    if(s.img&&s.img.parentNode){c.className="mshscan";s.img.parentNode.replaceChild(c,s.img);}
+    else if(s.host&&s.host.appendChild){c.className="mshscan";s.host.appendChild(c);}
+    if(s.load&&s.load.parentNode)s.load.parentNode.removeChild(s.load);
+  }catch(e){}
+}
 function preload(p){
   p=+p;
   if(!(p>=1&&p<=604)||cache[p]||pre[p])return;
   pre[p]=1;
   var list=sources(p),k=0,im=new Image();
   im.alt="";im.draggable=false;
-  function ok(sh){cache[p]=sh||im;pre[p]=0;}
+  function ok(sh){cache[p]=sh||im;pre[p]=0;place(p);}
   function fail(){
     /* a local name that failed once is not tried again for the rest of the run,
        but the page keeps walking its own list: the remote scan is still ahead */
@@ -107,7 +120,14 @@ function wrap(){
       try{window.dispatchEvent(new Event("resize"));}catch(e){}
       return el;
     }
+    /* 0.1.28: the renderer's own <img> is what decodes the full 1280x1830 scan
+       (9.37 MB) for a page shown at about 700 px. Its source is dropped here so
+       that decode never happens; the small copy is put in its place as soon as
+       it is drawn. */
+    try{img.removeAttribute("src");}catch(e){}
+    slots[p]={host:inner,img:img,load:null};
     var load=document.createElement("div");load.className="mshload";
+    if(slots[p])slots[p].load=load;
     load.appendChild(document.createTextNode("\u062c\u0627\u0631\u064d \u0641\u062a\u062d \u0627\u0644\u0635\u0641\u062d\u0629 "+ar(p)));
     var bar=document.createElement("i");bar.appendChild(document.createElement("b"));load.appendChild(bar);
     inner.appendChild(load);

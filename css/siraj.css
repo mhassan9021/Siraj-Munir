@@ -913,3 +913,12 @@ body.dsurface .mshctop .cb,body.dsurface .mshcbot .cb{
 body.dsurface .mshctop .cb svg,body.dsurface .mshcbot .cb svg{stroke:#0d3a2e!important;fill:none!important}
 body.dsurface .mshctop .cb .lbl,body.dsurface .mshcbot .cb .lbl,
 body.dsurface .mshctop .cb .qpsub,body.dsurface .mshcbot .cb .qpsub{color:#0d3a2e!important}
+
+/* 0.1.28: everything in the printed view's two bars reads at sofa distance.
+   The clock times in the bottom bar were #e9eaf2 on cream - almost invisible -
+   and the surah label on the top row was pale too. Both bars now carry the same
+   dark green as the chip text. */
+body.dsurface .mshctop *,body.dsurface .mshcbot *{color:#0d3a2e!important}
+body.dsurface .mshctop .mshlab{color:#0d3a2e!important;text-shadow:none!important}
+body.dsurface .mshcbot .cur,body.dsurface .mshcbot .dur{color:#0d3a2e!important;font-weight:600!important}
+body.dsurface .mshcbot .mshcfill{background:linear-gradient(90deg,#c9a765,#a8813a)!important}
