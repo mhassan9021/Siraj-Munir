@@ -132,6 +132,17 @@ function place(p){
     if(s.img&&s.img.parentNode){c.className="mshscan";s.img.parentNode.replaceChild(c,s.img);}
     else if(s.host&&s.host.appendChild){c.className="mshscan";s.host.appendChild(c);}
     if(s.load&&s.load.parentNode)s.load.parentNode.removeChild(s.load);
+    /* 0.1.30: the page is drawn, so the renderer's own give-up line must go.
+       Its timer belongs to the image we just replaced, so that image will never
+       fire load and the line would print over a page that is already there -
+       which is what he saw: the message first, the page a moment later, with
+       the message left on top of it. */
+    var host=s.host||(s.img&&s.img.parentNode);
+    if(host){
+      var msg=host.querySelector?host.querySelector(".mshmsg"):null;
+      if(msg&&msg.parentNode)msg.parentNode.removeChild(msg);
+      try{host.setAttribute("data-ready","1");}catch(e){}
+    }
   }catch(e){}
 }
 function preload(p){
@@ -294,7 +305,7 @@ try{
       var n=ms[i].addedNodes;
       for(var j=0;j<n.length;j++){
         var e=n[j];
-        if(e.nodeType===1&&(e.classList&&e.classList.contains("mshwrap")||e.querySelector&&e.querySelector(".mshwrap"))){around();return;}
+        if(e.nodeType===1&&(e.classList&&e.classList.contains("mshwrap")||e.querySelector&&e.querySelector(".mshwrap"))){around();fixPages();return;}
       }
     }
     /* the printed view left the screen: hold no page bitmap at all. Only when
@@ -342,8 +353,28 @@ function recName(){
  * was drawn, the chips behind it were not visible, and there was nothing up
  * there to press. The state is taken once at load as well, and once more when
  * the set has settled. */
+/* 0.1.29: a page drawn before this file arrived still carries the 1280 px name
+ * it was born with, and the hook above cannot reach back to it. On a set that
+ * restores the last page, that is the page he is looking at: it asks for a file
+ * the package does not have, waits, and the renderer prints its own "لم تصل
+ * الصورة بعد" over the sheet. Every such page is pointed at the small file here,
+ * and the message the renderer put up is taken down when the page arrives. */
+function fixPages(){
+  try{
+    var imgs=document.querySelectorAll(".mshpg img");
+    for(var i=0;i<imgs.length;i++){
+      var im=imgs[i],src=im.getAttribute("src")||"";
+      var m=/\/pages\/(\d+)\.(?:jpg|webp)(?:\?.*)?$/.exec(src);
+      if(!m||src.indexOf("pages-small")>=0)continue;
+      var p=+m[1];
+      im.src=(localOk&&p>=1&&p<=LOCAL_PAGES)?(LOCAL+"pages/"+p+".jpg"):smallUrl(p);
+      preload(p);
+    }
+  }catch(e){}
+}
 function sync(){
   try{around();}catch(e){}
+  try{fixPages();}catch(e){}
   try{recName();}catch(e){}
 }
 sync();

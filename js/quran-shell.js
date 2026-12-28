@@ -443,6 +443,64 @@ document.addEventListener("click",function(e){
     try{var st=Quran.state&&Quran.state();if(st&&st.open){spreadPref=st.spread?1:0;saveSpread();}}catch(err){}
   },0);
 },true);
+/* 0.1.30: the printed mushaf is gone. He reads the text mushaf, so every door
+ * that used to open the printed page — the cover plate, the continue bar, a
+ * surah card — opens the text reader at the page that used to be printed.
+ *
+ * The printed view is also the largest thing this app ever allocated: two
+ * 1280x1830 scans is 18.7 MB of bitmap for a page shown about 700 px wide, and
+ * on his set that was enough to make the TV restart the app. It is not drawn
+ * any more, so nothing can start that decode.
+ *
+ * The click is taken in the capture phase, before the button's own handler, and
+ * stopped there; the redirect runs in a timeout so the reader opens outside the
+ * press that caused it. The observer below is the belt: if any other route ever
+ * opens the printed view, it is closed again in the same moment. */
+function openText(p){
+  try{if(window.SirajText&&SirajText.show)SirajText.show(p);}catch(e){}
+}
+/* the page a surah starts on, from our own 604-page index: the app's page
+ * lookup draws rather than answers, so it is not usable for this */
+function pageOfSurah(n){
+  var PG=window.SIRAJ_PAGES||[];
+  for(var i=0;i<PG.length;i++)if(PG[i][0]===n)return i+1;
+  return 1;
+}
+function savedPage(){
+  var p=1;
+  try{p=parseInt(localStorage.getItem("siraj_text_page")||"1",10)||1;}catch(e){}
+  if(!(p>=1&&p<=604))p=1;
+  return p;
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  var card=t.closest(".qsc"),book=t.closest(".qbook"),cont=t.closest(".qcont,.qgo2");
+  if(!card&&!book&&!cont)return;
+  var p=savedPage();
+  if(card&&card._s)p=pageOfSurah(card._s)||p;
+  e.preventDefault();e.stopPropagation();
+  setTimeout(function(){openText(p);},0);
+},true);
+var killN=0;
+function killPrinted(){
+  var w=document.querySelector(".mshwrap");
+  if(!w)return;
+  if(killN>20)return;
+  killN++;setTimeout(function(){killN=Math.max(0,killN-1);},400);
+  var p=savedPage();
+  try{var st=window.Quran&&Quran.state&&Quran.state();if(st&&st.page)p=st.page;}catch(e){}
+  try{if(window.Quran&&Quran.mshafExit)Quran.mshafExit();}catch(e){}
+  try{document.body.classList.remove("dsurface","msh-on");}catch(e){}
+  try{if(w.parentNode)w.parentNode.removeChild(w);}catch(e){}
+  openText(p);
+}
+try{
+  new MutationObserver(function(){
+    if(document.querySelector(".mshwrap"))setTimeout(killPrinted,0);
+  }).observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+
 function fitSoon(){
   applySpread();
   /* the app fits the page again on every image load and on resize, and its box

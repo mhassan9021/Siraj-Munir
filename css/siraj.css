@@ -142,7 +142,11 @@ main#main{padding:26px 56px 34px!important}
 .mshwrap.sp .mshstage{direction:rtl!important}
 
 /* ---------- the text mushaf ---------- */
-@font-face{font-family:"Siraj Quran";src:url("../fonts/AmiriQuran-Regular.ttf") format("truetype");font-display:swap}
+/* 0.1.30: block, not swap. Swap painted the page in the set's fallback and then
+ * re-shaped every line once Amiri Quran arrived, which is the font change he saw
+ * mid-read on page ١٨٧. The face ships inside the package, so the wait is a file
+ * read, and the reader does not draw until it is ready (js/siraj-text.js). */
+@font-face{font-family:"Siraj Quran";src:url("../fonts/AmiriQuran-Regular.ttf") format("truetype");font-display:block}
 .stwrap{position:absolute;top:0;left:0;width:1920px;height:1080px;z-index:60;display:none;
   background:radial-gradient(1400px 900px at 50% 30%,#fbf5e6,#eee2c8 78%);color:var(--s-ink)}
 .stwrap.on{display:block}

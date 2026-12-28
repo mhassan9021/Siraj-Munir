@@ -186,22 +186,16 @@ function build(){
   var top=el("div","sttop");
   var title=el("div","sttitle","");
   var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn","ليلي"), close=el("button","stbtn","رجوع");
-  /* the same 604 pages, the other rendering: the printed page of this page */
-  var page=el("button","stbtn","الصفحة");
   /* 0.1.21: the tafsir of the ayah on this page, in the panel of its own */
   var tafsir=el("button","stbtn","تفسير");
   tafsir.onclick=function(){try{if(window.SirajTafsir)SirajTafsir.openAt(st.page);}catch(e){}};
   /* the translation of the ayah on this page, under the ayah itself */
   var trans=el("button","stbtn","ترجمة");
   trans.onclick=function(){try{if(window.SirajTrans)SirajTrans.openAt(st.page);}catch(e){}};
-  page.onclick=function(){
-    var p=st.page;hide();
-    setTimeout(function(){try{if(window.Quran&&Quran.openMushaf)Quran.openMushaf(p);}catch(e){}},60);
-  };
   prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
   day.onclick=function(){st.day=st.day?0:1;applyDay();day.textContent=st.day?"ليلي":"نهاري"};
   close.onclick=function(){hide()};
-  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(page);top.appendChild(tafsir);top.appendChild(trans);top.appendChild(day);top.appendChild(close);
+  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(tafsir);top.appendChild(trans);top.appendChild(day);top.appendChild(close);
   /* 0.1.22: the app's name is the middle of the bar, with the surah name and the
    * page counter at one end and the controls at the other */
   var brand=el("div","stbrand");
@@ -248,11 +242,18 @@ function show(p){
   else{try{var v=parseInt(localStorage.getItem("siraj_text_page")||"1",10);if(v>=1&&v<=TOTAL)st.page=v;}catch(e){}}
   st.el.classList.add("on");
   applyDay();
-  place();
-  render();
-  /* the first layout can happen before Amiri Quran is ready, and then the real
-   * font is wider than the fallback: measure again once it is loaded */
-  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(st.open)render();});}catch(e){}
+  /* 0.1.30: the page is not laid out until the mushaf face is ready. It used to
+   * draw in the fallback and re-draw when Amiri Quran arrived, so every line
+   * changed shape under him. The face is inside the package, so this is a file
+   * read; the timer means a face that somehow cannot load still leaves a page. */
+  var drew=0;
+  function once(){if(drew)return;drew=1;try{place();render();}catch(e){}}
+  try{
+    if(document.fonts&&document.fonts.load){
+      document.fonts.load('58px "Siraj Quran"').then(function(){if(st.open)once();},function(){once();});
+      setTimeout(once,1200);
+    }else once();
+  }catch(e){once();}
 }
 function hide(){if(st.el)st.el.classList.remove("on");try{document.body.classList.remove("night-reader");}catch(e){}st.open=0;}
 document.addEventListener("keydown",function(e){

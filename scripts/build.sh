@@ -42,7 +42,6 @@ cp "$HERE/js/siraj-ar.js" "$WORK/app/js/siraj-ar.js"
 cp "$HERE/js/siraj-prayer.js" "$WORK/app/js/siraj-prayer.js"
 cp "$HERE/js/siraj-lazy.js" "$WORK/app/js/siraj-lazy.js"
 # the mushaf page never sits blank: wraps the shared page renderer, does not edit it
-cp "$HERE/js/siraj-pagefix.js" "$WORK/app/js/siraj-pagefix.js"
 # التفسير: the panel and the two editions bundled with it
 cp "$HERE/js/siraj-tafsir.js" "$WORK/app/js/siraj-tafsir.js"
 cp "$HERE/js/siraj-trans.js" "$WORK/app/js/siraj-trans.js"
@@ -84,10 +83,6 @@ cp "$HERE/branding/cover-stub.png" "$WORK/app/quran/cover.png"
 cp "$HERE/branding/cover-tv.jpg"  "$WORK/app/quran/cover-tv.jpg"
 cp "$HERE/branding/cover-tv.png"  "$WORK/app/quran/cover-fallback.png"
 rm -rf "$WORK/app/quran/assets/qcf2" "$WORK/app/quran/assets/print" "$WORK/app/quran/pages" "$WORK/app/quran/data"
-# 0.1.29: the first four pages travel in the package at the size they are drawn,
-# so the first open draws with the network off instead of waiting on a fetch
-mkdir -p "$WORK/app/quran/pages"
-for n in 1 2 3 4; do cp "$HERE/quran/pages/$n.jpg" "$WORK/app/quran/pages/$n.jpg"; done
 
 while read -r f h; do
   [ -z "$f" ] && continue
