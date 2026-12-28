@@ -311,6 +311,47 @@ try{
     },1500);
   }).observe(document.body,{childList:true,subtree:true});
 }catch(e){}
+/* 0.1.29: the reciter's name, in the bottom bar beside the time.
+ *
+ * The name is on the third chip's title, set by the shared renderer, so it is
+ * read from there rather than kept in a second place that could disagree. The
+ * chips themselves are the way to change the reciter; this only says who is
+ * chosen, because a chip that says القارئ tells him nothing about which one. */
+function recName(){
+  var b=document.querySelector(".mshcbot");
+  if(!b)return;
+  var chips=document.querySelectorAll(".mshchips .cb");
+  var c=chips[2];
+  var t=c&&(c.title||"");
+  if(!t||/اختر/.test(t))t="لم يُختر قارئ";
+  var el=b.querySelector(".siraj-rec");
+  if(!el){
+    el=document.createElement("div");
+    el.className="siraj-rec";
+    var tm=b.querySelector(".mshctime");
+    if(tm&&tm.parentNode)tm.parentNode.insertBefore(el,tm.nextSibling);
+    else b.insertBefore(el,b.firstChild?b.firstChild.nextSibling:null);
+  }
+  if(el.textContent!==t)el.textContent=t;
+}
+/* 0.1.29: the reader can already be open when this file arrives. The cover
+ * loads the mushaf before the reader modules are asked for, and a
+ * MutationObserver only sees nodes added after it is installed, so on a set
+ * where the mushaf was up first nothing ever added the body class that moves
+ * the app header aside, and the header sat over the reader's own bar: the bar
+ * was drawn, the chips behind it were not visible, and there was nothing up
+ * there to press. The state is taken once at load as well, and once more when
+ * the set has settled. */
+function sync(){
+  try{around();}catch(e){}
+  try{recName();}catch(e){}
+}
+sync();
+setTimeout(sync,250);
+setTimeout(sync,900);
+setTimeout(sync,2500);
+try{window.addEventListener("load",sync);}catch(e){}
+
 window.SirajPageFix={preload:preload,cached:function(){return Object.keys(cache).length;},
   /* what the kept pages actually cost, in bytes of bitmap */
   bytes:function(){var t=0;for(var k in cache){if(!cache.hasOwnProperty(k))continue;var e=cache[k];

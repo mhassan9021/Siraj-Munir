@@ -940,3 +940,12 @@ body.dsurface .mshcbot .mshcfill{background:linear-gradient(90deg,#c9a765,#a8813
 .trtxt{display:block!important;height:100%!important;max-height:100%!important;
   overflow-y:auto!important;padding-bottom:120px!important}
 .treds .tre{font-family:"NotoSansArabic",sans-serif}
+
+/* ---- the reciter's name, in the printed reader's bottom bar ----------------
+ * The bar is the app's own; the name is ours, added beside the time. Dark ink
+ * on the cream bar in the printed view, the bar's pale ink otherwise, and never
+ * faded: a TV has no pointer to bring it back. */
+.siraj-rec{font-family:"NotoSansArabic",sans-serif;font-size:25px;line-height:1;white-space:nowrap;
+  margin-inline-start:16px;color:#f3e6c6;opacity:1!important;pointer-events:none}
+body.dsurface .mshcbot .siraj-rec{color:#0d3a2e!important}
+body.msh-on .mshcbot .siraj-rec{max-width:520px;overflow:hidden;text-overflow:ellipsis}
