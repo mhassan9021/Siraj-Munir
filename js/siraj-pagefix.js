@@ -23,14 +23,71 @@
 var BASE=(window.APP_CONFIG&&APP_CONFIG.quranBase)||"";
 var leaveTimer=0;
 var LOCAL="quran/";
+/* 0.1.29: the pages are published at the size they are drawn, 760 px wide, and
+ * every page request is rewritten to that file before it is made. The renderer
+ * still asks for the 1280 px scan; a 1280 px page is 9.37 MB decoded for a page
+ * shown about 700 px wide, and two of them at open is the largest allocation the
+ * app makes. At 760 px a page decodes to 3.3 MB, arrives at about a third of the
+ * bytes, and needs no canvas step at all, so the page paints as it arrives.
+ *
+ * The package carries the first four pages, so the first open draws with the
+ * network off. A local name is asked for once: after the first local miss the
+ * rest of the run goes straight to the published page instead of two 404s per
+ * page before every fetch. */
+var SMALL=(window.APP_CONFIG&&APP_CONFIG.quranSmall)||
+  "https://mhassan9021.github.io/Siraj-Munir/data/pages-small/";
+var LOCAL_PAGES=4;
 var cache={},pre={},localOk=1;
 function ar(n){var d="\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";return String(n).replace(/[0-9]/g,function(c){return d[+c];});}
 function sources(p){
   var out=[];
-  if(localOk){out.push(LOCAL+"pages/"+p+".webp",LOCAL+"pages/"+p+".jpg");}
-  if(BASE)out.push(BASE+"pages/"+p+".jpg");
-  return out.length?out:[LOCAL+"pages/"+p+".webp",LOCAL+"pages/"+p+".jpg"];
+  if(localOk&&p>=1&&p<=LOCAL_PAGES)out.push(LOCAL+"pages/"+p+".jpg");
+  out.push(smallUrl(p));
+  return out;
 }
+function smallUrl(p){return SMALL+p+".jpg";}
+/* the renderer makes an <img> with the 1280 px scan; the request is rewritten
+   before it leaves, so the big file is never fetched and never decoded.
+   It has to be done per element: js/siraj-lazy.js already gives every <img> its
+   own src accessor (for the cover plate), and an own property shadows anything
+   set on the prototype, so the hook composes over whatever the element has. */
+(function(){
+  try{
+    var ce=document.createElement.bind(document);
+    document.createElement=function(t,o){
+      var el=ce(t,o);
+      if(t!=="img")return el;
+      try{
+        var d=Object.getOwnPropertyDescriptor(el,"src")||
+              Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");
+        if(!d||!d.set)return el;
+        Object.defineProperty(el,"src",{configurable:true,
+          get:function(){return d.get.call(el);},
+          set:function(v){
+            var s=String(v),m=/\/pages\/(\d+)\.(?:jpg|webp)$/.exec(s);
+            if(m&&s.indexOf("pages-small")<0){
+              var p=+m[1];
+              s=(s.indexOf(LOCAL)===0)?
+                ((localOk&&p>=1&&p<=LOCAL_PAGES)?(LOCAL+"pages/"+p+".jpg"):smallUrl(p)):
+                smallUrl(p);
+            }
+            d.set.call(el,s);
+          }});
+      }catch(e){}
+      return el;
+    };
+  }catch(e){}
+})();
+/* a local page that is not in the package is not tried again this run */
+document.addEventListener("error",function(ev){
+  try{
+    var t=ev.target;
+    if(!t||t.tagName!=="IMG")return;
+    var src=t.getAttribute("src")||"";
+    if(src.indexOf(LOCAL)===0&&src.indexOf("/pages/")>0)localOk=0;
+  }catch(e){}
+},true);
+
 function style(){
   if(document.getElementById("siraj-pagefix-style"))return;
   var s=document.createElement("style");s.id="siraj-pagefix-style";
@@ -91,7 +148,9 @@ function preload(p){
     pre[p]=0;
   }
   im.onload=function(){
-    /* a local name that failed once is not tried again for the rest of the run */
+    /* a 760 px page is already the size it is drawn, so shrink() returns null
+       and the image itself is kept: 3.3 MB, the same as the canvas cost, with
+       no second decode and no draw step between the fetch and the screen */
     try{im.decode().then(function(){ok(shrink(im));},function(){ok(shrink(im));});}catch(e){ok(shrink(im));}
   };
   im.onerror=function(){
@@ -120,11 +179,11 @@ function wrap(){
       try{window.dispatchEvent(new Event("resize"));}catch(e){}
       return el;
     }
-    /* 0.1.28: the renderer's own <img> is what decodes the full 1280x1830 scan
-       (9.37 MB) for a page shown at about 700 px. Its source is dropped here so
-       that decode never happens; the small copy is put in its place as soon as
-       it is drawn. */
-    try{img.removeAttribute("src");}catch(e){}
+    /* 0.1.29: the <img> keeps its source and paints as the page arrives. The
+       source has already been rewritten to the 760 px file by the hook above,
+       so what it decodes is 3.3 MB and not 9.37 MB. Nothing is removed here:
+       removing it in 0.1.28 is what left the page an empty frame until the
+       fetch, the decode and the canvas draw had all finished. */
     slots[p]={host:inner,img:img,load:null};
     var load=document.createElement("div");load.className="mshload";
     if(slots[p])slots[p].load=load;

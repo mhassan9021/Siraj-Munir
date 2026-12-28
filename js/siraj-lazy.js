@@ -11,9 +11,10 @@
  * PNG stays as the fallback if the JPEG cannot be read.
  */
 (function(){
-var V="0.1.25";
+var V="0.1.29";
 var files=["js/siraj-text-data.js","js/siraj-pages.js","js/siraj-text.js",
-           "js/siraj-pagefix.js","js/siraj-tafsir.js"];
+           "js/siraj-pagefix.js","js/siraj-tafsir.js",
+           "js/siraj-trans.js"];
 var state=0;              /* 0 idle, 1 loading, 2 ready */
 var queue=[],lineEl=null,lineTimer=0;
 

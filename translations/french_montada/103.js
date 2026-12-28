@@ -1,0 +1,1 @@
+window.SIRAJ_TR=window.SIRAJ_TR||{};window.SIRAJ_TR["french_montada"]=window.SIRAJ_TR["french_montada"]||{};window.SIRAJ_TR["french_montada"][103]={"s":103,"e":[[1,"1. Par le Temps!"],[2,"2. L’homme, en vérité, est en perdition,"],[3,"3. à l’exception de ceux qui ont cru, ont accompli les bonnes œuvres, se sont recommandé la vérité, et se sont recommandé la patience."]]};

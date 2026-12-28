@@ -1,0 +1,1 @@
+window.SIRAJ_TR=window.SIRAJ_TR||{};window.SIRAJ_TR["french_rashid"]=window.SIRAJ_TR["french_rashid"]||{};window.SIRAJ_TR["french_rashid"][103]={"s":103,"e":[[1,"Par le Temps !"],[2,"L’homme, en vérité, court à sa perte,"],[3,"à l’exception de ceux qui croient, font le bien, se recommandent mutuellement la vraie foi et se recommandent mutuellement la constance."]]};

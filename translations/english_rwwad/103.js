@@ -1,0 +1,1 @@
+window.SIRAJ_TR=window.SIRAJ_TR||{};window.SIRAJ_TR["english_rwwad"]=window.SIRAJ_TR["english_rwwad"]||{};window.SIRAJ_TR["english_rwwad"][103]={"s":103,"e":[[1,"By the time,"],[2,"man is in utter loss,"],[3,"except those who believe and do righteous deeds, and exhort one another to the truth and exhort one another to patience."]]};

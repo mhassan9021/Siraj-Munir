@@ -922,3 +922,21 @@ body.dsurface .mshctop *,body.dsurface .mshcbot *{color:#0d3a2e!important}
 body.dsurface .mshctop .mshlab{color:#0d3a2e!important;text-shadow:none!important}
 body.dsurface .mshcbot .cur,body.dsurface .mshcbot .dur{color:#0d3a2e!important;font-weight:600!important}
 body.dsurface .mshcbot .mshcfill{background:linear-gradient(90deg,#c9a765,#a8813a)!important}
+
+/* ---- الترجمة: الآية ثم ترجمتها تحتها ------------------------------------
+ * The sheet borrows the tafsir panel's frame (tfwrap/tftop/tfeds/tfbody/
+ * tffoot) so the two read as one family, and only the body differs: the ayah
+ * set in the mushaf's own face, a rule, then the translation, then footnotes. */
+.trar{font-family:"Siraj Quran",serif;font-size:46px;line-height:1.85;direction:rtl;
+  text-align:right;color:var(--s-ink);padding:0 0 20px;margin:0 0 24px;
+  border-bottom:1px solid var(--s-gold-soft)}
+.trtx{font-family:"NotoSansArabic",sans-serif;font-size:33px;line-height:1.8;
+  color:var(--s-ink);text-align:start;word-wrap:break-word}
+.trtx.empty{color:var(--s-ink2)}
+.trfn{font-family:"NotoSansArabic",sans-serif;font-size:22px;line-height:1.65;
+  color:var(--s-ink2);padding:16px 0 0;margin-top:18px;
+  border-top:1px solid rgba(201,171,109,.42)}
+.trfn:empty{display:none}
+.trtxt{display:block!important;height:100%!important;max-height:100%!important;
+  overflow-y:auto!important;padding-bottom:120px!important}
+.treds .tre{font-family:"NotoSansArabic",sans-serif}
