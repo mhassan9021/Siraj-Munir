@@ -45,6 +45,7 @@ cp "$HERE/js/siraj-lazy.js" "$WORK/app/js/siraj-lazy.js"
 # التفسير: the panel and the two editions bundled with it
 cp "$HERE/js/siraj-tafsir.js" "$WORK/app/js/siraj-tafsir.js"
 cp "$HERE/js/siraj-trans.js" "$WORK/app/js/siraj-trans.js"
+cp "$HERE/js/siraj-jump.js" "$WORK/app/js/siraj-jump.js"
 rm -rf "$WORK/app/translations"
 cp -R "$HERE/translations" "$WORK/app/translations"
 rm -rf "$WORK/app/tafsir"

@@ -186,6 +186,9 @@ function build(){
   var top=el("div","sttop");
   var title=el("div","sttitle","");
   var prev=el("button","stbtn","السابقة"), next=el("button","stbtn","التالية"), day=el("button","stbtn","ليلي"), close=el("button","stbtn","رجوع");
+  /* 0.1.31: a page, a surah or a juz from inside the reader */
+  var jump=el("button","stbtn","انتقال");
+  jump.onclick=function(){try{if(window.SirajJump)SirajJump.open();}catch(e){}};
   /* 0.1.21: the tafsir of the ayah on this page, in the panel of its own */
   var tafsir=el("button","stbtn","تفسير");
   tafsir.onclick=function(){try{if(window.SirajTafsir)SirajTafsir.openAt(st.page);}catch(e){}};
@@ -195,7 +198,7 @@ function build(){
   prev.onclick=function(){turn(-1)};next.onclick=function(){turn(1)};
   day.onclick=function(){st.day=st.day?0:1;applyDay();day.textContent=st.day?"ليلي":"نهاري"};
   close.onclick=function(){hide()};
-  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(tafsir);top.appendChild(trans);top.appendChild(day);top.appendChild(close);
+  top.appendChild(title);top.appendChild(prev);top.appendChild(next);top.appendChild(jump);top.appendChild(tafsir);top.appendChild(trans);top.appendChild(day);top.appendChild(close);
   /* 0.1.22: the app's name is the middle of the bar, with the surah name and the
    * page counter at one end and the controls at the other */
   var brand=el("div","stbrand");
