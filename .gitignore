@@ -5,3 +5,4 @@ dist/
 *.apk
 *.zip
 node_modules/
+android/assets/
